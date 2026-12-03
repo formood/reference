@@ -10,15 +10,15 @@ const IMAGE_PATH = "assets/images/websites/";
 ======================================== */
 
 const PATTERN_CATEGORIES = {
-    Main: ["Main", "Home", "Landing"],
-    About: ["About", "Company", "Introduction", "History", "CEO"],
-    Business: ["Business", "Service", "Solution", "Product"],
-    Board: ["Notice", "News", "FAQ", "Archive"],
-    Form: ["Apply", "Contact", "Inquiry", "Vote"],
-    Gallery: ["Exhibition", "Gallery", "Portfolio"],
-    Authentication: ["Login", "Signup", "Find Password"],
-    "My Page": ["Mypage", "Profile", "Settings"],
-    Etc: ["Privacy", "Terms", "Error"]
+    Main: ["Main", "Home", "Landing", "Intro", "Splash"],
+    About: ["About", "Company", "Introduction", "Overview", "History", "CEO", "Greeting", "Vision", "Mission", "Values", "Brand", "Brand Story", "Identity", "Organization", "Team", "Clients", "Partners", "Awards", "Certification", "Location", "Directions", "ESG", "IR", "Careers", "Recruit"],
+    Business: ["Business", "Service", "Solution", "Product", "Products", "Features", "Technology", "Platform", "Process", "Pricing", "Plans", "Comparison", "Product Detail", "Cart", "Checkout", "Order", "Payment", "Reservation"],
+    Board: ["Notice", "News", "Newsroom", "Press", "Media", "Blog", "Article", "Magazine", "FAQ", "Q&A", "Archive", "Resources", "Download", "Community", "Review", "Event", "Announcement", "Board", "List", "Detail"],
+    Form: ["Apply", "Application", "Contact", "Inquiry", "Consultation", "Request", "Quote", "Survey", "Vote", "Feedback", "Support", "Registration", "Subscription", "Newsletter", "Booking", "Form", "Complete"],
+    Gallery: ["Exhibition", "Gallery", "Portfolio", "Project", "Projects", "Works", "Showcase", "Case Study", "References", "Collection", "Lookbook", "Photography", "Video", "Campaign", "Catalog"],
+    Authentication: ["Login", "Logout", "Signup", "Sign In", "Sign Up", "Register", "Find ID", "Find Password", "Reset Password", "Verification", "Authentication", "Consent", "Onboarding"],
+    "My Page": ["Mypage", "My Page", "My Account", "Account", "Profile", "Settings", "Dashboard", "Bookmarks", "Favorites", "Wishlist", "Order History", "Payment History", "Membership", "Points", "Coupons", "Notifications", "Withdrawal"],
+    Etc: ["Privacy", "Privacy Policy", "Terms", "Terms of Service", "Cookie Policy", "Sitemap", "Search", "Search Results", "Error", "404", "500", "Maintenance", "Coming Soon", "Empty State", "Loading", "Popup", "Modal"]
 };
 
 
@@ -58,17 +58,17 @@ const sites = [
 
         // Screens
         screens: {
-            Main: ["main.png"],
-            About: ["about01.png", "about02.png"],
-            Apply: ["apply01.png", "apply02.png"],
-            Notice: ["notice01.png", "notice02.png", "notice03.png"],
-            Vote: ["vote01.png", "vote02.png"],
-            Exhibition: ["exhibition.png"],
-            Archive: ["archive01.png", "archive02.png", "archive03.png", "archive04.png"],
-            Privacy: ["privacy.png"],
-            Login: ["login.png"],
-            Signup: ["signup01.png", "signup02.png", "signup03.png", "signup04.png", "signup05.png", "signup06.png"],
-            Mypage: ["mypage01.png", "mypage02.png", "mypage03.png", "mypage04.png", "mypage05.png"]
+            Main: ["main.webp"],
+            About: ["about01.webp", "about02.webp"],
+            Apply: ["apply01.webp", "apply02.webp"],
+            Notice: ["notice01.webp", "notice02.webp", "notice03.webp"],
+            Vote: ["vote01.webp", "vote02.webp"],
+            Exhibition: ["exhibition.webp"],
+            Archive: ["archive01.webp", "archive02.webp", "archive03.webp", "archive04.webp"],
+            Privacy: ["privacy.webp"],
+            Login: ["login.webp"],
+            Signup: ["signup01.webp", "signup02.webp", "signup03.webp", "signup04.webp", "signup05.webp", "signup06.webp"],
+            Mypage: ["mypage01.webp", "mypage02.webp", "mypage03.webp", "mypage04.webp", "mypage05.webp"]
         }
     },
     {
@@ -92,11 +92,11 @@ const sites = [
 
         // Screens
         screens: {
-            Main: ["main.png"],
-            About: ["about.png"],
-            Clients: ["clients.png"],
-            Portfolio: ["portfolio01.png", "portfolio02.png"],
-            Contact: ["contact.png"],
+            Main: ["main.webp"],
+            About: ["about.webp"],
+            Clients: ["clients.webp"],
+            Portfolio: ["portfolio01.webp", "portfolio02.webp"],
+            Contact: ["contact.webp"],
         }
     }
 ];
