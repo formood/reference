@@ -32,6 +32,7 @@ try {
 }
 catch { }
 let mode = 'home', category = '전체', query = '', screenFilter = 'All', site = null, viewIndex = 0, viewList = [];
+let patternSubcategory = 'All';
 let visibleRows = [];
 const PAGE_SIZE = 24;
 let renderedCount = 0;
@@ -78,6 +79,147 @@ function setFilter(v) {
     category = v; renderGrid(); }
 function setScreen(v) {
     screenFilter = v; renderGrid(); }
+/* ========================================
+   Pattern Category Filters
+======================================== */
+
+function getPatternCategory(screen) {
+    const mapping = typeof PATTERN_CATEGORIES !== 'undefined' ? PATTERN_CATEGORIES : {};
+    const name = screen.name.trim().toLowerCase();
+    const match = Object.entries(mapping).find(([key, aliases]) =>
+        [key, ...aliases].some(alias => alias.trim().toLowerCase() === name)
+    );
+    return match ? match[0] : 'Etc';
+}
+
+function closePatternMenus() {
+    document.querySelectorAll('.pattern-select-menu').forEach(menu => {
+        menu.hidden = true;
+        menu.previousElementSibling.setAttribute('aria-expanded', 'false');
+    });
+}
+
+document.addEventListener('click', event => {
+    if (!event.target.closest('.pattern-filter-field')) closePatternMenus();
+});
+
+function renderPatternFilters() {
+    const filters = document.querySelector('#filters');
+    const mapping = typeof PATTERN_CATEGORIES !== 'undefined' ? PATTERN_CATEGORIES : {};
+    const majorOptions = ['전체', ...new Set([...Object.keys(mapping), 'Etc'])];
+    const minorOptions = [...new Set(sites.flatMap(s => s.screens)
+        .filter(screen => getPatternCategory(screen) === category)
+        .map(screen => screen.name))].sort((a, b) => a.localeCompare(b));
+
+    if (!minorOptions.includes(patternSubcategory)) {
+        patternSubcategory = 'All';
+    }
+
+    filters.classList.add('pattern-filters');
+    filters.replaceChildren();
+
+    function createSelect(label, options, selected, onChange, disabled = false) {
+        const field = document.createElement('div');
+        field.className = 'pattern-filter-field';
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'pattern-select-trigger';
+        trigger.disabled = disabled;
+        trigger.setAttribute('aria-label', `${label}: ${selected === '전체' ? 'All' : selected}`);
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.setAttribute('aria-controls', `pattern-${label.toLowerCase()}-options`);
+        const text = document.createElement('span');
+        text.textContent = selected === '전체' ? 'All' : selected;
+        trigger.append(text);
+        trigger.insertAdjacentHTML('beforeend', '<i class="ph ph-caret-down" aria-hidden="true"></i>');
+
+        const menu = document.createElement('div');
+        menu.className = 'pattern-select-menu';
+        menu.id = `pattern-${label.toLowerCase()}-options`;
+        menu.setAttribute('role', 'group');
+        menu.setAttribute('aria-label', label);
+        menu.hidden = true;
+        const items = options.map(value => {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'pattern-select-option';
+            item.setAttribute('aria-pressed', String(value === selected));
+            const caption = document.createElement('span');
+            caption.textContent = value === '전체' ? 'All' : value;
+            item.append(caption);
+            if (value === selected) {
+                item.insertAdjacentHTML('beforeend', '<i class="ph ph-check" aria-hidden="true"></i>');
+            }
+            item.addEventListener('click', () => {
+                onChange(value);
+                document.querySelector(`[aria-controls="${menu.id}"]`)?.focus({ preventScroll: true });
+            });
+            menu.append(item);
+            return item;
+        });
+
+        function openMenu() {
+            closePatternMenus();
+            menu.hidden = false;
+            trigger.setAttribute('aria-expanded', 'true');
+            (items[options.indexOf(selected)] || items[0])?.focus({ preventScroll: true });
+        }
+
+        trigger.addEventListener('click', () => {
+            if (menu.hidden) openMenu();
+            else closePatternMenus();
+        });
+        field.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !menu.hidden) {
+                event.preventDefault();
+                closePatternMenus();
+                trigger.focus();
+            } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+                event.preventDefault();
+                if (menu.hidden) {
+                    openMenu();
+                    return;
+                }
+                const index = items.indexOf(document.activeElement);
+                const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 :
+                    (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+                items[next]?.focus();
+            }
+        });
+        field.addEventListener('focusout', event => {
+            if (!field.contains(event.relatedTarget)) {
+                menu.hidden = true;
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+        field.append(trigger, menu);
+        filters.append(field);
+    }
+
+    createSelect('Category', majorOptions, category, value => {
+        category = value;
+        patternSubcategory = 'All';
+        renderGrid();
+    });
+    createSelect('Subcategory', ['All', ...minorOptions], patternSubcategory, value => {
+        patternSubcategory = value;
+        renderGrid();
+    }, category === '전체' || !minorOptions.length);
+
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'pattern-reset';
+    reset.setAttribute('aria-label', 'Reset filters');
+    reset.title = 'Reset filters';
+    reset.innerHTML = icon('arrow-counter-clockwise');
+    reset.addEventListener('click', () => {
+        category = '전체';
+        patternSubcategory = 'All';
+        renderGrid();
+    });
+    filters.append(reset);
+}
+
 function renderGrid() {
     let grid = document.querySelector('#grid'); if (!grid)
     return; let rows = []; if (mode === 'detail') {
@@ -86,23 +228,19 @@ function renderGrid() {
 }
 else {
     let patterns = mode === 'patterns';
-    const mapping = typeof PATTERN_CATEGORIES !== 'undefined' ? PATTERN_CATEGORIES : {};
-    const tags = x => {
-        const name = x.name.trim().toLowerCase();
-        const match = Object.entries(mapping).find(([key, aliases]) =>
-            [key, ...aliases].some(alias => alias.toLowerCase() === name)
-        );
-        return [match ? match[0] : 'Etc'];
-    };
-    let options = patterns ? ['전체', ...new Set([...Object.keys(mapping), 'Etc'])] : ['전체', ...new Set(sites.map(s => s.category))];
-    document.querySelector('#filters').innerHTML = options.map(x => `<button class="${x === category ? 'active' : ''}" onclick="setFilter('${x}')">${patterns && x === '전체' ? 'All' : x}</button>`).join('');
+    if (patterns) {
+        renderPatternFilters();
+    } else {
+        const options = ['전체', ...new Set(sites.map(s => s.category))];
+        document.querySelector('#filters').innerHTML = options.map(x => `<button class="${x === category ? 'active' : ''}" onclick="setFilter('${x}')">${x}</button>`).join('');
+    }
     for (let s of sites) {
         if (!patterns && category !== '전체' && s.category !== category)
             continue;
         if (![s.name, s.category, ...s.screens.map(x => x.name)].join(' ').toLowerCase().includes(query.toLowerCase()))
             continue;
         if (patterns) {
-            s.screens.forEach((x, j) => { if (category === '전체' || tags(x).includes(category))
+            s.screens.forEach((x, j) => { if ((category === '전체' || getPatternCategory(x) === category) && (patternSubcategory === 'All' || x.name === patternSubcategory))
                 rows.push({ s, j }); });
         }
         else if (mode === 'bookmarks') {
@@ -119,7 +257,7 @@ else {
         ? [...new Set(rows.map(({ s, j }) => s.screens[j].name))].flatMap(name =>
             rows.filter(({ s, j }) => s.screens[j].name === name))
         : rows.slice();
-    const nextKey = JSON.stringify([mode, site?.id, category, query, screenFilter]);
+    const nextKey = JSON.stringify([mode, site?.id, category, query, screenFilter, patternSubcategory]);
     const limit = nextKey === renderKey ? Math.max(PAGE_SIZE, renderedCount) : PAGE_SIZE;
     renderKey = nextKey;
     resetPagination();
@@ -209,6 +347,7 @@ function route() {
     category = '전체';
     query = '';
     screenFilter = 'All';
+    patternSubcategory = 'All';
     if (mode === 'detail') {
         site = sites.find(s => String(s.id) === h.slice(5));
         if (!site) {
@@ -235,7 +374,7 @@ function route() {
         app.innerHTML = `<section class="library" id="library"><div class="heading"><h2>${({ patterns: 'Patterns.', bookmarks: 'Bookmarks.' })[mode] || 'Websites.'}</h2><label class="search">${icon('magnifying-glass')}<input id="search" placeholder="기업명, 산업 분류, 페이지명 검색" aria-label="기업명, 산업 분류, 페이지명 검색" oninput="query=this.value;renderGrid()"></label></div><div class="filterbar"><div id="filters" class="filters"></div><span id="count" aria-live="polite"></span></div><div id="grid" class="grid"></div>${mode === 'bookmarks' ? `<div class="backup"><button class="pill" onclick="exportMarks()">북마크 내보내기</button><button class="pill" onclick="document.querySelector('#importMarks').click()">북마크 불러오기</button><input hidden type="file" id="importMarks" accept=".json" onchange="importMarks(this)"><button class="pill" onclick="clearMarks()">초기화</button></div>` : ''}</section>`;
     }
     renderGrid();
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 
 /* ========================================

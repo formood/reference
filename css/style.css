@@ -5,6 +5,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 116px;
+    scrollbar-gutter: stable;
 }
 
 body {
@@ -146,7 +147,7 @@ h1 {
 
 .filterbar {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 16px;
@@ -163,7 +164,8 @@ h1 {
 
 .filters button {
     flex-shrink: 0;
-    padding: 12px 18px;
+    height: 46px;
+    padding: 0 18px;
     border: 0;
     border-radius: 10px;
     background: #f2f2f2;
@@ -182,6 +184,153 @@ h1 {
     background: #111;
     color: #fff;
     font-weight: 500;
+}
+
+/* Patterns: two-level category filters */
+.pattern-filters {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.pattern-filter-field {
+    position: relative;
+    display: flex;
+    flex: 0 1 180px;
+    min-width: 0;
+    height: 46px;
+    border-radius: 10px;
+    background: #f2f2f2;
+    color: #666;
+}
+
+.pattern-filter-field:first-child {
+    background: #111;
+    color: #fff;
+}
+
+/* Custom dropdown trigger and option list */
+.pattern-filter-field .pattern-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 14px 0 18px;
+    background: transparent;
+    color: inherit;
+    border-radius: inherit;
+}
+
+.pattern-select-trigger span,
+.pattern-select-option span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pattern-select-trigger i {
+    flex-shrink: 0;
+    font-size: 16px;
+    transition: transform .2s;
+}
+
+.pattern-select-trigger[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+.pattern-filter-field .pattern-select-trigger:disabled {
+    opacity: .65;
+    cursor: default;
+}
+
+.pattern-select-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    min-width: 160px;
+    max-height: 320px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .10);
+    z-index: 4;
+}
+
+.pattern-select-menu[hidden] {
+    display: none;
+}
+
+.pattern-select-menu .pattern-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    border-radius: 7px;
+    background: transparent;
+    color: #555;
+    font-size: 15px;
+    text-align: left;
+}
+
+.pattern-select-menu .pattern-select-option:hover,
+.pattern-select-menu .pattern-select-option:focus-visible {
+    background: #f2f2f2;
+    color: #111;
+}
+
+.pattern-select-menu .pattern-select-option[aria-pressed="true"] {
+    background: #111;
+    color: #fff;
+}
+
+.pattern-select-option i {
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+.pattern-filters .pattern-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    background: transparent;
+    color: #777;
+}
+
+.pattern-filters .pattern-reset i {
+    font-size: 22px;
+}
+
+.pattern-filters .pattern-reset:hover {
+    background: #f2f2f2;
+    color: #111;
+}
+
+@media (max-width: 600px) {
+    .pattern-filter-field {
+        flex: 1 1 0;
+    }
+
+    .pattern-filter-field:nth-child(2) .pattern-select-menu {
+        left: auto;
+        right: 0;
+    }
+
+    .pattern-filter-field .pattern-select-trigger {
+        padding-left: 12px;
+        font-size: 16px;
+    }
 }
 
 .filterbar #count {
