@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width,initial-scale=1" name="viewport"/>
+        <title>
+            archive.
+        </title>
+        <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet"/>
+        <script src="https://unpkg.com/@phosphor-icons/web@2.1.1">
+        </script>
+        <link href="css/style.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <header>
+            <a class="logo" href="#home">
+                archive.
+            </a>
+            <nav>
+                <a href="#explore">
+                    Websites
+                </a>
+                <a href="#patterns">
+                    Patterns
+                </a>
+                <a aria-label="북마크" href="#bookmarks">
+                    <i class="ph ph-bookmark">
+                    </i>
+                </a>
+                <a aria-label="검색" href="#explore" onclick="setTimeout(()=&gt;document.querySelector('#search').focus(),100)">
+                    <i class="ph ph-magnifying-glass">
+                    </i>
+                </a>
+            </nav>
+        </header>
+        <main id="app">
+        </main>
+        <footer>
+            archive.   —   Personal web design collection
+        </footer>
+        <button aria-label="상단 이동" class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+            <i class="ph ph-arrow-up">
+            </i>
+        </button>
+        <dialog aria-labelledby="viewerTitle" id="viewer">
+            <div class="viewer-shell">
+                <div class="viewer-stage">
+                    <div id="viewerImage">
+                    </div>
+                </div>
+                <aside class="viewer-panel">
+                    <div class="viewer-actions">
+                        <button aria-label="북마크" id="viewerBookmark" onclick="toggleViewerMark()">
+                            <i class="ph ph-bookmark">
+                            </i>
+                        </button>
+                        <button aria-label="닫기" onclick="viewer.close()">
+                            <i class="ph ph-x">
+                            </i>
+                        </button>
+                    </div>
+                    <div class="viewer-info">
+                        <h2 id="viewerTitle">
+                        </h2>
+                        <p id="viewerType">
+                        </p>
+                        <a hidden="" id="viewerLink" rel="noopener noreferrer" target="_blank">
+                            Visit website ↗
+                        </a>
+                        <section>
+                            <h3>
+                                Typography
+                            </h3>
+                            <dl>
+                                <dt>
+                                    국문
+                                </dt>
+                                <dd id="fontKo">
+                                </dd>
+                                <dt>
+                                    영문
+                                </dt>
+                                <dd id="fontEn">
+                                </dd>
+                            </dl>
+                        </section>
+                        <section>
+                            <h3>
+                                Colors
+                            </h3>
+                            <div id="viewerColors">
+                            </div>
+                        </section>
+                    </div>
+                    <div class="viewer-footer">
+                        <button aria-label="이전 이미지" class="viewer-arrow prev" onclick="move(-1)">
+                            <i class="ph ph-arrow-left">
+                            </i>
+                        </button>
+                        <span id="counter">
+                        </span>
+                        <button aria-label="다음 이미지" class="viewer-arrow next" onclick="move(1)">
+                            <i class="ph ph-arrow-right">
+                            </i>
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </dialog>
+        <script src="data/references.js">
+        </script>
+        <script src="js/archive.js">
+        </script>
+    </body>
+</html>
