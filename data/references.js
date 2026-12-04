@@ -418,6 +418,32 @@ const sites = [
                 }
             ]
         }
+    },
+    {
+        "id": 2,
+        "name": "삼성 디자인",
+        "category": "IT·소프트웨어",
+        "url": "https://design.samsung.com/kr/main/",
+        "folder": "삼성 디자인",
+        "fonts": {
+            "ko": "samsungSharpSansHeadKr",
+            "en": "samsungSharpSansHeadKr"
+        },
+        "colors": [
+            "#FFFFFF",
+            "#000000"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "메인",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "thumbnail": true
+                }
+            ]
+        }
     }
 
 ];
