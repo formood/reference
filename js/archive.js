@@ -80,10 +80,12 @@ const ARCHIVE_PATTERN_GROUPS = {
         "지속가능경영": [
             "ESG"
         ],
-        "채용": [
+        "채용 목록": [
+            "채용",
             "Careers",
             "Recruit"
         ],
+        "채용 상세": [],
         "경영공시": [
             "IR"
         ]

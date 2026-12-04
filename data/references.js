@@ -442,6 +442,90 @@ const sites = [
                     "title": "메인",
                     "thumbnail": true
                 }
+            ],
+            "Vision": [
+                {
+                    "file": "vision.webp",
+                    "menu": "비전·미션",
+                    "pattern": "비전·미션",
+                    "title": "비전·미션",
+                    "thumbnail": true
+                }
+            ],
+            "Blog": [
+                {
+                    "file": "blog.webp",
+                    "menu": "블로그",
+                    "pattern": "블로그 목록",
+                    "title": "블로그 목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "blog01.webp",
+                    "menu": "블로그",
+                    "pattern": "블로그 상세",
+                    "title": "블로그 상세",
+                    "thumbnail": true
+                }
+            ],
+            "Newsroom": [
+                {
+                    "file": "newsroom.webp",
+                    "menu": "뉴스룸",
+                    "pattern": "뉴스룸 목록",
+                    "title": "뉴스룸 목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "newsroom01.webp",
+                    "menu": "뉴스룸",
+                    "pattern": "뉴스룸 상세",
+                    "title": "뉴스룸 상세",
+                    "thumbnail": true
+                }
+            ],
+            "Careers": [
+                {
+                    "file": "careers.webp",
+                    "menu": "채용",
+                    "pattern": "채용 목록",
+                    "title": "채용 목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "careers01.webp",
+                    "menu": "채용",
+                    "pattern": "채용 상세",
+                    "title": "채용 상세",
+                    "thumbnail": true
+                }
+            ],
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "기업소개",
+                    "pattern": "기업소개",
+                    "title": "기업소개",
+                    "thumbnail": true
+                }
+            ],
+            "Privacy": [
+                {
+                    "file": "privacy.webp",
+                    "menu": "개인정보처리방침",
+                    "pattern": "개인정보처리방침",
+                    "title": "개인정보처리방침",
+                    "thumbnail": true
+                }
+            ],
+            "Search": [
+                {
+                    "file": "search.webp",
+                    "menu": "검색",
+                    "pattern": "검색",
+                    "title": "검색",
+                    "thumbnail": true
+                }
             ]
         }
     }
