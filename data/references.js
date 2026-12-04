@@ -577,14 +577,14 @@ const sites = [
                     "file": "location.webp",
                     "menu": "Network",
                     "pattern": "오시는 길",
-                    "title": "사업장 안내",
+                    "title": "Network",
                     "thumbnail": true
                 },
                 {
                     "file": "location01.webp",
                     "menu": "Network",
                     "pattern": "오시는 길",
-                    "title": "사업장 안내 상세",
+                    "title": "Network 상세",
                     "thumbnail": true
                 }
             ],
@@ -593,7 +593,7 @@ const sites = [
                     "file": "technology.webp",
                     "menu": "Technology",
                     "pattern": "기술 소개",
-                    "title": "기술 소개",
+                    "title": "제강공정",
                     "thumbnail": true
                 }
             ],
@@ -680,7 +680,7 @@ const sites = [
                     "file": "ir03.webp",
                     "menu": "IR",
                     "pattern": "경영공시",
-                    "title": "결산공고 상",
+                    "title": "결산공고 상세",
                     "thumbnail": true
                 }
             ]
