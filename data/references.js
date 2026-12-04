@@ -528,6 +528,163 @@ const sites = [
                 }
             ]
         }
+    },
+    {
+        "id": 3,
+        "name": "대한제",
+        "category": "제조·산업",
+        "url": "https://www.dhscorp.kr/",
+        "folder": "대한제",
+        "fonts": {
+            "ko": "Pretendard",
+            "en": "Pretendard"
+        },
+        "colors": [
+            "#000000",
+            "#FF472D",
+            "#FF4204"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "메인",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "thumbnail": true
+                }
+            ],
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "기업소개",
+                    "pattern": "기업소개",
+                    "title": "기업소개",
+                    "thumbnail": true
+                }
+            ],
+            "History": [
+                {
+                    "file": "history.webp",
+                    "menu": "연혁",
+                    "pattern": "연혁",
+                    "title": "연혁",
+                    "thumbnail": true
+                }
+            ],
+            "Location": [
+                {
+                    "file": "location.webp",
+                    "menu": "Network",
+                    "pattern": "오시는 길",
+                    "title": "사업장 안내",
+                    "thumbnail": true
+                },
+                {
+                    "file": "location01.webp",
+                    "menu": "Network",
+                    "pattern": "오시는 길",
+                    "title": "사업장 안내 상세",
+                    "thumbnail": true
+                }
+            ],
+            "Technology": [
+                {
+                    "file": "technology.webp",
+                    "menu": "Technology",
+                    "pattern": "기술 소개",
+                    "title": "기술 소개",
+                    "thumbnail": true
+                }
+            ],
+            "Product": [
+                {
+                    "file": "product.webp",
+                    "menu": "Technology",
+                    "pattern": "제품 소개",
+                    "title": "제품 소개",
+                    "thumbnail": true
+                }
+            ],
+            "Awards": [
+                {
+                    "file": "awards.webp",
+                    "menu": "Technology",
+                    "pattern": "수상·인증",
+                    "title": "인증현황",
+                    "thumbnail": true
+                }
+            ],
+            "ESG": [
+                {
+                    "file": "esg.webp",
+                    "menu": "Sustainability",
+                    "pattern": "지속가능경영",
+                    "title": "환경에너지경영",
+                    "thumbnail": true
+                }
+            ],
+            "Careers": [
+                {
+                    "file": "careers.webp",
+                    "menu": "Recruit",
+                    "pattern": "채용 목록",
+                    "title": "인사제도",
+                    "thumbnail": true
+                },
+                {
+                    "file": "careers01.webp",
+                    "menu": "Recruit",
+                    "pattern": "채용 목록",
+                    "title": "직무소개",
+                    "thumbnail": true
+                },
+                {
+                    "file": "careers02.webp",
+                    "menu": "Recruit",
+                    "pattern": "채용 목록",
+                    "title": "복리후",
+                    "thumbnail": true
+                },
+                {
+                    "file": "careers03.webp",
+                    "menu": "Recruit",
+                    "pattern": "채용 목록",
+                    "title": "채용공지",
+                    "thumbnail": true
+                }
+            ],
+            "IR": [
+                {
+                    "file": "ir.webp",
+                    "menu": "IR",
+                    "pattern": "경영공시",
+                    "title": "공시정보",
+                    "thumbnail": true
+                },
+                {
+                    "file": "ir01.webp",
+                    "menu": "IR",
+                    "pattern": "경영공시",
+                    "title": "재무상태",
+                    "thumbnail": true
+                },
+                {
+                    "file": "ir02.webp",
+                    "menu": "IR",
+                    "pattern": "경영공시",
+                    "title": "결산공고",
+                    "thumbnail": true
+                },
+                {
+                    "file": "ir03.webp",
+                    "menu": "IR",
+                    "pattern": "경영공시",
+                    "title": "결산공고 상",
+                    "thumbnail": true
+                }
+            ]
+        }
     }
 
 ];
