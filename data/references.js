@@ -531,10 +531,10 @@ const sites = [
     },
     {
         "id": 3,
-        "name": "대한제",
+        "name": "대한제강",
         "category": "제조·산업",
         "url": "https://www.dhscorp.kr/",
-        "folder": "대한제",
+        "folder": "대한제강",
         "fonts": {
             "ko": "Pretendard",
             "en": "Pretendard"
