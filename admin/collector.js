@@ -156,7 +156,9 @@ function renderItem(item) {
     name.title = item.file.name;
     const del = document.createElement('button');
     del.className = 'remove';
-    del.textContent = '삭제';
+    del.innerHTML = '<i class="ph ph-trash" aria-hidden="true"></i>';
+    del.title = '이미지 삭제';
+    del.setAttribute('aria-label', '이미지 삭제');
     del.onclick = () => {
         if (busy) return;
         items = items.filter(x => x !== item);
@@ -174,7 +176,7 @@ function renderItem(item) {
         l.append(input);
         parent.append(l);
         if (select) {
-            option(input, '', 'UI 패턴 선택');
+            option(input, '', '페이지 유형 선택');
             for (const [major, patterns] of Object.entries(GROUPS)) {
                 const g = document.createElement('optgroup');
                 g.label = major;
@@ -186,7 +188,7 @@ function renderItem(item) {
         input.oninput = () => { item[key] = input.value; updateButtons(); };
         return input;
     }
-    const pattern = field(fields, 'UI 패턴', 'pattern', true);
+    const pattern = field(fields, '페이지 유형', 'pattern', true);
     item.patternSelect = pattern;
     const quick = document.createElement('button');
     quick.type = 'button'; quick.textContent = '+'; quick.className = 'quick-add';
@@ -194,9 +196,12 @@ function renderItem(item) {
     quick.onclick = () => openQuick('page', item);
     pattern.parentElement.insertBefore(quick, pattern);
     const type = document.createElement('select');
-    for (const v of ['', '목록', '상세', '입력', '완료']) option(type, v, v || '화면 유형 (선택)');
+    for (const v of ['', '목록', '상세', '입력', '완료']) option(type, v, v || '선택 안 함');
     type.onchange = () => { item.type = type.value; };
-    fields.append(type);
+    const typeLabel = document.createElement('label');
+    typeLabel.textContent = '화면 유형 (선택)';
+    typeLabel.append(type);
+    fields.append(typeLabel);
     const details = document.createElement('details');
     const summary = document.createElement('summary');
     summary.textContent = '세부 정보 수정 (선택)';

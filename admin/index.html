@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reference Collector</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
     <link rel="stylesheet" href="style.css">
     <script defer src="collector.js"></script>
     <script defer src="github.js"></script>
@@ -31,7 +32,7 @@
             </details>
         </aside>
         <section>
-            <div class="heading"><div><h1>화면 수집</h1><p>이미지를 추가하고 UI 패턴을 선택하세요.</p></div><span id="count">0개</span></div>
+            <div class="heading"><div><h1>화면 수집</h1><p>이미지를 추가하고 페이지 유형을 선택하세요.</p></div><span id="count">0개</span></div>
             <div id="drop">이미지를 여기에 드래그 앤 드롭<br><small>PNG · JPG · WebP</small><br><button id="pick">이미지 선택</button><input type="file" id="files" multiple accept="image/png,image/jpeg,image/webp" hidden></div>
             <div id="rows"></div>
             <p id="classification" role="status"></p>
@@ -44,7 +45,7 @@
         <div class="modal-body">
             <p>레퍼런스 등록을 위해 저장소를 연결해 주세요.</p>
             <div class="repo-info"><strong>formood/reference</strong><p>기본 브랜치</p></div>
-            <label>Personal Access Token<span class="token-wrap"><input id="token" type="password" autocomplete="off" placeholder="github_pat_..."><button id="showToken" type="button">보기</button></span></label>
+            <label>Personal Access Token<span class="token-wrap"><input id="token" type="password" autocomplete="off" placeholder="github_pat_..."><button id="showToken" type="button" aria-label="토큰 보기" title="토큰 보기"><i class="ph ph-eye" aria-hidden="true"></i></button></span></label>
             <a class="token-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">토큰 발급하기 ↗</a>
             <p id="gitError" role="alert"></p>
         </div>
@@ -53,8 +54,9 @@
     <dialog id="classificationDialog">
         <div class="modal-head"><h2>분류 관리</h2><button class="close" id="closeClassification" aria-label="닫기">×</button></div>
         <div class="modal-tabs"><button id="industryTab">산업군</button><button id="pageTab">페이지 유형</button></div>
+        <div class="classification-toolbar"><small id="classificationHint">드래그 또는 Alt + 방향키로 순서를 변경하세요.</small><button id="addIndustry">+ 산업군 추가</button><button id="addMajor">+ 대분류 추가</button></div>
         <div class="modal-body" id="classificationRows"></div>
-        <div class="modal-foot"><pre id="classificationStatus" role="status"></pre><div class="actions"><button id="addIndustry">산업군 추가</button><button id="addMajor">대분류 추가</button><button id="saveClassification" class="primary">저장 및 커밋</button></div></div>
+        <div class="modal-foot"><pre id="classificationStatus" role="status"></pre><div class="actions"><button id="cancelClassification">취소</button><button id="saveClassification" class="primary">저장 및 커밋</button></div></div>
     </dialog>
     <dialog id="quickDialog" class="small-dialog">
         <div class="modal-head"><h2>분류 추가</h2><button class="close" id="closeQuick" aria-label="닫기">×</button></div>

@@ -142,7 +142,7 @@ function applyClassification(config) {
     if (industries.includes(selected)) $('category').value=selected;
     for (const item of items) {
         const select=item.patternSelect;
-        select.replaceChildren(new Option('UI 패턴 선택',''));
+        select.replaceChildren(new Option('페이지 유형 선택',''));
         for (const [major, minors] of Object.entries(GROUPS)) {
             const group=document.createElement('optgroup'); group.label=major;
             for (const minor of minors) option(group,minor);
@@ -152,6 +152,7 @@ function applyClassification(config) {
         item.pattern=select.value;
     }
 }
+let dragState = null;
 let draft, renames, activeTab='industry', activeMajor='';
 function nameInput(label, old='') {
     const value=prompt(label,old);
@@ -165,11 +166,72 @@ function used(kind,name) {
 }
 function drawClassification() {
     const root=$('classificationRows'); root.replaceChildren();
-    function action(label,fn) {const b=document.createElement('button'); b.type='button'; b.textContent=label; b.onclick=()=>{try{fn();drawClassification();}catch(e){$('classificationStatus').textContent=e.message;}};return b;}
-    function row(parent,name,arr,index,rename,remove) {
-        const el=document.createElement('div'); el.className='classification-row'; const text=document.createElement('span'); text.textContent=name; el.append(text);
-        for(const delta of [-1,1]) {const b=action(delta<0?'↑':'↓',()=>{const other=index+delta;[arr[index],arr[other]]=[arr[other],arr[index]];}); b.disabled=index+delta<0||index+delta>=arr.length;el.append(b);}
-        el.append(action('수정',rename),action('삭제',remove));parent.append(el);
+    function action(label, fn) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.onclick = () => {
+            try { fn(); drawClassification(); }
+            catch (error) { $('classificationStatus').textContent = error.message; }
+        };
+        return button;
+    }
+    function iconAction(label, icon, fn) {
+        const button = action(label, fn);
+        button.innerHTML = `<i class="ph ph-${icon}" aria-hidden="true"></i>`;
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        button.className = 'icon-action' + (icon === 'trash' ? ' danger' : '');
+        return button;
+    }
+    function sortable(el, arr, index, commit) {
+        const handle = document.createElement('button');
+        handle.type = 'button';
+        handle.className = 'drag-handle';
+        handle.innerHTML = '<i class="ph ph-dots-six-vertical" aria-hidden="true"></i>';
+        handle.title = '순서 변경 (Alt + 방향키)';
+        handle.setAttribute('aria-label', handle.title);
+        handle.draggable = true;
+        function move(from, to) {
+            if (from === to || to < 0 || to >= arr.length) return;
+            arr.splice(to, 0, arr.splice(from, 1)[0]);
+            commit();
+            drawClassification();
+        }
+        handle.addEventListener('dragstart', event => {
+            dragState = { arr, index };
+            event.dataTransfer.setData('text/plain', String(index));
+            event.dataTransfer.effectAllowed = 'move';
+        });
+        handle.addEventListener('dragend', () => { dragState = null; });
+        el.addEventListener('dragover', event => {
+            if (dragState?.arr !== arr) return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = 'move';
+        });
+        el.addEventListener('drop', event => {
+            if (dragState?.arr !== arr) return;
+            event.preventDefault();
+            const from = dragState.index;
+            dragState = null;
+            move(from, index);
+        });
+        handle.addEventListener('keydown', event => {
+            if (!event.altKey || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+            event.preventDefault();
+            const to = index + (event.key === 'ArrowUp' ? -1 : 1);
+            move(index, to);
+        });
+        el.prepend(handle);
+    }
+    function row(parent, name, arr, index, rename, remove, commit = () => {}, drag = true) {
+        const el = document.createElement('div');
+        el.className = 'classification-row';
+        const text = document.createElement('span');
+        text.textContent = name;
+        el.append(text, iconAction('수정', 'pencil-simple', rename), iconAction('삭제', 'trash', remove));
+        if (drag) sortable(el, arr, index, commit);
+        parent.append(el);
     }
     $('industryTab').classList.toggle('active',activeTab==='industry'); $('pageTab').classList.toggle('active',activeTab==='page'); $('addIndustry').hidden=activeTab!=='industry'; $('addMajor').hidden=activeTab!=='page';
     if(activeTab==='industry') {
@@ -180,18 +242,26 @@ function drawClassification() {
     function reorder(obj,order){return Object.fromEntries(order.map(k=>[k,obj[k]]));}
     function unique(n){return !Object.values(draft.groups).some(g=>Object.hasOwn(g,n)||Object.values(g).flat().some(a=>a.toLowerCase()===n.toLowerCase()));}
     if(!majors.includes(activeMajor))activeMajor=majors[0];
-    majors.forEach(major=>{const b=action(major,()=>{activeMajor=major;});b.classList.toggle('active',major===activeMajor);rail.append(b);});
+    majors.forEach((major, index) => {
+        const line = document.createElement('div');
+        line.className = 'major-row';
+        const b = action(major, () => { activeMajor = major; });
+        b.classList.toggle('active', major === activeMajor);
+        line.append(b);
+        sortable(line, majors, index, () => { draft.groups = reorder(draft.groups, majors); });
+        rail.append(line);
+    });
     majors.forEach((major,i)=>{if(major!==activeMajor)return;
         const section=document.createElement('section');section.className='classification-group';panel.append(section);
-        row(section,major,majors,i,()=>{const n=nameInput('대분류 수정',major);if(!n||n===major)return;if(Object.hasOwn(draft.groups,n))throw Error('중복 분류');draft.groups=Object.fromEntries(Object.entries(draft.groups).map(([k,v])=>[k===major?n:k,v]));},()=>{if(Object.keys(draft.groups[major]).length)throw Error('하위분류를 먼저 삭제하세요.');delete draft.groups[major];});
-        const majorRow=section.firstChild; for(const b of [...majorRow.querySelectorAll('button')].slice(0,2)){const old=b.onclick;b.onclick=()=>{old();draft.groups=reorder(draft.groups,majors);drawClassification();};}
+        row(section,major,majors,i,()=>{const n=nameInput('대분류 수정',major);if(!n||n===major)return;if(Object.hasOwn(draft.groups,n))throw Error('중복 분류');draft.groups=Object.fromEntries(Object.entries(draft.groups).map(([k,v])=>[k===major?n:k,v]));},()=>{if(Object.keys(draft.groups[major]).length)throw Error('하위분류를 먼저 삭제하세요.');delete draft.groups[major];}, () => {}, false);
         const inner=document.createElement('div');inner.className='classification-minors';section.append(inner);const minors=Object.keys(draft.groups[major]);
-        minors.forEach((minor,j)=>{row(inner,minor,minors,j,()=>{const n=nameInput('하위분류 수정',minor);if(!n||n===minor)return;if(!unique(n))throw Error('중복 분류 또는 기존 별칭');draft.groups[major]=Object.fromEntries(Object.entries(draft.groups[major]).map(([k,v])=>[k===minor?n:k,k===minor?[...v,minor]:v]));renames.push(['pattern',minor,n]);},()=>{if(used('pattern',minor)||renames.some(x=>x[2]===minor))throw Error('사용 중인 분류는 삭제할 수 없습니다.');delete draft.groups[major][minor];});const r=inner.lastChild;for(const b of [...r.querySelectorAll('button')].slice(0,2)){const old=b.onclick;b.onclick=()=>{old();draft.groups[major]=reorder(draft.groups[major],minors);drawClassification();};}});
+        minors.forEach((minor,j)=>{row(inner,minor,minors,j,()=>{const n=nameInput('하위분류 수정',minor);if(!n||n===minor)return;if(!unique(n))throw Error('중복 분류 또는 기존 별칭');draft.groups[major]=Object.fromEntries(Object.entries(draft.groups[major]).map(([k,v])=>[k===minor?n:k,k===minor?[...v,minor]:v]));renames.push(['pattern',minor,n]);},()=>{if(used('pattern',minor)||renames.some(x=>x[2]===minor))throw Error('사용 중인 분류는 삭제할 수 없습니다.');delete draft.groups[major][minor];}, () => { draft.groups[major] = reorder(draft.groups[major], minors); });});
         inner.append(action('+ 하위분류 추가',()=>{const n=nameInput('하위분류 이름');if(!n)return;if(!unique(n))throw Error('중복 분류 또는 기존 별칭');draft.groups[major][n]=[];}));
     });
 }
 $('manage').onclick=()=>{if(busy||!snapshot)return;hideMenu();draft=structuredClone(pendingConfig||readClassification(snapshot.archiveText));renames=[];$('classificationStatus').textContent='';drawClassification();$('classificationDialog').showModal();};
 $('closeClassification').onclick=()=>{if(!busy)$('classificationDialog').close();};
+$('cancelClassification').onclick = $('closeClassification').onclick;
 $('addIndustry').onclick=()=>{try{const n=nameInput('산업군 이름');if(n){if(draft.industries.includes(n))throw Error('중복 분류');draft.industries.push(n);drawClassification();}}catch(e){$('classificationStatus').textContent=e.message;}};
 $('addMajor').onclick=()=>{try{const n=nameInput('대분류 이름');if(n){if(Object.hasOwn(draft.groups,n))throw Error('중복 분류');draft.groups[n]={};drawClassification();}}catch(e){$('classificationStatus').textContent=e.message;}};
 function migrateClassification(text, changes) {
@@ -219,7 +289,7 @@ $('saveClassification').onclick=async()=>{
 
 function hideMenu(){ $('settingsMenu').hidden=true; $('settings').setAttribute('aria-expanded','false'); }
 document.addEventListener('click', e=>{if(!e.target.closest('.settings-wrap'))hideMenu();});
-$('showToken').onclick=()=>{const input=$('token');input.type=input.type==='password'?'text':'password';$('showToken').textContent=input.type==='password'?'보기':'숨기기';};
+$('showToken').onclick=()=>{const input=$('token');input.type=input.type==='password'?'text':'password';const button = $('showToken'); const hidden = input.type === 'password'; button.innerHTML = `<i class="ph ph-eye${hidden ? '' : '-slash'}" aria-hidden="true"></i>`; button.title = hidden ? '토큰 보기' : '토큰 숨기기'; button.setAttribute('aria-label', button.title);};
 $('industryTab').onclick=()=>{activeTab='industry';drawClassification();};
 $('pageTab').onclick=()=>{activeTab='page';drawClassification();};
 $('closePreview').onclick=$('previewDone').onclick=()=>$('previewDialog').close();
