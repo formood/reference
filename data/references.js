@@ -312,6 +312,15 @@ const sites = [
             Newsroom: [
                 { file: "newsroom.webp", menu: "뉴스", pattern: "뉴스", title: "뉴스 목록", thumbnail: true, type: "목록" },
                 { file: "newsroom01.webp", menu: "뉴스", pattern: "뉴스", title: "뉴스 상세", thumbnail: true, type: "상세" }
+            ],
+            "Privacy": [
+                {
+                    "file": "privacy.webp",
+                    "menu": "영상정보처리기기 운영·관리 방침",
+                    "pattern": "개인정보처리방침",
+                    "title": "영상정보처리기기 운영·관리 방침",
+                    "thumbnail": true
+                }
             ]
         }
     }
