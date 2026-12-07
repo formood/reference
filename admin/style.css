@@ -1,0 +1,92 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: Pretendard, 'Malgun Gothic', sans-serif; background: #151515; color: #f5f5f5; }
+body { margin: 0; }
+header { display: flex; align-items: center; gap: 20px; padding: 20px 5%; border-bottom: 1px solid #333; }
+header strong { font-size: 28px; }
+header #connection { margin-left: auto; }
+header { gap: 16px; }
+header span, small, p { color: #aaa; font-size: 13px; }
+main { max-width: 1600px; margin: auto; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; padding: 36px 5%; }
+aside { border-right: 1px solid #333; padding-right: 28px; }
+h2 { font-size: 18px; margin: 0 0 20px; }
+h1 { font-size: 28px; margin: 0; }
+label { display: block; font-size: 13px; margin: 14px 0; }
+input, select, button { font: inherit; color: inherit; background: #242424; border: 1px solid #444; border-radius: 8px; padding: 11px; min-width: 0; }
+label input, label select { display: block; width: 100%; margin-top: 7px; }
+button, summary { cursor: pointer; }
+button:hover { background: #383838; }
+button:disabled { opacity: .45; cursor: default; }
+details { margin-top: 24px; }
+summary { color: #aaa; font-size: 13px; }
+.heading, .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#drop { border: 1px dashed #555; border-radius: 12px; padding: 28px; text-align: center; line-height: 2; margin: 20px 0 28px; }
+#drop.over { background: #303b48; }
+#rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 24px; align-items: start; }
+.item { min-width: 0; background: #222; border-radius: 14px; overflow: hidden; }
+.item img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; cursor: zoom-in; }
+.fields { padding: 16px; min-width: 0; }
+.fields label { margin: 8px 0; }
+.filename { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item details { margin-top: 12px; }
+.item .remove { font-size: 12px; padding: 5px 9px; }
+.actions { justify-content: flex-end; margin-top: 28px; flex-wrap: wrap; }
+.primary { background: #f5f5f5; color: #151515; font-weight: bold; }
+.primary:hover { background: #ddd; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; color: #bbb; font: 13px/1.7 monospace; }
+dialog { width: min(460px, 90vw); background: #222; color: inherit; border: 1px solid #444; border-radius: 16px; padding: 24px; }
+dialog::backdrop { background: #000a; }
+dialog small { display: block; margin: 10px 0 22px; overflow-wrap: anywhere; }
+dialog h2 { margin: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; gap: 28px; } aside { border: 0; padding: 0; } header span { font-size: 11px; } }
+
+.item.unclassified { outline: 1px solid #9b7848; outline-offset: -1px; }
+#classification { margin: 12px 0 0; }
+#classification:empty { display: none; }
+
+.back { color: inherit; text-decoration: none; }
+
+#classificationDialog { width: min(760px, 94vw); max-height: 85vh; overflow: auto; }
+.classification-row { display:flex; gap:6px; align-items:center; margin:6px 0; }
+.classification-row span { flex:1; overflow-wrap:anywhere; }
+.classification-group { padding:12px 0; border-bottom:1px solid #444; }
+.classification-minors { padding-left:20px; }
+
+/* Stable modal layout */
+.settings-wrap { position: relative; }
+#settingsMenu { position: absolute; right: 0; top: calc(100% + 8px); width: 190px; padding: 8px; background: #262626; border: 1px solid #383838; border-radius: 12px; z-index: 5; }
+#settingsMenu button { display: block; width: 100%; text-align: left; border: 0; background: transparent; }
+#settingsMenu button:hover { background: #383838; }
+.field-heading { display: flex; align-items: center; justify-content: space-between; }
+#quickIndustry, .quick-add { border: 0; background: transparent; padding: 0 5px; font-size: 18px; line-height: 1; }
+.quick-add { float: right; }
+dialog, #classificationDialog { width: min(440px, calc(100vw - 32px)); height: min(480px, calc(100dvh - 32px)); max-height: none; margin: auto; padding: 28px; border-radius: 24px; overflow: hidden; }
+dialog[open] { display: flex; flex-direction: column; gap: 16px; }
+#classificationDialog { width: min(800px, calc(100vw - 32px)); height: min(640px, calc(100dvh - 32px)); }
+dialog::backdrop { background: #000b; backdrop-filter: blur(3px); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; flex: none; }
+.modal-head h2 { font-size: 22px; }
+.close { width: 36px; height: 36px; border-radius: 50%; padding: 0; border: 0; font-size: 24px; line-height: 1; }
+.modal-body { flex: 1; min-height: 0; overflow: auto; scrollbar-gutter: stable; padding-right: 4px; margin: 0; }
+.modal-foot { flex: none; }
+.modal-foot > button { width: 100%; margin-bottom: 6px; }
+.modal-foot small { margin: 6px 0 0; }
+.modal-foot .actions { margin: 0; }
+.repo-info { background: #2c2c2c; border-radius: 12px; padding: 14px; }
+.repo-info p { margin: 5px 0 0; }
+.token-wrap { display: flex; align-items: center; gap: 6px; }
+.token-wrap input { flex: 1; }
+.token-wrap button { margin-top: 7px; }
+.token-link { color: #aaa; font-size: 13px; }
+#gitError, #quickError, #classificationStatus { color: #ffb4a8; overflow-wrap: anywhere; }
+#classificationStatus { max-height: 48px; overflow: auto; margin: 0 0 8px; }
+.modal-tabs { display: flex; gap: 8px; flex: none; }
+.modal-tabs button { flex: 1; }
+.modal-tabs .active, .major-rail .active { background: #444; color: white; }
+.classification-layout { display: grid; grid-template-columns: minmax(100px, 30%) minmax(0, 1fr); gap: 16px; }
+.major-rail { border-right: 1px solid #444; padding-right: 12px; }
+.major-rail button { display: block; width: 100%; text-align: left; margin-bottom: 4px; border: 0; }
+.classification-row button { padding: 6px; font-size: 12px; }
+.classification-group { padding: 0; border: 0; }
+.classification-minors { padding-left: 0; }
+@media(max-width: 480px) { dialog, #classificationDialog { padding: 16px; } .classification-layout { gap: 8px; } .classification-row { flex-wrap: wrap; } }

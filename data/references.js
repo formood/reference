@@ -261,9 +261,9 @@ const sites = [
                 { file: "esg.webp", menu: "Sustainability", pattern: "ESG", title: "환경에너지경영", thumbnail: true }
             ],
             Careers: [
-                { file: "careers.webp", menu: "Recruit", pattern: "채용 안내", title: "인사제도", thumbnail: true },
-                { file: "careers01.webp", menu: "Recruit", pattern: "채용 안내", title: "직무소개", thumbnail: true },
-                { file: "careers02.webp", menu: "Recruit", pattern: "채용 안내", title: "복리후생", thumbnail: true },
+                { file: "careers.webp", menu: "Recruit", pattern: "인사제도", title: "인사제도", thumbnail: true },
+                { file: "careers01.webp", menu: "Recruit", pattern: "직무소개", title: "직무소개", thumbnail: true },
+                { file: "careers02.webp", menu: "Recruit", pattern: "복리후생", title: "복리후생", thumbnail: true },
                 { file: "careers03.webp", menu: "Recruit", pattern: "채용공고", title: "채용공지", thumbnail: true, type: "목록" }
             ],
             IR: [

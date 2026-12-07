@@ -1,109 +1,421 @@
-const ARCHIVE_PATTERN_GROUPS = {
-    "메인": {
-        "메인": ["Main", "Home"],
-        "랜딩페이지": ["Landing"],
-        "인트로": ["Intro", "Splash"],
-        "온보딩": ["Onboarding"]
-    },
-    "소개": {
-        "기업소개": ["About", "Company", "Introduction", "Overview"],
-        "브랜드 소개": ["Brand", "Brand Story", "Identity"],
-        "인사말": ["CEO", "Greeting"],
-        "연혁": ["History"],
-        "비전·미션": ["Vision", "Mission", "Values"],
-        "조직도": ["Organization", "Team"],
-        "고객사·파트너사": ["Clients", "Partners"],
-        "수상·인증": ["Awards", "Certification"],
-        "사업장 안내": [],
-        "오시는 길": ["Location", "Directions"]
-    },
-    "사업": {
-        "사업": ["사업소개", "Business"],
-        "서비스": ["서비스 소개", "Service", "Platform", "Features"],
-        "솔루션": ["솔루션 소개", "Solution"],
-        "기술": ["기술 소개", "Technology"],
-        "제품": ["제품 소개", "Product", "Products", "제품 목록", "제품 상세"],
-        "수행실적": ["References", "Case Study", "수행실적 목록", "수행실적 상세"],
-        "이용 안내": ["Process"],
-        "요금 안내": ["Pricing", "Plans"]
-    },
-    "경영": {
-        "ESG": ["지속가능경영", "ESG"],
-        "IR": ["경영공시", "IR"],
-        "정보보호": []
-    },
-    "채용": {
-        "채용 안내": [],
-        "채용공고": ["채용 목록", "채용", "Careers", "Recruit", "채용 상세"]
-    },
-    "콘텐츠": {
-        "공지사항": ["Notice", "Announcement", "Board", "공지사항 목록", "공지사항 상세"],
-        "뉴스": ["뉴스룸", "News", "Newsroom", "Press", "Media", "뉴스 목록", "뉴스 상세", "뉴스룸 목록", "뉴스룸 상세"],
-        "스토리": ["스토리 목록", "스토리 상세", "Stories"],
-        "블로그": ["Blog", "Article", "Magazine", "블로그 목록", "블로그 상세"],
-        "자료실": ["Resources", "Download", "자료실 목록", "자료실 상세"],
-        "FAQ": ["FAQ", "Q&A"],
-        "이벤트": ["Event", "Campaign"],
-        "갤러리": ["Gallery", "Photography", "Video", "Collection", "Lookbook", "Catalog", "갤러리 목록", "갤러리 상세"],
-        "포트폴리오": ["Portfolio", "Project", "Projects", "Works", "Showcase", "포트폴리오 목록", "포트폴리오 상세"],
-        "전시": ["Exhibition", "전시 목록", "전시 상세"],
-        "아카이브": ["Archive", "아카이브 목록", "아카이브 상세"]
-    },
-    "탐색": {
-        "전체 메뉴": ["메뉴", "Menu"],
-        "검색": ["Search", "검색 결과", "Search Results"],
-        "비교": ["비교하기", "Comparison"],
-        "지도": ["Map"],
-        "뷰어": ["Viewer"]
-    },
-    "참여": {
-        "신청": ["신청 안내", "Application Guide", "신청하기", "Apply", "Application", "Registration", "Form", "신청 완료", "Complete"],
-        "문의": ["문의하기", "Contact", "Inquiry", "Request", "Quote", "Support", "Feedback"],
-        "상담": ["상담하기", "Consultation"],
-        "예약": ["예약하기", "Reservation", "Booking"],
-        "설문": ["설문조사", "Survey"],
-        "투표": ["투표하기", "Vote"],
-        "구독": ["구독하기", "Subscription", "Newsletter"]
-    },
-    "커머스": {
-        "상품": ["상품 목록", "Product List", "상품 상세", "Product Detail"],
-        "장바구니": ["Cart"],
-        "주문": ["주문하기", "Order", "Checkout"],
-        "결제": ["결제하기", "Payment", "구매 완료", "Purchase Complete"]
-    },
-    "회원": {
-        "로그인": ["Login", "Sign In", "Logout"],
-        "회원가입": ["Signup", "Sign Up", "Register"],
-        "약관동의": ["Consent"],
-        "본인인증": ["Verification", "Authentication"],
-        "계정 찾기": ["아이디·비밀번호 찾기", "Find ID", "Find Password", "Reset Password"]
-    },
-    "마이페이지": {
-        "대시보드": ["Dashboard"],
-        "마이페이지": ["Mypage", "My Page", "My Account", "Account"],
-        "회원정보": ["Profile", "회원정보 변경", "비밀번호 변경", "Edit Profile", "Change Password"],
-        "활동내역": ["Activity", "출품내역", "Submission History"],
-        "신청내역": ["Application History"],
-        "주문내역": ["Order History"],
-        "결제내역": ["Payment History"],
-        "북마크": ["북마크·찜", "Bookmarks", "Favorites", "Wishlist"],
-        "알림": ["Notifications"],
-        "설정": ["Settings"],
-        "회원탈퇴": ["Withdrawal"]
-    },
-    "기타": {
-        "개인정보처리방침": ["Privacy", "Privacy Policy"],
-        "이용약관": ["Terms", "Terms of Service", "Cookie Policy"],
-        "사이트맵": ["Sitemap"],
-        "오류": ["오류 페이지", "Error", "404", "500"],
-        "점검": ["점검 안내", "Maintenance", "Coming Soon"],
-        "팝업·모달": ["Popup", "Modal"],
-        "로딩": ["Loading"],
-        "빈 화면": ["Empty State"]
+const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
+    "industries": [
+        "IT·테크",
+        "금융",
+        "제조·산업",
+        "건축·부동산",
+        "자동차·모빌리티",
+        "패션·뷰티",
+        "식품·외식",
+        "유통·커머스",
+        "문화·예술",
+        "미디어·엔터테인먼트",
+        "교육·연구",
+        "의료·헬스케어",
+        "여행·레저",
+        "생활·리빙",
+        "디자인·에이전시",
+        "전문서비스",
+        "공공·기관",
+        "기타"
+    ],
+    "groups": {
+        "메인": {
+            "메인": [
+                "Main",
+                "Home"
+            ],
+            "랜딩페이지": [
+                "Landing"
+            ],
+            "인트로": [
+                "Intro",
+                "Splash"
+            ],
+            "온보딩": [
+                "Onboarding"
+            ]
+        },
+        "소개": {
+            "기업소개": [
+                "About",
+                "Company",
+                "Introduction",
+                "Overview"
+            ],
+            "브랜드 소개": [
+                "Brand",
+                "Brand Story",
+                "Identity"
+            ],
+            "인사말": [
+                "CEO",
+                "Greeting"
+            ],
+            "연혁": [
+                "History"
+            ],
+            "비전·미션": [
+                "Vision",
+                "Mission",
+                "Values"
+            ],
+            "조직도": [
+                "Organization",
+                "Team"
+            ],
+            "고객사·파트너사": [
+                "Clients",
+                "Partners"
+            ],
+            "수상·인증": [
+                "Awards",
+                "Certification"
+            ],
+            "사업장 안내": [],
+            "오시는 길": [
+                "Location",
+                "Directions"
+            ]
+        },
+        "사업": {
+            "사업": [
+                "사업소개",
+                "Business"
+            ],
+            "서비스": [
+                "서비스 소개",
+                "Service",
+                "Platform",
+                "Features"
+            ],
+            "솔루션": [
+                "솔루션 소개",
+                "Solution"
+            ],
+            "기술": [
+                "기술 소개",
+                "Technology"
+            ],
+            "제품": [
+                "제품 소개",
+                "Product",
+                "Products",
+                "제품 목록",
+                "제품 상세"
+            ],
+            "수행실적": [
+                "References",
+                "Case Study",
+                "수행실적 목록",
+                "수행실적 상세"
+            ],
+            "이용 안내": [
+                "Process"
+            ],
+            "요금 안내": [
+                "Pricing",
+                "Plans"
+            ]
+        },
+        "경영": {
+            "ESG": [
+                "지속가능경영",
+                "ESG"
+            ],
+            "IR": [
+                "경영공시",
+                "IR"
+            ],
+            "정보보호": []
+        },
+        "채용": {
+            "채용 안내": [],
+            "인사제도": [],
+            "직무소개": [],
+            "복리후생": [],
+            "임직원 인터뷰": [],
+            "채용공고": [
+                "채용 목록",
+                "채용",
+                "Careers",
+                "Recruit",
+                "채용 상세"
+            ]
+        },
+        "콘텐츠": {
+            "공지사항": [
+                "Notice",
+                "Announcement",
+                "Board",
+                "공지사항 목록",
+                "공지사항 상세"
+            ],
+            "뉴스": [
+                "뉴스룸",
+                "News",
+                "Newsroom",
+                "Press",
+                "Media",
+                "뉴스 목록",
+                "뉴스 상세",
+                "뉴스룸 목록",
+                "뉴스룸 상세"
+            ],
+            "스토리": [
+                "스토리 목록",
+                "스토리 상세",
+                "Stories"
+            ],
+            "블로그": [
+                "Blog",
+                "Article",
+                "Magazine",
+                "블로그 목록",
+                "블로그 상세"
+            ],
+            "자료실": [
+                "Resources",
+                "Download",
+                "자료실 목록",
+                "자료실 상세"
+            ],
+            "FAQ": [
+                "FAQ",
+                "Q&A"
+            ],
+            "이벤트": [
+                "Event",
+                "Campaign"
+            ],
+            "갤러리": [
+                "Gallery",
+                "Photography",
+                "Video",
+                "Collection",
+                "Lookbook",
+                "Catalog",
+                "갤러리 목록",
+                "갤러리 상세"
+            ],
+            "포트폴리오": [
+                "Portfolio",
+                "Project",
+                "Projects",
+                "Works",
+                "Showcase",
+                "포트폴리오 목록",
+                "포트폴리오 상세"
+            ],
+            "전시": [
+                "Exhibition",
+                "전시 목록",
+                "전시 상세"
+            ],
+            "아카이브": [
+                "Archive",
+                "아카이브 목록",
+                "아카이브 상세"
+            ]
+        },
+        "탐색": {
+            "전체 메뉴": [
+                "메뉴",
+                "Menu"
+            ],
+            "검색": [
+                "Search",
+                "검색 결과",
+                "Search Results"
+            ],
+            "비교": [
+                "비교하기",
+                "Comparison"
+            ],
+            "지도": [
+                "Map"
+            ],
+            "뷰어": [
+                "Viewer"
+            ]
+        },
+        "참여": {
+            "신청": [
+                "신청 안내",
+                "Application Guide",
+                "신청하기",
+                "Apply",
+                "Application",
+                "Registration",
+                "Form",
+                "신청 완료",
+                "Complete"
+            ],
+            "문의": [
+                "문의하기",
+                "Contact",
+                "Inquiry",
+                "Request",
+                "Quote",
+                "Support",
+                "Feedback"
+            ],
+            "상담": [
+                "상담하기",
+                "Consultation"
+            ],
+            "예약": [
+                "예약하기",
+                "Reservation",
+                "Booking"
+            ],
+            "설문": [
+                "설문조사",
+                "Survey"
+            ],
+            "투표": [
+                "투표하기",
+                "Vote"
+            ],
+            "구독": [
+                "구독하기",
+                "Subscription",
+                "Newsletter"
+            ]
+        },
+        "커머스": {
+            "상품": [
+                "상품 목록",
+                "Product List",
+                "상품 상세",
+                "Product Detail"
+            ],
+            "장바구니": [
+                "Cart"
+            ],
+            "주문": [
+                "주문하기",
+                "Order",
+                "Checkout"
+            ],
+            "결제": [
+                "결제하기",
+                "Payment",
+                "구매 완료",
+                "Purchase Complete"
+            ]
+        },
+        "회원": {
+            "로그인": [
+                "Login",
+                "Sign In",
+                "Logout"
+            ],
+            "회원가입": [
+                "Signup",
+                "Sign Up",
+                "Register"
+            ],
+            "약관동의": [
+                "Consent"
+            ],
+            "본인인증": [
+                "Verification",
+                "Authentication"
+            ],
+            "계정 찾기": [
+                "아이디·비밀번호 찾기",
+                "Find ID",
+                "Find Password",
+                "Reset Password"
+            ]
+        },
+        "마이페이지": {
+            "대시보드": [
+                "Dashboard"
+            ],
+            "마이페이지": [
+                "Mypage",
+                "My Page",
+                "My Account",
+                "Account"
+            ],
+            "회원정보": [
+                "Profile",
+                "회원정보 변경",
+                "비밀번호 변경",
+                "Edit Profile",
+                "Change Password"
+            ],
+            "활동내역": [
+                "Activity",
+                "출품내역",
+                "Submission History"
+            ],
+            "신청내역": [
+                "Application History"
+            ],
+            "주문내역": [
+                "Order History"
+            ],
+            "결제내역": [
+                "Payment History"
+            ],
+            "북마크": [
+                "북마크·찜",
+                "Bookmarks",
+                "Favorites",
+                "Wishlist"
+            ],
+            "알림": [
+                "Notifications"
+            ],
+            "설정": [
+                "Settings"
+            ],
+            "회원탈퇴": [
+                "Withdrawal"
+            ]
+        },
+        "기타": {
+            "개인정보처리방침": [
+                "Privacy",
+                "Privacy Policy"
+            ],
+            "이용약관": [
+                "Terms",
+                "Terms of Service",
+                "Cookie Policy"
+            ],
+            "사이트맵": [
+                "Sitemap"
+            ],
+            "오류": [
+                "오류 페이지",
+                "Error",
+                "404",
+                "500"
+            ],
+            "점검": [
+                "점검 안내",
+                "Maintenance",
+                "Coming Soon"
+            ],
+            "팝업·모달": [
+                "Popup",
+                "Modal"
+            ],
+            "로딩": [
+                "Loading"
+            ],
+            "빈 화면": [
+                "Empty State"
+            ]
+        }
     }
-};
-
-const ARCHIVE_INDUSTRIES = ["IT·테크", "금융", "제조·산업", "건축·부동산", "자동차·모빌리티", "패션·뷰티", "식품·외식", "유통·커머스", "문화·예술", "미디어·엔터테인먼트", "교육·연구", "의료·헬스케어", "여행·레저", "생활·리빙", "디자인·에이전시", "전문서비스", "공공·기관", "기타"];
+} /* CLASSIFICATION_END */;
+const ARCHIVE_PATTERN_GROUPS = ARCHIVE_CLASSIFICATION.groups;
+const ARCHIVE_INDUSTRIES = ARCHIVE_CLASSIFICATION.industries;
 const ARCHIVE_SCREEN_TYPES = ["목록", "상세", "입력", "완료"];
 
 const patternLookup = new Map();
@@ -203,7 +515,6 @@ const industryOptions = ['전체', ...ARCHIVE_INDUSTRIES.filter(x => registeredI
 let searchTimer;
 let mode = 'home', category = '전체', query = '', screenFilter = 'All', site = null, viewIndex = 0, viewList = [];
 let patternSubcategory = 'All';
-let pageTypeFilter = 'All';
 let visibleRows = [];
 let rowGroups = new Map();
 const PAGE_SIZE = 12;
@@ -344,7 +655,7 @@ function renderSidebar(filters, options, selected, onChange, label) {
 function renderPatternFilters() {
     const filters = document.querySelector('#filters');
     const majors = ['전체', ...Object.keys(ARCHIVE_PATTERN_GROUPS).filter(major => allScreens.some(screen => getPatternCategory(screen) === major))];
-    const minors = [...new Set(allScreens.filter(screen => getPatternCategory(screen) === category).map(screen => getPatternInfo(screen).minor))];
+    const minors = Object.keys(ARCHIVE_PATTERN_GROUPS[category] || {}).filter(minor => allScreens.some(screen => getPatternCategory(screen) === category && getPatternInfo(screen).minor === minor));
     const signature = JSON.stringify([majors, minors, category, patternSubcategory]);
     if (filters.dataset.signature === signature) return;
 
@@ -373,7 +684,6 @@ function renderPatternFilters() {
         button.onclick = () => {
             category = active && value !== '전체' ? '전체' : value;
             patternSubcategory = 'All';
-            pageTypeFilter = 'All';
             renderGrid();
             scrollAfterFilter();
         };
@@ -395,7 +705,6 @@ function renderPatternFilters() {
                 item.onclick = () => {
                     if (patternSubcategory === minor) return;
                     patternSubcategory = minor;
-                    pageTypeFilter = 'All';
                     renderGrid();
                     scrollAfterFilter();
                 };
@@ -470,30 +779,6 @@ else {
             rows.push({ s, j: null });
     }
 }
-    if (mode === 'patterns') {
-        const types = ARCHIVE_SCREEN_TYPES.filter(type => rows.some(({ s, j }) => s.screens[j].type === type));
-        if (!types.includes(pageTypeFilter)) pageTypeFilter = 'All';
-        const count = document.querySelector('#count');
-        let controls = document.querySelector('#pageTypeFilters');
-        if (!controls) {
-            controls = document.createElement('span');
-            controls.id = 'pageTypeFilters';
-            controls.style.cssText = 'display:inline-flex;flex-wrap:wrap;gap:8px;margin-right:16px';
-            count.before(controls);
-        }
-        controls.replaceChildren();
-        if (types.length) for (const type of ['All', ...types]) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'pill';
-            button.textContent = type === 'All' ? '전체' : type;
-            button.setAttribute('aria-pressed', String(type === pageTypeFilter));
-            button.style.opacity = type === pageTypeFilter ? '1' : '.55';
-            button.onclick = () => { pageTypeFilter = type; renderGrid(); scrollAfterFilter(); };
-            controls.append(button);
-        }
-        if (pageTypeFilter !== 'All') rows = rows.filter(({ s, j }) => s.screens[j].type === pageTypeFilter);
-    }
     const groupKey = ({ s, j }) => mode === 'detail' ? getWebsiteGroup(s.screens[j]) : JSON.stringify([getPatternInfo(s.screens[j]).major, getPatternInfo(s.screens[j]).minor]);
     rowGroups = new Map();
     if (['detail', 'patterns'].includes(mode)) {
@@ -506,7 +791,7 @@ else {
     } else {
         visibleRows = rows;
     }
-    const nextKey = JSON.stringify([mode, site?.id, category, query, screenFilter, patternSubcategory, pageTypeFilter]);
+    const nextKey = JSON.stringify([mode, site?.id, category, query, screenFilter, patternSubcategory]);
     const changed = renderKey !== nextKey;
     const hadContent = Boolean(renderKey);
     renderKey = nextKey;
@@ -659,7 +944,6 @@ function route() {
     resetHeaderSearch();
     screenFilter = 'All';
     patternSubcategory = 'All';
-    pageTypeFilter = 'All';
     if (mode === 'detail') {
         site = sites.find(s => String(s.id) === h.slice(5));
         if (!site) {
@@ -883,6 +1167,15 @@ function resetHeaderSearch() {
 }
 
 function initStaticUI() {
+    const adminNav = document.querySelector("header nav");
+    if (adminNav) {
+        const link = document.createElement("a");
+        link.href = "admin/";
+        link.className = "header-icon";
+        link.setAttribute("aria-label", "관리자");
+        link.innerHTML = icon("plus");
+        adminNav.append(link);
+    }
     document.querySelector('nav a[href="#explore"]')?.replaceChildren('Websites');
     document.querySelector('nav a[href="#patterns"]')?.replaceChildren('Pages');
     const headerMark = document.querySelector('nav a[href="#bookmarks"]');
