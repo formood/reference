@@ -410,7 +410,8 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
             ],
             "빈 화면": [
                 "Empty State"
-            ]
+            ],
+            "테스트": []
         }
     }
 } /* CLASSIFICATION_END */;
