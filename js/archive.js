@@ -487,6 +487,33 @@ function getWebsiteGroup(screen) {
     return menu ? (WEBSITE_LABELS[menu] || menu) : WEBSITE_LABELS[screen.name] || getPatternInfo(screen).minor;
 }
 
+// Sort display groups by classification without changing stored screen indices.
+function getPatternOrder(screen) {
+    const { major, minor } = getPatternInfo(screen);
+    const majors = Object.keys(ARCHIVE_PATTERN_GROUPS);
+    const majorIndex = majors.indexOf(major);
+    const minors = Object.keys(ARCHIVE_PATTERN_GROUPS[major] || {});
+    const minorIndex = minors.indexOf(minor);
+    return [majorIndex < 0 ? majors.length : majorIndex,
+        minorIndex < 0 ? minors.length : minorIndex];
+}
+
+function comparePatternOrder(a, b) {
+    return a[0] - b[0] || a[1] - b[1];
+}
+
+function getOrderedWebsiteGroups(reference) {
+    const groups = new Map();
+    for (const screen of reference.screens) {
+        const menu = getWebsiteGroup(screen);
+        const order = getPatternOrder(screen);
+        if (!groups.has(menu) || comparePatternOrder(order, groups.get(menu)) < 0) {
+            groups.set(menu, order);
+        }
+    }
+    return [...groups.keys()].sort((a, b) => comparePatternOrder(groups.get(a), groups.get(b)));
+}
+
 function getScreenTitle(screen) {
     return screen.title?.trim() ? screen.title.trim() : getPatternInfo(screen).minor;
 }
@@ -749,7 +776,7 @@ function renderGrid() {
     return; let rows = []; if (mode === 'detail') {
     rows = site.screens.map((x, j) => ({ s: site, j })).filter(({ j }) => (screenFilter === 'All' || getWebsiteGroup(site.screens[j]) === screenFilter) && [site.name, site.category, getScreenTitle(site.screens[j]), getWebsiteGroup(site.screens[j])].join(' ').toLowerCase().includes(query.toLowerCase()));
     const filters = document.querySelector('#filters');
-    renderSidebar(filters, ['All', ...new Set(site.screens.map(getWebsiteGroup))], screenFilter, setScreen, 'Menus');
+    renderSidebar(filters, ['All', ...getOrderedWebsiteGroups(site)], screenFilter, setScreen, 'Menus');
 
 }
 else {
@@ -786,6 +813,15 @@ else {
             const key = groupKey(row);
             if (!rowGroups.has(key)) rowGroups.set(key, []);
             rowGroups.get(key).push(row);
+        }
+        if (mode === 'detail') {
+            rowGroups = new Map(getOrderedWebsiteGroups(site)
+                .filter(key => rowGroups.has(key))
+                .map(key => [key, rowGroups.get(key)]));
+        } else {
+            rowGroups = new Map([...rowGroups.entries()].sort(([, a], [, b]) =>
+                comparePatternOrder(getPatternOrder(a[0].s.screens[a[0].j]),
+                    getPatternOrder(b[0].s.screens[b[0].j]))));
         }
         visibleRows = [...rowGroups.values()].flat();
     } else {
