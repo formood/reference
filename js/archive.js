@@ -19,8 +19,18 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
         "공공·기관",
         "기타"
     ],
-    "screenTypes": ["목록", "상세", "입력", "완료"],
-    "screenForms": ["팝업·모달", "드로어", "드롭다운"],
+    "screenTypes": [
+        "목록",
+        "상세",
+        "입력",
+        "완료"
+    ],
+    "screenForms": [
+        "팝업·모달",
+        "드로어",
+        "드롭다운",
+        "바텀시트"
+    ],
     "groups": {
         "메인": {
             "메인": [
@@ -410,18 +420,7 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
                 "Empty State"
             ]
         }
-    },
-    "screenTypes": [
-        "목록",
-        "상세",
-        "입력",
-        "완료"
-    ],
-    "screenForms": [
-        "팝업·모달",
-        "드로어",
-        "드롭다운"
-    ]
+    }
 } /* CLASSIFICATION_END */;
 const ARCHIVE_PATTERN_GROUPS = ARCHIVE_CLASSIFICATION.groups;
 const ARCHIVE_INDUSTRIES = ARCHIVE_CLASSIFICATION.industries;
