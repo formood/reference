@@ -44,7 +44,7 @@
                 <label>폴더명<input id="folder" placeholder="사이트명으로 자동 생성"></label>
                 <label>국문 서체<input id="ko"></label>
                 <label>영문 서체<input id="en"></label>
-                <label>색상<input id="colors" placeholder="#FFFFFF, #000000"></label>
+                <label>색상<textarea id="colors" rows="3" placeholder="#FFFFFF, #000000"></textarea></label>
             </div>
         </aside>
         <section>
@@ -72,7 +72,7 @@
     <dialog id="classificationDialog">
         <div class="modal-head"><h2>분류 관리</h2><button class="close" id="closeClassification" aria-label="닫기">×</button></div>
         <div class="modal-tabs"><button id="industryTab">산업군</button><button id="pageTab">페이지 유형</button></div>
-        <div class="classification-toolbar"><small id="classificationHint">드래그 또는 Alt + 방향키로 순서를 변경하세요.</small><button id="addIndustry">+ 산업군 추가</button><button id="addMajor">+ 대분류 추가</button></div>
+        <div class="classification-toolbar"><small id="classificationHint">드래그 또는 Alt + 방향키로 순서를 변경하세요.</small><button id="addIndustry">+ 산업군 추가</button><button id="addMajor">+ 대분류 추가</button><button id="addScreenClassification" type="button" hidden>+ 분류 추가</button></div>
         <div class="modal-body" id="classificationRows"></div>
         <div class="modal-foot"><pre id="classificationStatus" role="status"></pre><div class="actions"><button id="cancelClassification">취소</button><button id="saveClassification" class="primary">저장 및 커밋</button></div></div>
     </dialog>

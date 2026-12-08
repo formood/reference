@@ -200,6 +200,9 @@ function used(kind,name) {
 }
 function drawClassification() {
     const root=$('classificationRows'); root.replaceChildren();
+    const addScreen = $('addScreenClassification');
+    addScreen.hidden = !['type', 'form'].includes(activeTab);
+    addScreen.onclick = null;
     function action(label, fn) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -282,7 +285,13 @@ function drawClassification() {
             if (used(kind, name) || renames.some(x => x[0] === kind && x[2] === name) || (kind === 'form' && name === '팝업·모달')) throw Error('사용 중이거나 기본 분류는 삭제할 수 없습니다.');
             values.splice(i, 1);
         }));
-        root.append(action('+ 분류 추가', () => { const n = nameInput('분류 이름'); if (n) { validate(n); values.push(n); } }));
+        addScreen.textContent = kind === 'type' ? '+ 화면 유형 추가' : '+ 화면 형태 추가';
+        addScreen.onclick = () => {
+            try {
+                const n = nameInput('분류 이름');
+                if (n) { validate(n); values.push(n); drawClassification(); }
+            } catch (error) { $('classificationStatus').textContent = error.message; }
+        };
         return;
     }
     if(activeTab==='industry') {
@@ -307,7 +316,14 @@ function drawClassification() {
         row(section,major,majors,i,()=>{const n=nameInput('대분류 수정',major);if(!n||n===major)return;if(Object.hasOwn(draft.groups,n))throw Error('중복 분류');draft.groups=Object.fromEntries(Object.entries(draft.groups).map(([k,v])=>[k===major?n:k,v]));},()=>{if(Object.keys(draft.groups[major]).length)throw Error('하위분류를 먼저 삭제하세요.');delete draft.groups[major];}, () => {}, false);
         const inner=document.createElement('div');inner.className='classification-minors';section.append(inner);const minors=Object.keys(draft.groups[major]);
         minors.forEach((minor,j)=>{row(inner,minor,minors,j,()=>{const n=nameInput('하위분류 수정',minor);if(!n||n===minor)return;if(!unique(n))throw Error('중복 분류 또는 기존 별칭');draft.groups[major]=Object.fromEntries(Object.entries(draft.groups[major]).map(([k,v])=>[k===minor?n:k,k===minor?[...v,minor]:v]));renames.push(['pattern',minor,n]);},()=>{if(used('pattern',minor)||renames.some(x=>x[2]===minor))throw Error('사용 중인 분류는 삭제할 수 없습니다.');delete draft.groups[major][minor];}, () => { draft.groups[major] = reorder(draft.groups[major], minors); });});
-        inner.append(action('+ 하위분류 추가',()=>{const n=nameInput('하위분류 이름');if(!n)return;if(!unique(n))throw Error('중복 분류 또는 기존 별칭');draft.groups[major][n]=[];}));
+        const addMinor = action('+ 하위분류 추가', () => {
+            const n = nameInput('하위분류 이름');
+            if (!n) return;
+            if (!unique(n)) throw Error('중복 분류 또는 기존 별칭');
+            draft.groups[major][n] = [];
+        });
+        addMinor.className = 'add-minor';
+        inner.append(addMinor);
     });
 }
 $('manage').onclick=()=>{if(busy||!snapshot)return;hideMenu();draft=structuredClone(pendingConfig||readClassification(snapshot.archiveText));renames=[];$('classificationStatus').textContent='';drawClassification();$('classificationDialog').showModal();};
