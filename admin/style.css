@@ -109,7 +109,7 @@ summary { color: var(--muted); font-size: 13px; }
 .item details { margin-top: 12px; }
 .item .remove { font-size: 12px; padding: 5px 9px; }
 .actions { justify-content: flex-end; margin-top: 28px; flex-wrap: wrap; }
-.primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary-border); font-weight: 500; }
+.primary { background: var(--primary); color: var(--on-primary); font-weight: 500; }
 .primary:hover { background: var(--primary-hover); }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--secondary-text); font: 13px/1.7 monospace; }
 dialog { width: min(460px, 90vw); background: var(--panel); color: inherit; border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
