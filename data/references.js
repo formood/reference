@@ -265,21 +265,21 @@ const sites = [
             "Signup": [
                 {
                     "file": "signup01.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "회원가입",
                     "title": "회원 유형 선택",
                     "bookmarkIndex": 17
                 },
                 {
                     "file": "signup02.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "회원가입",
                     "title": "회원 유형 선택",
                     "bookmarkIndex": 18
                 },
                 {
                     "file": "signup04.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "회원가입",
                     "title": "회원정보 입력",
                     "type": "입력",
@@ -287,7 +287,7 @@ const sites = [
                 },
                 {
                     "file": "signup05.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "회원가입",
                     "title": "회원정보 입력",
                     "type": "입력",
@@ -295,7 +295,7 @@ const sites = [
                 },
                 {
                     "file": "signup06.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "회원가입",
                     "title": "회원가입 완료",
                     "type": "완료",
@@ -303,7 +303,7 @@ const sites = [
                 },
                 {
                     "file": "signup03.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "약관동의",
                     "title": "약관동의",
                     "bookmarkIndex": 19
@@ -312,29 +312,22 @@ const sites = [
             "Mypage": [
                 {
                     "file": "mypage01.webp",
-                    "menu": "마이페이지",
+                    "menu": "My page",
                     "pattern": "마이페이지",
                     "title": "마이페이지",
                     "bookmarkIndex": 23
                 },
                 {
-                    "file": "mypage05.webp",
-                    "menu": "마이페이지",
-                    "pattern": "마이페이지",
-                    "title": "마이페이지",
-                    "bookmarkIndex": 27
-                },
-                {
                     "file": "mypage03.webp",
-                    "menu": "마이페이지",
+                    "menu": "My page",
                     "pattern": "회원정보",
-                    "title": "회원정보 변경",
+                    "title": "계정 정보 변경",
                     "type": "입력",
                     "bookmarkIndex": 25
                 },
                 {
                     "file": "mypage04.webp",
-                    "menu": "마이페이지",
+                    "menu": "My page",
                     "pattern": "회원정보",
                     "title": "비밀번호 변경",
                     "type": "입력",
@@ -342,19 +335,36 @@ const sites = [
                 },
                 {
                     "file": "mypage02.webp",
-                    "menu": "마이페이지",
+                    "menu": "My page",
                     "pattern": "활동내역",
-                    "title": "출품내역",
+                    "title": "내 출품 내역",
                     "bookmarkIndex": 24
+                },
+                {
+                    "file": "mypage05.webp",
+                    "menu": "My page",
+                    "pattern": "회원탈퇴",
+                    "title": "회원탈퇴",
+                    "bookmarkIndex": 27
                 }
             ],
             "Privacy": [
                 {
                     "file": "privacy.webp",
-                    "menu": "개인정보처리방침",
+                    "menu": "PRIVACY",
                     "pattern": "개인정보처리방침",
-                    "title": "개인정보처리방침",
+                    "title": "Privacy Policy",
                     "bookmarkIndex": 15
+                }
+            ],
+            "Terms": [
+                {
+                    "file": "terms.webp",
+                    "menu": "TERMS",
+                    "pattern": "이용약관",
+                    "title": "Terms of Use",
+                    "bookmarkIndex": 32,
+                    "thumbnail": true
                 }
             ],
             "Popup": [
@@ -388,7 +398,7 @@ const sites = [
                 }
             ]
         },
-        "nextBookmarkIndex": 32
+        "nextBookmarkIndex": 33
     },
 
     /* ----------------------------------------
@@ -411,7 +421,7 @@ const sites = [
             "Main": [
                 {
                     "file": "main.webp",
-                    "menu": "메인",
+                    "menu": "Home",
                     "pattern": "메인",
                     "title": "메인",
                     "bookmarkIndex": 0
@@ -488,7 +498,7 @@ const sites = [
             "Main": [
                 {
                     "file": "main.webp",
-                    "menu": "메인",
+                    "menu": "Home",
                     "pattern": "메인",
                     "title": "메인",
                     "thumbnail": true,
@@ -621,7 +631,7 @@ const sites = [
             "Main": [
                 {
                     "file": "main.webp",
-                    "menu": "메인",
+                    "menu": "Home",
                     "pattern": "메인",
                     "title": "메인",
                     "thumbnail": true,
@@ -858,7 +868,7 @@ const sites = [
             "Main": [
                 {
                     "file": "main.webp",
-                    "menu": "메인",
+                    "menu": "Home",
                     "pattern": "메인",
                     "title": "메인",
                     "thumbnail": true,
@@ -983,9 +993,20 @@ const sites = [
             "Main": [
                 {
                     "file": "main.webp",
-                    "menu": "메인",
+                    "menu": "Home",
                     "pattern": "메인",
                     "title": "메인",
+                    "thumbnail": true,
+                    "bookmarkIndex": 0
+                }
+            ],
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "ABOUT",
+                    "pattern": "기업소개",
+                    "title": "ABOUT",
+                    "bookmarkIndex": 9,
                     "thumbnail": true
                 }
             ],
@@ -995,16 +1016,8 @@ const sites = [
                     "menu": "CHEF",
                     "pattern": "인사말",
                     "title": "셰프소개",
-                    "thumbnail": true
-                }
-            ],
-            "Contact": [
-                {
-                    "file": "contact.webp",
-                    "menu": "문의",
-                    "pattern": "문의",
-                    "title": "문의",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 1
                 }
             ],
             "Product": [
@@ -1012,9 +1025,10 @@ const sites = [
                     "file": "product.webp",
                     "menu": "MENU",
                     "pattern": "제품",
-                    "title": "메뉴 소개",
+                    "title": "MENU",
                     "type": "목록",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 3
                 },
                 {
                     "file": "product01.webp",
@@ -1022,23 +1036,38 @@ const sites = [
                     "pattern": "제품",
                     "title": "아라카르트",
                     "type": "상세",
-                    "thumbnail": true
-                },
+                    "thumbnail": true,
+                    "bookmarkIndex": 4
+                }
+            ],
+            "Contact": [
+                {
+                    "file": "contact.webp",
+                    "menu": "CONTACT",
+                    "pattern": "문의",
+                    "title": "CONTACT",
+                    "thumbnail": true,
+                    "bookmarkIndex": 2
+                }
+            ],
+            "Product_2": [
                 {
                     "file": "product02.webp",
                     "menu": "SHOP",
                     "pattern": "상품",
                     "title": "FOOD&SPIRITS",
                     "type": "목록",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 5
                 },
                 {
                     "file": "product03.webp",
                     "menu": "SHOP",
                     "pattern": "상품",
-                    "title": "FOOD&SPIRITS 상세",
+                    "title": "FOOD&SPIRITS",
                     "type": "상세",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 6
                 },
                 {
                     "file": "product04.webp",
@@ -1046,18 +1075,277 @@ const sites = [
                     "pattern": "상품",
                     "title": "EXPERIENCES",
                     "type": "목록",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 7
                 },
                 {
                     "file": "product05.webp",
                     "menu": "SHOP",
                     "pattern": "상품",
-                    "title": "EXPERIENCES 상세",
+                    "title": "EXPERIENCES",
+                    "type": "상세",
+                    "thumbnail": true,
+                    "bookmarkIndex": 8
+                }
+            ]
+        },
+        "nextBookmarkIndex": 10
+    },
+    {
+        "id": 6,
+        "name": "굿닥",
+        "category": "의료·헬스케어",
+        "url": "https://www.goodoc.co.kr/",
+        "folder": "굿닥",
+        "fonts": {
+            "ko": "Pretendard",
+            "en": "Pretendard"
+        },
+        "colors": [
+            "#6de1af",
+            "#479dff",
+            "#0e4ba0",
+            "#a8aebd",
+            "#16181d"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "홈",
+                    "pattern": "메인",
+                    "title": "홈",
+                    "bookmarkIndex": 0,
+                    "thumbnail": true
+                }
+            ],
+            "Service": [
+                {
+                    "file": "service.webp",
+                    "menu": "비대면 진료",
+                    "pattern": "서비스",
+                    "title": "비대면 진료",
+                    "bookmarkIndex": 1,
+                    "thumbnail": true
+                },
+                {
+                    "file": "service01.webp",
+                    "menu": "비대면 진료",
+                    "pattern": "서비스",
+                    "title": "비대면 진료",
+                    "bookmarkIndex": 2,
                     "type": "상세",
                     "thumbnail": true
                 }
+            ],
+            "Notice": [
+                {
+                    "file": "notice.webp",
+                    "menu": "공지사항",
+                    "pattern": "공지사항",
+                    "title": "공지사항",
+                    "bookmarkIndex": 3,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "notice01.webp",
+                    "menu": "공지사항",
+                    "pattern": "공지사항",
+                    "title": "공지사항",
+                    "bookmarkIndex": 4,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
+            "Blog": [
+                {
+                    "file": "blog.webp",
+                    "menu": "굿케어",
+                    "pattern": "스토리",
+                    "title": "건강 매거진",
+                    "bookmarkIndex": 5,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "blog01.webp",
+                    "menu": "굿케어",
+                    "pattern": "스토리",
+                    "title": "건강 매거진",
+                    "bookmarkIndex": 6,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "blog02.webp",
+                    "menu": "굿케어",
+                    "pattern": "스토리",
+                    "title": "우리동네 백신정보",
+                    "bookmarkIndex": 7,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "blog03.webp",
+                    "menu": "굿케어",
+                    "pattern": "스토리",
+                    "title": "우리동네 백신정보",
+                    "bookmarkIndex": 8,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
+            "FAQ": [
+                {
+                    "file": "faq.webp",
+                    "menu": "24시간 건강톡",
+                    "pattern": "FAQ",
+                    "title": "24시간 건강톡",
+                    "bookmarkIndex": 9,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "faq01.webp",
+                    "menu": "24시간 건강톡",
+                    "pattern": "FAQ",
+                    "title": "24시간 건강톡",
+                    "bookmarkIndex": 10,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
+            "Search": [
+                {
+                    "file": "search.webp",
+                    "menu": "병원 찾기",
+                    "pattern": "검색",
+                    "title": "병원 찾기",
+                    "bookmarkIndex": 11,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search01.webp",
+                    "menu": "병원 찾기",
+                    "pattern": "검색",
+                    "title": "병원 찾기",
+                    "bookmarkIndex": 12,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search02.webp",
+                    "menu": "심야 어린이병원",
+                    "pattern": "검색",
+                    "title": "심야 어린이병원",
+                    "bookmarkIndex": 13,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search03.webp",
+                    "menu": "심야 어린이병원",
+                    "pattern": "검색",
+                    "title": "심야 어린이병원",
+                    "bookmarkIndex": 14,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search04.webp",
+                    "menu": "굿케어",
+                    "pattern": "검색",
+                    "title": "의약품 찾기",
+                    "bookmarkIndex": 15,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search05.webp",
+                    "menu": "굿케어",
+                    "pattern": "검색",
+                    "title": "의약품 찾기",
+                    "bookmarkIndex": 16,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search06.webp",
+                    "menu": "굿케어",
+                    "pattern": "검색",
+                    "title": "질병 사전",
+                    "bookmarkIndex": 17,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search07.webp",
+                    "menu": "굿케어",
+                    "pattern": "검색",
+                    "title": "굿케어",
+                    "bookmarkIndex": 18,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
+            "Consultation": [
+                {
+                    "file": "consultation.webp",
+                    "menu": "상담하기",
+                    "pattern": "상담",
+                    "title": "성장 클리닉",
+                    "bookmarkIndex": 19,
+                    "thumbnail": true
+                },
+                {
+                    "file": "consultation01.webp",
+                    "menu": "상담하기",
+                    "pattern": "상담",
+                    "title": "발달 클리닉",
+                    "bookmarkIndex": 20,
+                    "thumbnail": true
+                }
+            ],
+            "Login": [
+                {
+                    "file": "login.webp",
+                    "menu": "로그인/가입",
+                    "pattern": "로그인",
+                    "title": "로그인/가입",
+                    "bookmarkIndex": 21,
+                    "thumbnail": true
+                }
+            ],
+            "Popup": [
+                {
+                    "file": "popup.webp",
+                    "menu": "홈",
+                    "pattern": "팝업·모달",
+                    "title": "홈",
+                    "bookmarkIndex": 22,
+                    "thumbnail": true
+                },
+                {
+                    "file": "popup01.webp",
+                    "menu": "병원 찾기",
+                    "pattern": "팝업·모달",
+                    "title": "지역 선택",
+                    "bookmarkIndex": 23,
+                    "thumbnail": true
+                },
+                {
+                    "file": "popup02.webp",
+                    "menu": "병원 찾기",
+                    "pattern": "팝업·모달",
+                    "title": "진료과 선택",
+                    "bookmarkIndex": 24,
+                    "thumbnail": true
+                }
             ]
-        }
+        },
+        "nextBookmarkIndex": 25
     }
 
 ];
