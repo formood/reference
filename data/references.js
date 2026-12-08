@@ -1090,6 +1090,262 @@ const sites = [
             ]
         },
         "nextBookmarkIndex": 10
+    },
+    {
+        "id": 6,
+        "name": "굿닥",
+        "category": "의료·헬스케어",
+        "url": "https://www.goodoc.co.kr/",
+        "folder": "굿닥",
+        "fonts": {
+            "ko": "Pretendard",
+            "en": "Pretendard"
+        },
+        "colors": [
+            "#6de1af",
+            "#479dff",
+            "#0e4ba0",
+            "#a8aebd",
+            "#16181d"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "홈",
+                    "pattern": "메인",
+                    "title": "홈",
+                    "bookmarkIndex": 0,
+                    "thumbnail": true
+                }
+            ],
+            "Service": [
+                {
+                    "file": "service.webp",
+                    "menu": "비대면 진료",
+                    "pattern": "서비스",
+                    "title": "비대면 진료",
+                    "bookmarkIndex": 1,
+                    "thumbnail": true
+                },
+                {
+                    "file": "service01.webp",
+                    "menu": "비대면 진료",
+                    "pattern": "서비스",
+                    "title": "비대면 진료",
+                    "bookmarkIndex": 2,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
+            "Notice": [
+                {
+                    "file": "notice.webp",
+                    "menu": "공지사항",
+                    "pattern": "공지사항",
+                    "title": "공지사항",
+                    "bookmarkIndex": 3,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "notice01.webp",
+                    "menu": "공지사항",
+                    "pattern": "공지사항",
+                    "title": "공지사항",
+                    "bookmarkIndex": 4,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
+            "Blog": [
+                {
+                    "file": "blog.webp",
+                    "menu": "굿케어",
+                    "pattern": "스토리",
+                    "title": "건강 매거진",
+                    "bookmarkIndex": 5,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "blog01.webp",
+                    "menu": "굿케어",
+                    "pattern": "스토리",
+                    "title": "건강 매거진",
+                    "bookmarkIndex": 6,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "blog02.webp",
+                    "menu": "굿케어",
+                    "pattern": "스토리",
+                    "title": "우리동네 백신정보",
+                    "bookmarkIndex": 7,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "blog03.webp",
+                    "menu": "굿케어",
+                    "pattern": "스토리",
+                    "title": "우리동네 백신정보",
+                    "bookmarkIndex": 8,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
+            "FAQ": [
+                {
+                    "file": "faq.webp",
+                    "menu": "24시간 건강톡",
+                    "pattern": "FAQ",
+                    "title": "24시간 건강톡",
+                    "bookmarkIndex": 9,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "faq01.webp",
+                    "menu": "24시간 건강톡",
+                    "pattern": "FAQ",
+                    "title": "24시간 건강톡",
+                    "bookmarkIndex": 10,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
+            "Search": [
+                {
+                    "file": "search.webp",
+                    "menu": "병원 찾기",
+                    "pattern": "검색",
+                    "title": "병원 찾기",
+                    "bookmarkIndex": 11,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search01.webp",
+                    "menu": "병원 찾기",
+                    "pattern": "검색",
+                    "title": "병원 찾기",
+                    "bookmarkIndex": 12,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search02.webp",
+                    "menu": "심야 어린이병원",
+                    "pattern": "검색",
+                    "title": "심야 어린이병원",
+                    "bookmarkIndex": 13,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search03.webp",
+                    "menu": "심야 어린이병원",
+                    "pattern": "검색",
+                    "title": "심야 어린이병원",
+                    "bookmarkIndex": 14,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search04.webp",
+                    "menu": "굿케어",
+                    "pattern": "검색",
+                    "title": "의약품 찾기",
+                    "bookmarkIndex": 15,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search05.webp",
+                    "menu": "굿케어",
+                    "pattern": "검색",
+                    "title": "의약품 찾기",
+                    "bookmarkIndex": 16,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search06.webp",
+                    "menu": "굿케어",
+                    "pattern": "검색",
+                    "title": "질병 사전",
+                    "bookmarkIndex": 17,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search07.webp",
+                    "menu": "굿케어",
+                    "pattern": "검색",
+                    "title": "굿케어",
+                    "bookmarkIndex": 18,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
+            "Consultation": [
+                {
+                    "file": "consultation.webp",
+                    "menu": "상담하기",
+                    "pattern": "상담",
+                    "title": "성장 클리닉",
+                    "bookmarkIndex": 19,
+                    "thumbnail": true
+                },
+                {
+                    "file": "consultation01.webp",
+                    "menu": "상담하기",
+                    "pattern": "상담",
+                    "title": "발달 클리닉",
+                    "bookmarkIndex": 20,
+                    "thumbnail": true
+                }
+            ],
+            "Login": [
+                {
+                    "file": "login.webp",
+                    "menu": "로그인/가입",
+                    "pattern": "로그인",
+                    "title": "로그인/가입",
+                    "bookmarkIndex": 21,
+                    "thumbnail": true
+                }
+            ],
+            "Popup": [
+                {
+                    "file": "popup.webp",
+                    "menu": "홈",
+                    "pattern": "팝업·모달",
+                    "title": "홈",
+                    "bookmarkIndex": 22,
+                    "thumbnail": true
+                },
+                {
+                    "file": "popup01.webp",
+                    "menu": "병원 찾기",
+                    "pattern": "팝업·모달",
+                    "title": "지역 선택",
+                    "bookmarkIndex": 23,
+                    "thumbnail": true
+                },
+                {
+                    "file": "popup02.webp",
+                    "menu": "병원 찾기",
+                    "pattern": "팝업·모달",
+                    "title": "진료과 선택",
+                    "bookmarkIndex": 24,
+                    "thumbnail": true
+                }
+            ]
+        },
+        "nextBookmarkIndex": 25
     }
 
 ];
