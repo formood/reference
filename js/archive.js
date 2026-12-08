@@ -410,18 +410,7 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
                 "Empty State"
             ]
         }
-    },
-    "screenTypes": [
-        "목록",
-        "상세",
-        "입력",
-        "완료"
-    ],
-    "screenForms": [
-        "팝업·모달",
-        "드로어",
-        "드롭다운"
-    ]
+    }
 } /* CLASSIFICATION_END */;
 const ARCHIVE_PATTERN_GROUPS = ARCHIVE_CLASSIFICATION.groups;
 const ARCHIVE_INDUSTRIES = ARCHIVE_CLASSIFICATION.industries;
@@ -555,7 +544,7 @@ const industryOptions = ['전체', ...ARCHIVE_INDUSTRIES.filter(x => registeredI
 let searchTimer;
 let mode = 'home', category = '전체', query = '', screenFilter = 'All', site = null, viewIndex = 0, viewList = [];
 let patternSubcategory = 'All';
-let formFilter = '';
+let formFilter = [];
 let visibleRows = [];
 let rowGroups = new Map();
 const PAGE_SIZE = 12;
@@ -711,17 +700,6 @@ function renderPatternFilters() {
     const heading = document.createElement('small');
     heading.textContent = 'Categories';
     tree.append(heading);
-    const formControl = document.createElement('label');
-    formControl.className = 'popup-filter';
-    const select = document.createElement('select');
-    select.setAttribute('aria-label', '화면 형태');
-    select.append(new Option('모든 화면 형태', ''), new Option('일반', '__normal__'));
-    for (const value of ARCHIVE_SCREEN_FORMS) select.append(new Option(value, value));
-    select.value = formFilter;
-    select.onchange = () => { formFilter = select.value; renderGrid(); scrollAfterFilter(); };
-    formControl.append(select);
-    tree.append(formControl);
-
     for (const value of majors) {
         const group = document.createElement('div');
         group.className = 'pattern-tree-group';
@@ -771,6 +749,37 @@ function renderPatternFilters() {
         }
         tree.append(group);
     }
+    // Screen forms — multi-select filters
+    const forms = document.createElement('section');
+    forms.className = 'screen-form-filters';
+    const formHeading = document.createElement('small');
+    formHeading.textContent = 'Screen Forms';
+    forms.append(formHeading);
+    const options = document.createElement('div');
+    options.className = 'screen-form-options';
+    for (const value of ARCHIVE_SCREEN_FORMS.filter(value => value && value !== '일반')) {
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.checked = formFilter.includes(value);
+        input.onchange = () => {
+            formFilter = input.checked
+                ? [...formFilter, value]
+                : formFilter.filter(item => item !== value);
+            renderGrid();
+            scrollAfterFilter();
+            const replacement = [...filters.querySelectorAll('.screen-form-options input')]
+                .find(item => item.value === value);
+            replacement?.focus({ preventScroll: true });
+        };
+        input.value = value;
+        const text = document.createElement('span');
+        text.textContent = value;
+        label.append(input, text);
+        options.append(label);
+    }
+    forms.append(options);
+    tree.append(forms);
     const scrollTop = filters.scrollTop;
     filters.replaceChildren(tree);
     filters.scrollTop = scrollTop;
@@ -823,7 +832,7 @@ else {
         if (!searchIndex.get(s).includes(query.toLowerCase()))
             continue;
         if (patterns) {
-            s.screens.forEach((x, j) => { if ((!formFilter || (formFilter === '__normal__' ? !getScreenForm(x) : getScreenForm(x) === formFilter)) && (category === '전체' || getPatternCategory(x) === category) && (patternSubcategory === 'All' || getPatternInfo(x).minor === patternSubcategory))
+            s.screens.forEach((x, j) => { if ((!formFilter.length || formFilter.includes(getScreenForm(x))) && (category === '전체' || getPatternCategory(x) === category) && (patternSubcategory === 'All' || getPatternInfo(x).minor === patternSubcategory))
                 rows.push({ s, j }); });
         }
         else if (mode === 'bookmarks') {
@@ -1019,7 +1028,7 @@ function route() {
     resetHeaderSearch();
     screenFilter = 'All';
     patternSubcategory = 'All';
-    formFilter = '';
+    formFilter = [];
     if (mode === 'detail') {
         site = sites.find(s => String(s.id) === h.slice(5));
         if (!site) {
