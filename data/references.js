@@ -603,52 +603,236 @@ const sites = [
        03. 대한제강
     ---------------------------------------- */
     {
-        id: 3,
-        name: "대한제강",
-        category: "제조·산업",
-        url: "https://www.dhscorp.kr/",
-        folder: "대한제강",
-        fonts: { ko: "Pretendard", en: "Pretendard" },
-        colors: ["#000000", "#FF472D", "#FF4204"],
-        screens: {
-            Main: [
-                { file: "main.webp", menu: "메인", pattern: "메인", title: "메인", thumbnail: true }
+        "id": 3,
+        "name": "대한제강",
+        "category": "제조·산업",
+        "url": "https://www.dhscorp.kr/",
+        "folder": "대한제강",
+        "fonts": {
+            "ko": "Pretendard",
+            "en": "Pretendard"
+        },
+        "colors": [
+            "#000000",
+            "#FF472D",
+            "#FF4204"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "메인",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "thumbnail": true,
+                    "bookmarkIndex": 0
+                }
             ],
-            About: [
-                { file: "about.webp", menu: "기업소개", pattern: "기업소개", title: "기업소개", thumbnail: true }
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "About",
+                    "pattern": "기업소개",
+                    "title": "Company",
+                    "thumbnail": true,
+                    "bookmarkIndex": 1
+                }
             ],
-            History: [
-                { file: "history.webp", menu: "연혁", pattern: "연혁", title: "연혁", thumbnail: true }
+            "History": [
+                {
+                    "file": "history01.webp",
+                    "menu": "About",
+                    "pattern": "연혁",
+                    "title": "History",
+                    "bookmarkIndex": 17,
+                    "thumbnail": true
+                }
             ],
-            Location: [
-                { file: "location.webp", menu: "Network", pattern: "사업장 안내", title: "Network", thumbnail: true },
-                { file: "location01.webp", menu: "Network", pattern: "사업장 안내", title: "Network 상세", thumbnail: true, type: "상세" }
+            "Awards": [
+                {
+                    "file": "awards.webp",
+                    "menu": "Technology",
+                    "pattern": "수상·인증",
+                    "title": "인증현황",
+                    "thumbnail": true,
+                    "bookmarkIndex": 7
+                }
             ],
-            Technology: [
-                { file: "technology.webp", menu: "Technology", pattern: "기술", title: "제강공정", thumbnail: true }
+            "Location": [
+                {
+                    "file": "location02.webp",
+                    "menu": "About",
+                    "pattern": "사업장 안내",
+                    "title": "Network",
+                    "bookmarkIndex": 18,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "location03.webp",
+                    "menu": "About",
+                    "pattern": "사업장 안내",
+                    "title": "Network",
+                    "bookmarkIndex": 19,
+                    "type": "상세",
+                    "thumbnail": true
+                }
             ],
-            Product: [
-                { file: "product.webp", menu: "Technology", pattern: "제품", title: "제품 소개", thumbnail: true }
+            "Technology": [
+                {
+                    "file": "technology.webp",
+                    "menu": "Technology",
+                    "pattern": "기술",
+                    "title": "제강공정",
+                    "thumbnail": true,
+                    "bookmarkIndex": 5
+                },
+                {
+                    "file": "technology01.webp",
+                    "menu": "Technology",
+                    "pattern": "기술",
+                    "title": "압연공정",
+                    "bookmarkIndex": 20,
+                    "thumbnail": true
+                }
             ],
-            Awards: [
-                { file: "awards.webp", menu: "Technology", pattern: "수상·인증", title: "인증현황", thumbnail: true }
+            "Product": [
+                {
+                    "file": "product.webp",
+                    "menu": "Technology",
+                    "pattern": "제품",
+                    "title": "제품소개",
+                    "thumbnail": true,
+                    "bookmarkIndex": 6
+                }
             ],
-            ESG: [
-                { file: "esg.webp", menu: "Sustainability", pattern: "ESG", title: "환경에너지경영", thumbnail: true }
+            "ESG": [
+                {
+                    "file": "esg.webp",
+                    "menu": "Sustainability",
+                    "pattern": "ESG",
+                    "title": "환경에너지경영",
+                    "thumbnail": true,
+                    "bookmarkIndex": 8
+                }
             ],
-            Careers: [
-                { file: "careers.webp", menu: "Recruit", pattern: "인사제도", title: "인사제도", thumbnail: true },
-                { file: "careers01.webp", menu: "Recruit", pattern: "직무소개", title: "직무소개", thumbnail: true },
-                { file: "careers02.webp", menu: "Recruit", pattern: "복리후생", title: "복리후생", thumbnail: true },
-                { file: "careers03.webp", menu: "Recruit", pattern: "채용공고", title: "채용공지", thumbnail: true, type: "목록" }
+            "Screen": [
+                {
+                    "file": "screen.webp",
+                    "menu": "Sustainability",
+                    "pattern": "ESG",
+                    "title": "안전보건경영",
+                    "bookmarkIndex": 21,
+                    "thumbnail": true
+                },
+                {
+                    "file": "screen01.webp",
+                    "menu": "Sustainability",
+                    "pattern": "ESG",
+                    "title": "품질경영",
+                    "bookmarkIndex": 22,
+                    "thumbnail": true
+                },
+                {
+                    "file": "screen02.webp",
+                    "menu": "Sustainability",
+                    "pattern": "ESG",
+                    "title": "준법경영",
+                    "bookmarkIndex": 23,
+                    "thumbnail": true
+                },
+                {
+                    "file": "screen03.webp",
+                    "menu": "Sustainability",
+                    "pattern": "ESG",
+                    "title": "인권경영",
+                    "bookmarkIndex": 24,
+                    "thumbnail": true
+                }
             ],
-            IR: [
-                { file: "ir.webp", menu: "IR", pattern: "IR", title: "공시정보", thumbnail: true },
-                { file: "ir01.webp", menu: "IR", pattern: "IR", title: "재무상태표", thumbnail: true },
-                { file: "ir02.webp", menu: "IR", pattern: "IR", title: "결산공고", thumbnail: true },
-                { file: "ir03.webp", menu: "IR", pattern: "IR", title: "결산공고 상세", thumbnail: true, type: "상세" }
+            "IR": [
+                {
+                    "file": "ir.webp",
+                    "menu": "IR",
+                    "pattern": "IR",
+                    "title": "공시정보",
+                    "thumbnail": true,
+                    "bookmarkIndex": 13
+                },
+                {
+                    "file": "ir01.webp",
+                    "menu": "IR",
+                    "pattern": "IR",
+                    "title": "재무상태표",
+                    "thumbnail": true,
+                    "bookmarkIndex": 14
+                },
+                {
+                    "file": "ir02.webp",
+                    "menu": "IR",
+                    "pattern": "IR",
+                    "title": "결산공고",
+                    "thumbnail": true,
+                    "bookmarkIndex": 15,
+                    "type": "목록"
+                },
+                {
+                    "file": "ir03.webp",
+                    "menu": "IR",
+                    "pattern": "IR",
+                    "title": "결산공고",
+                    "thumbnail": true,
+                    "type": "상세",
+                    "bookmarkIndex": 16
+                }
+            ],
+            "Screen_2": [
+                {
+                    "file": "screen04.webp",
+                    "menu": "IR",
+                    "pattern": "IR",
+                    "title": "실적보고서",
+                    "bookmarkIndex": 25,
+                    "thumbnail": true
+                }
+            ],
+            "Careers": [
+                {
+                    "file": "careers.webp",
+                    "menu": "Recruit",
+                    "pattern": "인사제도",
+                    "title": "인사제도",
+                    "thumbnail": true,
+                    "bookmarkIndex": 9
+                },
+                {
+                    "file": "careers01.webp",
+                    "menu": "Recruit",
+                    "pattern": "직무소개",
+                    "title": "직무소개",
+                    "thumbnail": true,
+                    "bookmarkIndex": 10
+                },
+                {
+                    "file": "careers02.webp",
+                    "menu": "Recruit",
+                    "pattern": "복리후생",
+                    "title": "복리후생",
+                    "thumbnail": true,
+                    "bookmarkIndex": 11
+                },
+                {
+                    "file": "careers03.webp",
+                    "menu": "Recruit",
+                    "pattern": "채용공고",
+                    "title": "채용공지",
+                    "thumbnail": true,
+                    "type": "목록",
+                    "bookmarkIndex": 12
+                }
             ]
-        }
+        },
+        "nextBookmarkIndex": 26
     },
 
     /* ----------------------------------------
