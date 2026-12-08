@@ -19,8 +19,18 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
         "공공·기관",
         "기타"
     ],
-    "screenTypes": ["목록", "상세", "입력", "완료"],
-    "screenForms": ["팝업·모달", "드로어", "드롭다운"],
+    "screenTypes": [
+        "목록",
+        "상세",
+        "입력",
+        "완료"
+    ],
+    "screenForms": [
+        "팝업·모달",
+        "드로어",
+        "드롭다운",
+        "바텀시트"
+    ],
     "groups": {
         "메인": {
             "메인": [
@@ -363,6 +373,7 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
             "결제내역": [
                 "Payment History"
             ],
+            "예약내역": [],
             "북마크": [
                 "북마크·찜",
                 "Bookmarks",
