@@ -839,39 +839,119 @@ const sites = [
        04. 카카오헬스케어
     ---------------------------------------- */
     {
-        id: 4,
-        name: "카카오헬스케어",
-        category: "의료·헬스케어",
-        url: "https://kakaohealthcare.com/",
-        folder: "카카오헬스케어",
-        fonts: { ko: "Pretendard", en: "Poppins" },
-        colors: ["#000000"],
-        screens: {
-            Main: [
-                { file: "main.webp", menu: "메인", pattern: "메인", title: "메인", thumbnail: true }
+        "id": 4,
+        "name": "카카오헬스케어",
+        "category": "의료·헬스케어",
+        "url": "https://kakaohealthcare.com/",
+        "folder": "카카오헬스케어",
+        "fonts": {
+            "ko": "Pretendard",
+            "en": "Poppins"
+        },
+        "colors": [
+            "#FFE500\"",
+            "\"#FFC300\"",
+            "\"#FF9C00\"",
+            "\"#282828"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "메인",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "thumbnail": true,
+                    "bookmarkIndex": 0
+                }
             ],
-            About: [
-                { file: "about.webp", menu: "소개", pattern: "기업소개", title: "회사소개", thumbnail: true }
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "소개",
+                    "pattern": "기업소개",
+                    "title": "회사소개",
+                    "thumbnail": true,
+                    "bookmarkIndex": 1
+                }
             ],
-            History: [
-                { file: "history.webp", menu: "소개", pattern: "연혁", title: "연혁", thumbnail: true }
+            "History": [
+                {
+                    "file": "history.webp",
+                    "menu": "소개",
+                    "pattern": "연혁",
+                    "title": "연혁",
+                    "thumbnail": true,
+                    "bookmarkIndex": 2
+                }
             ],
-            Location: [
-                { file: "location.webp", menu: "소개", pattern: "오시는 길", title: "오시는 길", thumbnail: true }
+            "Location": [
+                {
+                    "file": "location.webp",
+                    "menu": "소개",
+                    "pattern": "오시는 길",
+                    "title": "오시는 길",
+                    "thumbnail": true,
+                    "bookmarkIndex": 3
+                }
             ],
-            Awards: [
-                { file: "awards.webp", menu: "소개", pattern: "정보보호", title: "정보보호 현황", thumbnail: true }
+            "Business": [
+                {
+                    "file": "business.webp",
+                    "menu": "사업영역",
+                    "pattern": "사업",
+                    "title": "Virtual Care",
+                    "thumbnail": true,
+                    "bookmarkIndex": 5
+                }
             ],
-            Business: [
-                { file: "business.webp", menu: "사업영역", pattern: "사업", title: "Virtual Care", thumbnail: true }
+            "ESG": [
+                {
+                    "file": "esg.webp",
+                    "menu": "ESG 경영",
+                    "pattern": "ESG",
+                    "title": "경영 정책",
+                    "thumbnail": true,
+                    "bookmarkIndex": 6
+                },
+                {
+                    "file": "esg01.webp",
+                    "menu": "ESG 경영",
+                    "pattern": "ESG",
+                    "title": "경영 성과",
+                    "thumbnail": true,
+                    "bookmarkIndex": 7
+                }
             ],
-            ESG: [
-                { file: "esg.webp", menu: "ESG 경영", pattern: "ESG", title: "경영 정책", thumbnail: true },
-                { file: "esg01.webp", menu: "ESG 경영", pattern: "ESG", title: "경영 성과", thumbnail: true }
+            "Awards": [
+                {
+                    "file": "awards.webp",
+                    "menu": "소개",
+                    "pattern": "정보보호",
+                    "title": "정보보호 현황",
+                    "thumbnail": true,
+                    "bookmarkIndex": 4
+                }
             ],
-            Newsroom: [
-                { file: "newsroom.webp", menu: "뉴스", pattern: "뉴스", title: "뉴스 목록", thumbnail: true, type: "목록" },
-                { file: "newsroom01.webp", menu: "뉴스", pattern: "뉴스", title: "뉴스 상세", thumbnail: true, type: "상세" }
+            "Newsroom": [
+                {
+                    "file": "newsroom.webp",
+                    "menu": "뉴스",
+                    "pattern": "뉴스",
+                    "title": "뉴스",
+                    "thumbnail": true,
+                    "type": "목록",
+                    "bookmarkIndex": 8
+                },
+                {
+                    "file": "newsroom01.webp",
+                    "menu": "뉴스",
+                    "pattern": "뉴스",
+                    "title": "뉴스",
+                    "thumbnail": true,
+                    "type": "상세",
+                    "bookmarkIndex": 9
+                }
             ],
             "Privacy": [
                 {
@@ -879,10 +959,12 @@ const sites = [
                     "menu": "영상정보처리기기 운영·관리 방침",
                     "pattern": "개인정보처리방침",
                     "title": "영상정보처리기기 운영·관리 방침",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 10
                 }
             ]
-        }
+        },
+        "nextBookmarkIndex": 11
     },
     {
         "id": 5,
