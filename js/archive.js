@@ -373,6 +373,7 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
             "결제내역": [
                 "Payment History"
             ],
+            "예약내역": [],
             "북마크": [
                 "북마크·찜",
                 "Bookmarks",
@@ -419,8 +420,7 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
             "빈 화면": [
                 "Empty State"
             ]
-        },
-        "예약내역": {}
+        }
     }
 } /* CLASSIFICATION_END */;
 const ARCHIVE_PATTERN_GROUPS = ARCHIVE_CLASSIFICATION.groups;
