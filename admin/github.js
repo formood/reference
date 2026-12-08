@@ -1,7 +1,14 @@
-/* GitHub registration: one commit, no forced updates, no stored credentials. */
+/* GitHub registration: one commit, no forced updates, optional browser-local credentials. */
 let token = '', branch = '', snapshot = null, pendingConfig = null;
 const repo = 'formood/reference';
 const dataPath = 'data/references.js';
+const tokenStorageKey = 'reference-admin-pat';
+function storedToken() {
+    try { return localStorage.getItem(tokenStorageKey) || ''; } catch { return ''; }
+}
+function forgetToken() {
+    try { localStorage.removeItem(tokenStorageKey); } catch { /* Storage unavailable. */ }
+}
 async function api(path, method = 'GET', body) {
     const response = await fetch('https://api.github.com/repos/' + repo + path, {
         method, cache: 'no-store', headers: {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json'},
@@ -36,7 +43,7 @@ function updateButtons() {
     const ready = !busy && !!snapshot && items.length && !pending.length;
     for (const id of ['save','preview','export']) $(id).disabled = !ready;
     $('manage').disabled = busy || !snapshot;
-    $('disconnectGit').hidden = !snapshot;
+    $('disconnectGit').hidden = !snapshot && !storedToken();
     $('connectGit').disabled = busy;
     $('classification').textContent = pending.length ? `분류 필요: ${pending.length}개` : '';
 }
@@ -52,7 +59,11 @@ async function connectGit() {
         const config = readClassification(loaded.archiveText);
         const parsed = parseSource(loaded.text).v;
         snapshot = loaded; source = loaded.text; sites = parsed; pendingConfig = null; applyClassification(config);
-        $('token').value = '';
+        if (rememberToken.checked) {
+            try { localStorage.setItem(tokenStorageKey, token); }
+            catch { rememberToken.checked = false; }
+        } else { forgetToken(); }
+        $('token').value = rememberToken.checked ? token : '';
         refreshSites(); chooseSite(); $('connection').textContent = repo + ' · ' + branch;
         $('settingsDialog').close(); status('연결 완료 · ' + sites.length + '개 사이트');
     } catch(e) { token=''; snapshot=null; status(e.message); $('gitError').textContent = e.message; $('connection').textContent='연결 실패'; }
@@ -133,7 +144,7 @@ $('settings').onclick=()=>{const menu=$('settingsMenu');menu.hidden=!menu.hidden
 $('openGit').onclick=()=>{hideMenu();$('settingsDialog').showModal();};
 $('closeSettings').onclick=()=>$('settingsDialog').close();
 $('connectGit').onclick=connectGit;
-$('disconnectGit').onclick=()=>{if(busy)return;token='';snapshot=null;pendingConfig=null;$('token').value='';$('connection').textContent='GitHub 연결 필요';updateButtons();};
+$('disconnectGit').onclick=()=>{if(busy)return;token='';snapshot=null;pendingConfig=null;forgetToken();rememberToken.checked=false;$('token').value='';$('connection').textContent='GitHub 연결 필요';updateButtons();};
 $('pick').onclick=()=>$('files').click();
 $('files').onchange=()=>{addFiles([...$('files').files]);$('files').value='';};
 $('drop').ondragover=e=>e.preventDefault();
@@ -148,9 +159,14 @@ const classificationMarker = /\/\* CLASSIFICATION_START \*\/\s*([\s\S]*?)\s*\/\*
 function readClassification(text) {
     const match = text.match(classificationMarker);
     if (!match) throw Error('최신 archive.js를 먼저 배포하세요.');
-    return JSON.parse(match[1]);
+    const config = JSON.parse(match[1]);
+    config.screenTypes ??= ["목록", "상세", "입력", "완료"];
+    config.screenForms ??= ["팝업·모달", "드로어"];
+    return config;
 }
 function applyClassification(config) {
+    screenTypes = config.screenTypes.slice();
+    screenForms = config.screenForms.slice();
     industries = config.industries.slice();
     GROUPS = Object.fromEntries(Object.entries(config.groups).map(([k,v])=>[k,Object.keys(v)]));
     const selected = $('category').value;
@@ -180,7 +196,7 @@ function nameInput(label, old='') {
     return name;
 }
 function used(kind,name) {
-    return kind==='industry' ? sites.some(s=>s.category===name) : sites.some(s=>Object.values(s.screens).flat().some(x=>typeof x==='object' && x.pattern===name));
+    return kind === 'industry' ? sites.some(s => s.category === name) : items.some(x => x[kind] === name) || sites.some(s => Object.values(s.screens).flat().some(x => typeof x === 'object' && (x[kind] === name || (kind === 'form' && name === '팝업·모달' && ['팝업·모달','Popup','Modal'].includes(x.pattern)))));
 }
 function drawClassification() {
     const root=$('classificationRows'); root.replaceChildren();
@@ -252,6 +268,23 @@ function drawClassification() {
         parent.append(el);
     }
     $('industryTab').classList.toggle('active',activeTab==='industry'); $('pageTab').classList.toggle('active',activeTab==='page'); $('addIndustry').hidden=activeTab!=='industry'; $('addMajor').hidden=activeTab!=='page';
+    for (const [id, kind] of [['typeTab','type'], ['formTab','form']]) $(id).classList.toggle('active', activeTab === kind);
+    if (['type', 'form'].includes(activeTab)) {
+        const kind = activeTab;
+        const values = draft[kind === 'type' ? 'screenTypes' : 'screenForms'];
+        const validate = n => { if (values.includes(n) || ['일반','없음','__general__'].includes(n)) throw Error('중복 또는 예약된 분류명'); };
+        values.forEach((name, i) => row(root, name, values, i, () => {
+            const n = nameInput('분류 수정', name);
+            if (!n || n === name) return;
+            if (kind === 'form' && name === '팝업·모달') throw Error('기존 팝업 호환을 위해 기본 분류명은 유지하세요.');
+            validate(n); values[i] = n; renames.push([kind, name, n]);
+        }, () => {
+            if (used(kind, name) || renames.some(x => x[0] === kind && x[2] === name) || (kind === 'form' && name === '팝업·모달')) throw Error('사용 중이거나 기본 분류는 삭제할 수 없습니다.');
+            values.splice(i, 1);
+        }));
+        root.append(action('+ 분류 추가', () => { const n = nameInput('분류 이름'); if (n) { validate(n); values.push(n); } }));
+        return;
+    }
     if(activeTab==='industry') {
     draft.industries.forEach((name,i)=>row(root,name,draft.industries,i,()=>{const n=nameInput('산업군 수정',name);if(!n||n===name)return;if(draft.industries.includes(n))throw Error('중복 분류');draft.industries[i]=n;renames.push(['industry',name,n]);},()=>{if(used('industry',name)||renames.some(x=>x[2]===name))throw Error('사용 중인 분류는 삭제할 수 없습니다.');draft.industries.splice(i,1);}));
     return; }
@@ -285,7 +318,7 @@ $('addMajor').onclick=()=>{try{const n=nameInput('대분류 이름');if(n){if(Ob
 function migrateClassification(text, changes) {
     const edits=[];const root=parseSource(text);
     function change(node,kind){if(!node)return;let value=node.v;for(const [k,from,to] of changes)if(k===kind&&value===from)value=to;if(value!==node.v)edits.push([node.start,node.end,JSON.stringify(value)]);}
-    for(const site of root.children){change(site.children.find(x=>x.key==='category'),'industry');const screens=site.children.find(x=>x.key==='screens');for(const group of screens?.children||[])for(const screen of group.children)change(screen.children.find(x=>x.key==='pattern'),'pattern');}
+    for(const site of root.children){change(site.children.find(x=>x.key==='category'),'industry');const screens=site.children.find(x=>x.key==='screens');for(const group of screens?.children||[])for(const screen of group.children)for(const kind of ['pattern','type','form'])change(screen.children.find(x=>x.key===kind),kind);}
     for(const [start,end,value] of edits.sort((a,b)=>b[0]-a[0]))text=text.slice(0,start)+value+text.slice(end);
     parseSource(text);return text;
 }
@@ -300,8 +333,8 @@ $('saveClassification').onclick=async()=>{
         if((await api('/git/ref/heads/'+encodeURIComponent(branch))).object.sha!==current.head)throw Error('브랜치 변경 감지');
         const tree=await api('/git/trees','POST',{base_tree:current.tree,tree:entries});const commit=await api('/git/commits','POST',{message:'refactor: 레퍼런스 분류 변경',tree:tree.sha,parents:[current.head]});await api('/git/refs/heads/'+encodeURIComponent(branch),'PATCH',{sha:commit.sha,force:false});
         snapshot={...current,head:commit.sha,archiveText,text:next};source=next;sites=parseSource(next).v;
-        for(const item of items)for(const [kind,from,to] of renames)if(kind==='pattern'&&item.pattern===from)item.pattern=to;
-        pendingConfig=null;applyClassification(draft);refreshSites();dialog.close();status('분류 커밋 완료: '+commit.sha);
+        for(const item of items)for(const [kind,from,to] of renames)if(['pattern','type','form'].includes(kind)&&item[kind]===from)item[kind]=to;
+        pendingConfig=null;applyClassification(draft);refreshSites();drawWorkspace();dialog.close();status('분류 커밋 완료: '+commit.sha);
     }catch(e){$('classificationStatus').textContent=e.message;}finally{busy=false;buttons.forEach(b=>b.disabled=false);drawClassification();updateButtons();}
 };
 
@@ -310,5 +343,33 @@ document.addEventListener('click', e=>{if(!e.target.closest('.settings-wrap'))hi
 $('showToken').onclick=()=>{const input=$('token');input.type=input.type==='password'?'text':'password';const button = $('showToken'); const hidden = input.type === 'password'; button.innerHTML = `<i class="ph ph-eye${hidden ? '' : '-slash'}" aria-hidden="true"></i>`; button.title = hidden ? '토큰 보기' : '토큰 숨기기'; button.setAttribute('aria-label', button.title);};
 $('industryTab').onclick=()=>{activeTab='industry';drawClassification();};
 $('pageTab').onclick=()=>{activeTab='page';drawClassification();};
+for (const [id, label, kind] of [['typeTab','화면 유형','type'], ['formTab','화면 형태','form']]) {
+    const tab = document.createElement('button');
+    tab.type = 'button'; tab.id = id; tab.textContent = label; tab.className = $('pageTab').className;
+    tab.onclick = () => { activeTab = kind; drawClassification(); };
+    $('pageTab').parentElement.append(tab);
+}
 $('closePreview').onclick=$('previewDone').onclick=()=>$('previewDialog').close();
 function validateName(value){const n=value.trim();if(!n||['전체','All','__proto__','constructor','prototype'].includes(n)||/[\x00-\x1f]/.test(n))throw Error('분류명을 확인하세요.');return n;}
+
+
+/* ========================================
+   Remember GitHub Token
+======================================== */
+const rememberLabel = document.createElement('label');
+rememberLabel.className = 'remember-token';
+const rememberToken = document.createElement('input');
+rememberToken.type = 'checkbox';
+rememberToken.id = 'rememberToken';
+rememberLabel.append(rememberToken, document.createTextNode('토큰 기억하기'));
+$('token').closest('.token-wrap').after(rememberLabel);
+const savedToken = storedToken();
+rememberToken.checked = Boolean(savedToken);
+if (savedToken) $('token').value = savedToken;
+rememberToken.addEventListener('change', () => {
+    if (!rememberToken.checked) forgetToken();
+    updateButtons();
+});
+const tokenNotice = $('settingsDialog').querySelector('.modal-foot small');
+if (tokenNotice) tokenNotice.textContent = '기억하기 선택 시 이 브라우저에 토큰이 저장됩니다. 개인 PC에서만 사용하세요.';
+updateButtons();

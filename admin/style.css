@@ -151,11 +151,31 @@ dialog::backdrop { background: #000b; backdrop-filter: blur(3px); }
 .modal-foot > button { width: 100%; margin-bottom: 6px; }
 .modal-foot small { margin: 6px 0 0; }
 .modal-foot .actions { margin: 0; }
-.repo-info { background: var(--icon-bg); border-radius: 12px; padding: 14px; }
+.repo-info {
+    position: relative;
+    background: var(--icon-bg);
+    border-radius: 12px;
+    padding: 14px;
+}
 .repo-info p { margin: 5px 0 0; }
 .token-wrap { display: flex; align-items: center; gap: 6px; }
 .token-wrap input { flex: 1; }
 .token-wrap button { margin-top: 7px; }
+.remember-token {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+}
+.remember-token input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex: none;
+}
 .token-link { color: var(--muted); font-size: 13px; }
 #gitError, #quickError, #classificationStatus { color: var(--error); overflow-wrap: anywhere; }
 #classificationStatus { max-height: 48px; overflow: auto; margin: 0 0 8px; }
