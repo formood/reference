@@ -858,7 +858,7 @@ const sites = [
             "Main": [
                 {
                     "file": "main.webp",
-                    "menu": "메인",
+                    "menu": "Home",
                     "pattern": "메인",
                     "title": "메인",
                     "thumbnail": true,
