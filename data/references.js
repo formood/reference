@@ -395,164 +395,563 @@ const sites = [
        01. 코오롱 워크웨어
     ---------------------------------------- */
     {
-        id: 1,
-        name: "코오롱 워크웨어",
-        category: "패션·뷰티",
-        url: "",
-        folder: "코오롱 워크웨어",
-        fonts: { ko: "Pretendard", en: "BDO Grotesk" },
-        colors: ["#000000"],
-        screens: {
-            Main: [
-                { file: "main.webp", menu: "메인", pattern: "메인", title: "메인" }
+        "id": 1,
+        "name": "코오롱 워크웨어",
+        "category": "패션·뷰티",
+        "url": "https://www.kolonworkwear.com/",
+        "folder": "코오롱 워크웨어",
+        "fonts": {
+            "ko": "Pretendard",
+            "en": "BDO Grotesk"
+        },
+        "colors": [
+            "#000000"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "메인",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "bookmarkIndex": 0
+                }
             ],
-            About: [
-                { file: "about.webp", menu: "소개", pattern: "기업소개", title: "기업소개" }
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "About",
+                    "pattern": "브랜드 소개",
+                    "title": "About",
+                    "bookmarkIndex": 1
+                }
             ],
-            Clients: [
-                { file: "clients.webp", menu: "고객사", pattern: "고객사·파트너사", title: "고객사" }
+            "Clients": [
+                {
+                    "file": "clients.webp",
+                    "menu": "Clients",
+                    "pattern": "고객사·파트너사",
+                    "title": "Clients",
+                    "bookmarkIndex": 2
+                }
             ],
-            Portfolio: [
-                { file: "portfolio01.webp", menu: "포트폴리오", pattern: "포트폴리오", title: "포트폴리오 목록", type: "목록" },
-                { file: "portfolio02.webp", menu: "포트폴리오", pattern: "포트폴리오", title: "포트폴리오 상세", type: "상세" }
+            "Portfolio": [
+                {
+                    "file": "portfolio01.webp",
+                    "menu": "Portfolio",
+                    "pattern": "포트폴리오",
+                    "title": "Portfolio",
+                    "type": "목록",
+                    "bookmarkIndex": 3
+                },
+                {
+                    "file": "portfolio02.webp",
+                    "menu": "Portfolio",
+                    "pattern": "포트폴리오",
+                    "title": "Portfolio",
+                    "type": "상세",
+                    "bookmarkIndex": 4
+                }
             ],
-            Contact: [
-                { file: "contact.webp", menu: "문의하기", pattern: "문의", title: "문의하기", type: "입력" }
+            "Contact": [
+                {
+                    "file": "contact.webp",
+                    "menu": "Contact",
+                    "pattern": "문의",
+                    "title": "Contact",
+                    "type": "입력",
+                    "bookmarkIndex": 5
+                }
             ]
-        }
+        },
+        "nextBookmarkIndex": 6
     },
 
     /* ----------------------------------------
        02. 삼성 디자인
     ---------------------------------------- */
     {
-        id: 2,
-        name: "삼성 디자인",
-        category: "IT·테크",
-        url: "https://design.samsung.com/kr/main/",
-        folder: "삼성 디자인",
-        fonts: { ko: "samsungSharpSansHeadKr", en: "samsungSharpSansHeadKr" },
-        colors: ["#FFFFFF", "#000000"],
-        screens: {
-            Main: [
-                { file: "main.webp", menu: "메인", pattern: "메인", title: "메인", thumbnail: true }
+        "id": 2,
+        "name": "삼성 디자인",
+        "category": "IT·테크",
+        "url": "https://design.samsung.com/kr/main/",
+        "folder": "삼성 디자인",
+        "fonts": {
+            "ko": "samsungSharpSansHeadKr",
+            "en": "samsungSharpSansHeadKr"
+        },
+        "colors": [
+            "#FFFFFF",
+            "#000000"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "메인",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "thumbnail": true,
+                    "bookmarkIndex": 0
+                }
             ],
-            Vision: [
-                { file: "vision.webp", menu: "비전·미션", pattern: "비전·미션", title: "비전·미션", thumbnail: true }
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "About",
+                    "pattern": "기업소개",
+                    "title": "About",
+                    "thumbnail": true,
+                    "bookmarkIndex": 8
+                }
             ],
-            Blog: [
-                { file: "blog.webp", menu: "블로그", pattern: "스토리", title: "블로그 목록", thumbnail: true, type: "목록" },
-                { file: "blog01.webp", menu: "블로그", pattern: "스토리", title: "블로그 상세", thumbnail: true, type: "상세" }
+            "Vision": [
+                {
+                    "file": "vision.webp",
+                    "menu": "Vision",
+                    "pattern": "비전·미션",
+                    "title": "Vision",
+                    "thumbnail": true,
+                    "bookmarkIndex": 1
+                }
             ],
-            Newsroom: [
-                { file: "newsroom.webp", menu: "뉴스룸", pattern: "뉴스", title: "뉴스룸 목록", thumbnail: true, type: "목록" },
-                { file: "newsroom01.webp", menu: "뉴스룸", pattern: "뉴스", title: "뉴스룸 상세", thumbnail: true, type: "상세" }
+            "Careers": [
+                {
+                    "file": "careers.webp",
+                    "menu": "Career",
+                    "pattern": "채용공고",
+                    "title": "Career",
+                    "thumbnail": true,
+                    "type": "목록",
+                    "bookmarkIndex": 6
+                },
+                {
+                    "file": "careers01.webp",
+                    "menu": "Career",
+                    "pattern": "채용공고",
+                    "title": "Career",
+                    "thumbnail": true,
+                    "type": "상세",
+                    "bookmarkIndex": 7
+                }
             ],
-            Careers: [
-                { file: "careers.webp", menu: "채용", pattern: "채용공고", title: "채용 목록", thumbnail: true, type: "목록" },
-                { file: "careers01.webp", menu: "채용", pattern: "채용공고", title: "채용 상세", thumbnail: true, type: "상세" }
+            "Newsroom": [
+                {
+                    "file": "newsroom.webp",
+                    "menu": "News",
+                    "pattern": "뉴스",
+                    "title": "News",
+                    "thumbnail": true,
+                    "type": "목록",
+                    "bookmarkIndex": 4
+                },
+                {
+                    "file": "newsroom01.webp",
+                    "menu": "News",
+                    "pattern": "뉴스",
+                    "title": "News",
+                    "thumbnail": true,
+                    "type": "상세",
+                    "bookmarkIndex": 5
+                }
             ],
-            About: [
-                { file: "about.webp", menu: "기업소개", pattern: "기업소개", title: "기업소개", thumbnail: true }
+            "Blog": [
+                {
+                    "file": "blog.webp",
+                    "menu": "Stories",
+                    "pattern": "스토리",
+                    "title": "Stories",
+                    "thumbnail": true,
+                    "type": "목록",
+                    "bookmarkIndex": 2
+                },
+                {
+                    "file": "blog01.webp",
+                    "menu": "Stories",
+                    "pattern": "스토리",
+                    "title": "Stories",
+                    "thumbnail": true,
+                    "type": "상세",
+                    "bookmarkIndex": 3
+                }
             ],
-            Privacy: [
-                { file: "privacy.webp", menu: "개인정보처리방침", pattern: "개인정보처리방침", title: "개인정보처리방침", thumbnail: true }
+            "Search": [
+                {
+                    "file": "search.webp",
+                    "menu": "검색",
+                    "pattern": "검색",
+                    "title": "검색",
+                    "thumbnail": true,
+                    "bookmarkIndex": 10
+                }
             ],
-            Search: [
-                { file: "search.webp", menu: "검색", pattern: "검색", title: "검색", thumbnail: true }
+            "Privacy": [
+                {
+                    "file": "privacy.webp",
+                    "menu": "개인정보처리방침",
+                    "pattern": "개인정보처리방침",
+                    "title": "개인정보처리방침",
+                    "thumbnail": true,
+                    "bookmarkIndex": 9
+                }
             ]
-        }
+        },
+        "nextBookmarkIndex": 11
     },
 
     /* ----------------------------------------
        03. 대한제강
     ---------------------------------------- */
     {
-        id: 3,
-        name: "대한제강",
-        category: "제조·산업",
-        url: "https://www.dhscorp.kr/",
-        folder: "대한제강",
-        fonts: { ko: "Pretendard", en: "Pretendard" },
-        colors: ["#000000", "#FF472D", "#FF4204"],
-        screens: {
-            Main: [
-                { file: "main.webp", menu: "메인", pattern: "메인", title: "메인", thumbnail: true }
+        "id": 3,
+        "name": "대한제강",
+        "category": "제조·산업",
+        "url": "https://www.dhscorp.kr/",
+        "folder": "대한제강",
+        "fonts": {
+            "ko": "Pretendard",
+            "en": "Pretendard"
+        },
+        "colors": [
+            "#000000",
+            "#FF472D",
+            "#FF4204"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "메인",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "thumbnail": true,
+                    "bookmarkIndex": 0
+                }
             ],
-            About: [
-                { file: "about.webp", menu: "기업소개", pattern: "기업소개", title: "기업소개", thumbnail: true }
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "About",
+                    "pattern": "기업소개",
+                    "title": "Company",
+                    "thumbnail": true,
+                    "bookmarkIndex": 1
+                }
             ],
-            History: [
-                { file: "history.webp", menu: "연혁", pattern: "연혁", title: "연혁", thumbnail: true }
+            "History": [
+                {
+                    "file": "history01.webp",
+                    "menu": "About",
+                    "pattern": "연혁",
+                    "title": "History",
+                    "bookmarkIndex": 17,
+                    "thumbnail": true
+                }
             ],
-            Location: [
-                { file: "location.webp", menu: "Network", pattern: "사업장 안내", title: "Network", thumbnail: true },
-                { file: "location01.webp", menu: "Network", pattern: "사업장 안내", title: "Network 상세", thumbnail: true, type: "상세" }
+            "Awards": [
+                {
+                    "file": "awards.webp",
+                    "menu": "Technology",
+                    "pattern": "수상·인증",
+                    "title": "인증현황",
+                    "thumbnail": true,
+                    "bookmarkIndex": 7
+                }
             ],
-            Technology: [
-                { file: "technology.webp", menu: "Technology", pattern: "기술", title: "제강공정", thumbnail: true }
+            "Location": [
+                {
+                    "file": "location02.webp",
+                    "menu": "About",
+                    "pattern": "사업장 안내",
+                    "title": "Network",
+                    "bookmarkIndex": 18,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "location03.webp",
+                    "menu": "About",
+                    "pattern": "사업장 안내",
+                    "title": "Network",
+                    "bookmarkIndex": 19,
+                    "type": "상세",
+                    "thumbnail": true
+                }
             ],
-            Product: [
-                { file: "product.webp", menu: "Technology", pattern: "제품", title: "제품 소개", thumbnail: true }
+            "Technology": [
+                {
+                    "file": "technology.webp",
+                    "menu": "Technology",
+                    "pattern": "기술",
+                    "title": "제강공정",
+                    "thumbnail": true,
+                    "bookmarkIndex": 5
+                },
+                {
+                    "file": "technology01.webp",
+                    "menu": "Technology",
+                    "pattern": "기술",
+                    "title": "압연공정",
+                    "bookmarkIndex": 20,
+                    "thumbnail": true
+                }
             ],
-            Awards: [
-                { file: "awards.webp", menu: "Technology", pattern: "수상·인증", title: "인증현황", thumbnail: true }
+            "Product": [
+                {
+                    "file": "product.webp",
+                    "menu": "Technology",
+                    "pattern": "제품",
+                    "title": "제품소개",
+                    "thumbnail": true,
+                    "bookmarkIndex": 6
+                }
             ],
-            ESG: [
-                { file: "esg.webp", menu: "Sustainability", pattern: "ESG", title: "환경에너지경영", thumbnail: true }
+            "ESG": [
+                {
+                    "file": "esg.webp",
+                    "menu": "Sustainability",
+                    "pattern": "ESG",
+                    "title": "환경에너지경영",
+                    "thumbnail": true,
+                    "bookmarkIndex": 8
+                }
             ],
-            Careers: [
-                { file: "careers.webp", menu: "Recruit", pattern: "인사제도", title: "인사제도", thumbnail: true },
-                { file: "careers01.webp", menu: "Recruit", pattern: "직무소개", title: "직무소개", thumbnail: true },
-                { file: "careers02.webp", menu: "Recruit", pattern: "복리후생", title: "복리후생", thumbnail: true },
-                { file: "careers03.webp", menu: "Recruit", pattern: "채용공고", title: "채용공지", thumbnail: true, type: "목록" }
+            "Screen": [
+                {
+                    "file": "screen.webp",
+                    "menu": "Sustainability",
+                    "pattern": "ESG",
+                    "title": "안전보건경영",
+                    "bookmarkIndex": 21,
+                    "thumbnail": true
+                },
+                {
+                    "file": "screen01.webp",
+                    "menu": "Sustainability",
+                    "pattern": "ESG",
+                    "title": "품질경영",
+                    "bookmarkIndex": 22,
+                    "thumbnail": true
+                },
+                {
+                    "file": "screen02.webp",
+                    "menu": "Sustainability",
+                    "pattern": "ESG",
+                    "title": "준법경영",
+                    "bookmarkIndex": 23,
+                    "thumbnail": true
+                },
+                {
+                    "file": "screen03.webp",
+                    "menu": "Sustainability",
+                    "pattern": "ESG",
+                    "title": "인권경영",
+                    "bookmarkIndex": 24,
+                    "thumbnail": true
+                }
             ],
-            IR: [
-                { file: "ir.webp", menu: "IR", pattern: "IR", title: "공시정보", thumbnail: true },
-                { file: "ir01.webp", menu: "IR", pattern: "IR", title: "재무상태표", thumbnail: true },
-                { file: "ir02.webp", menu: "IR", pattern: "IR", title: "결산공고", thumbnail: true },
-                { file: "ir03.webp", menu: "IR", pattern: "IR", title: "결산공고 상세", thumbnail: true, type: "상세" }
+            "IR": [
+                {
+                    "file": "ir.webp",
+                    "menu": "IR",
+                    "pattern": "IR",
+                    "title": "공시정보",
+                    "thumbnail": true,
+                    "bookmarkIndex": 13
+                },
+                {
+                    "file": "ir01.webp",
+                    "menu": "IR",
+                    "pattern": "IR",
+                    "title": "재무상태표",
+                    "thumbnail": true,
+                    "bookmarkIndex": 14
+                },
+                {
+                    "file": "ir02.webp",
+                    "menu": "IR",
+                    "pattern": "IR",
+                    "title": "결산공고",
+                    "thumbnail": true,
+                    "bookmarkIndex": 15,
+                    "type": "목록"
+                },
+                {
+                    "file": "ir03.webp",
+                    "menu": "IR",
+                    "pattern": "IR",
+                    "title": "결산공고",
+                    "thumbnail": true,
+                    "type": "상세",
+                    "bookmarkIndex": 16
+                }
+            ],
+            "Screen_2": [
+                {
+                    "file": "screen04.webp",
+                    "menu": "IR",
+                    "pattern": "IR",
+                    "title": "실적보고서",
+                    "bookmarkIndex": 25,
+                    "thumbnail": true
+                }
+            ],
+            "Careers": [
+                {
+                    "file": "careers.webp",
+                    "menu": "Recruit",
+                    "pattern": "인사제도",
+                    "title": "인사제도",
+                    "thumbnail": true,
+                    "bookmarkIndex": 9
+                },
+                {
+                    "file": "careers01.webp",
+                    "menu": "Recruit",
+                    "pattern": "직무소개",
+                    "title": "직무소개",
+                    "thumbnail": true,
+                    "bookmarkIndex": 10
+                },
+                {
+                    "file": "careers02.webp",
+                    "menu": "Recruit",
+                    "pattern": "복리후생",
+                    "title": "복리후생",
+                    "thumbnail": true,
+                    "bookmarkIndex": 11
+                },
+                {
+                    "file": "careers03.webp",
+                    "menu": "Recruit",
+                    "pattern": "채용공고",
+                    "title": "채용공지",
+                    "thumbnail": true,
+                    "type": "목록",
+                    "bookmarkIndex": 12
+                }
             ]
-        }
+        },
+        "nextBookmarkIndex": 26
     },
 
     /* ----------------------------------------
        04. 카카오헬스케어
     ---------------------------------------- */
     {
-        id: 4,
-        name: "카카오헬스케어",
-        category: "의료·헬스케어",
-        url: "https://kakaohealthcare.com/",
-        folder: "카카오헬스케어",
-        fonts: { ko: "Pretendard", en: "Poppins" },
-        colors: ["#000000"],
-        screens: {
-            Main: [
-                { file: "main.webp", menu: "메인", pattern: "메인", title: "메인", thumbnail: true }
+        "id": 4,
+        "name": "카카오헬스케어",
+        "category": "의료·헬스케어",
+        "url": "https://kakaohealthcare.com/",
+        "folder": "카카오헬스케어",
+        "fonts": {
+            "ko": "Pretendard",
+            "en": "Poppins"
+        },
+        "colors": [
+            "#FFE500",
+            "#FFC300",
+            "#FF9C00",
+            "#282828"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "메인",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "thumbnail": true,
+                    "bookmarkIndex": 0
+                }
             ],
-            About: [
-                { file: "about.webp", menu: "소개", pattern: "기업소개", title: "회사소개", thumbnail: true }
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "소개",
+                    "pattern": "기업소개",
+                    "title": "회사소개",
+                    "thumbnail": true,
+                    "bookmarkIndex": 1
+                }
             ],
-            History: [
-                { file: "history.webp", menu: "소개", pattern: "연혁", title: "연혁", thumbnail: true }
+            "History": [
+                {
+                    "file": "history.webp",
+                    "menu": "소개",
+                    "pattern": "연혁",
+                    "title": "연혁",
+                    "thumbnail": true,
+                    "bookmarkIndex": 2
+                }
             ],
-            Location: [
-                { file: "location.webp", menu: "소개", pattern: "오시는 길", title: "오시는 길", thumbnail: true }
+            "Location": [
+                {
+                    "file": "location.webp",
+                    "menu": "소개",
+                    "pattern": "오시는 길",
+                    "title": "오시는 길",
+                    "thumbnail": true,
+                    "bookmarkIndex": 3
+                }
             ],
-            Awards: [
-                { file: "awards.webp", menu: "소개", pattern: "정보보호", title: "정보보호 현황", thumbnail: true }
+            "Business": [
+                {
+                    "file": "business.webp",
+                    "menu": "사업영역",
+                    "pattern": "사업",
+                    "title": "Virtual Care",
+                    "thumbnail": true,
+                    "bookmarkIndex": 5
+                }
             ],
-            Business: [
-                { file: "business.webp", menu: "사업영역", pattern: "사업", title: "Virtual Care", thumbnail: true }
+            "ESG": [
+                {
+                    "file": "esg.webp",
+                    "menu": "ESG 경영",
+                    "pattern": "ESG",
+                    "title": "경영 정책",
+                    "thumbnail": true,
+                    "bookmarkIndex": 6
+                },
+                {
+                    "file": "esg01.webp",
+                    "menu": "ESG 경영",
+                    "pattern": "ESG",
+                    "title": "경영 성과",
+                    "thumbnail": true,
+                    "bookmarkIndex": 7
+                }
             ],
-            ESG: [
-                { file: "esg.webp", menu: "ESG 경영", pattern: "ESG", title: "경영 정책", thumbnail: true },
-                { file: "esg01.webp", menu: "ESG 경영", pattern: "ESG", title: "경영 성과", thumbnail: true }
+            "Awards": [
+                {
+                    "file": "awards.webp",
+                    "menu": "소개",
+                    "pattern": "정보보호",
+                    "title": "정보보호 현황",
+                    "thumbnail": true,
+                    "bookmarkIndex": 4
+                }
             ],
-            Newsroom: [
-                { file: "newsroom.webp", menu: "뉴스", pattern: "뉴스", title: "뉴스 목록", thumbnail: true, type: "목록" },
-                { file: "newsroom01.webp", menu: "뉴스", pattern: "뉴스", title: "뉴스 상세", thumbnail: true, type: "상세" }
+            "Newsroom": [
+                {
+                    "file": "newsroom.webp",
+                    "menu": "뉴스",
+                    "pattern": "뉴스",
+                    "title": "뉴스",
+                    "thumbnail": true,
+                    "type": "목록",
+                    "bookmarkIndex": 8
+                },
+                {
+                    "file": "newsroom01.webp",
+                    "menu": "뉴스",
+                    "pattern": "뉴스",
+                    "title": "뉴스",
+                    "thumbnail": true,
+                    "type": "상세",
+                    "bookmarkIndex": 9
+                }
             ],
             "Privacy": [
                 {
@@ -560,10 +959,12 @@ const sites = [
                     "menu": "영상정보처리기기 운영·관리 방침",
                     "pattern": "개인정보처리방침",
                     "title": "영상정보처리기기 운영·관리 방침",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 10
                 }
             ]
-        }
+        },
+        "nextBookmarkIndex": 11
     },
     {
         "id": 5,
