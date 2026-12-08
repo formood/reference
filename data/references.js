@@ -1119,6 +1119,17 @@ const sites = [
                     "thumbnail": true
                 }
             ],
+            "Popup": [
+                {
+                    "file": "popup.webp",
+                    "menu": "홈",
+                    "pattern": "메인",
+                    "title": "홍보 팝업",
+                    "bookmarkIndex": 22,
+                    "thumbnail": true,
+                    "form": "팝업·모달"
+                }
+            ],
             "Service": [
                 {
                     "file": "service.webp",
@@ -1290,6 +1301,26 @@ const sites = [
                     "thumbnail": true
                 }
             ],
+            "Popup_2": [
+                {
+                    "file": "popup01.webp",
+                    "menu": "병원 찾기",
+                    "pattern": "검색",
+                    "title": "지역 선택",
+                    "bookmarkIndex": 23,
+                    "thumbnail": true,
+                    "form": "팝업·모달"
+                },
+                {
+                    "file": "popup02.webp",
+                    "menu": "병원 찾기",
+                    "pattern": "검색",
+                    "title": "진료과 선택",
+                    "bookmarkIndex": 24,
+                    "thumbnail": true,
+                    "form": "팝업·모달"
+                }
+            ],
             "Consultation": [
                 {
                     "file": "consultation.webp",
@@ -1315,33 +1346,8 @@ const sites = [
                     "pattern": "로그인",
                     "title": "로그인/가입",
                     "bookmarkIndex": 21,
-                    "thumbnail": true
-                }
-            ],
-            "Popup": [
-                {
-                    "file": "popup.webp",
-                    "menu": "홈",
-                    "pattern": "팝업·모달",
-                    "title": "홈",
-                    "bookmarkIndex": 22,
-                    "thumbnail": true
-                },
-                {
-                    "file": "popup01.webp",
-                    "menu": "병원 찾기",
-                    "pattern": "팝업·모달",
-                    "title": "지역 선택",
-                    "bookmarkIndex": 23,
-                    "thumbnail": true
-                },
-                {
-                    "file": "popup02.webp",
-                    "menu": "병원 찾기",
-                    "pattern": "팝업·모달",
-                    "title": "진료과 선택",
-                    "bookmarkIndex": 24,
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "form": "팝업·모달"
                 }
             ]
         },
