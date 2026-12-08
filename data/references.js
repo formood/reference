@@ -1314,7 +1314,8 @@ const sites = [
                     "title": "지역 선택",
                     "bookmarkIndex": 23,
                     "thumbnail": true,
-                    "form": "팝업·모달"
+                    "form": "팝업·모달",
+                    "type": "상세"
                 },
                 {
                     "file": "popup02.webp",
@@ -1323,7 +1324,8 @@ const sites = [
                     "title": "진료과 선택",
                     "bookmarkIndex": 24,
                     "thumbnail": true,
-                    "form": "팝업·모달"
+                    "form": "팝업·모달",
+                    "type": "상세"
                 }
             ],
             "Consultation": [
