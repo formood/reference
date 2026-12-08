@@ -471,42 +471,132 @@ const sites = [
        02. 삼성 디자인
     ---------------------------------------- */
     {
-        id: 2,
-        name: "삼성 디자인",
-        category: "IT·테크",
-        url: "https://design.samsung.com/kr/main/",
-        folder: "삼성 디자인",
-        fonts: { ko: "samsungSharpSansHeadKr", en: "samsungSharpSansHeadKr" },
-        colors: ["#FFFFFF", "#000000"],
-        screens: {
-            Main: [
-                { file: "main.webp", menu: "메인", pattern: "메인", title: "메인", thumbnail: true }
+        "id": 2,
+        "name": "삼성 디자인",
+        "category": "IT·테크",
+        "url": "https://design.samsung.com/kr/main/",
+        "folder": "삼성 디자인",
+        "fonts": {
+            "ko": "samsungSharpSansHeadKr",
+            "en": "samsungSharpSansHeadKr"
+        },
+        "colors": [
+            "#FFFFFF",
+            "#000000"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "메인",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "thumbnail": true,
+                    "bookmarkIndex": 0
+                }
             ],
-            Vision: [
-                { file: "vision.webp", menu: "비전·미션", pattern: "비전·미션", title: "비전·미션", thumbnail: true }
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "About",
+                    "pattern": "기업소개",
+                    "title": "About",
+                    "thumbnail": true,
+                    "bookmarkIndex": 8
+                }
             ],
-            Blog: [
-                { file: "blog.webp", menu: "블로그", pattern: "스토리", title: "블로그 목록", thumbnail: true, type: "목록" },
-                { file: "blog01.webp", menu: "블로그", pattern: "스토리", title: "블로그 상세", thumbnail: true, type: "상세" }
+            "Vision": [
+                {
+                    "file": "vision.webp",
+                    "menu": "Vision",
+                    "pattern": "비전·미션",
+                    "title": "Vision",
+                    "thumbnail": true,
+                    "bookmarkIndex": 1
+                }
             ],
-            Newsroom: [
-                { file: "newsroom.webp", menu: "뉴스룸", pattern: "뉴스", title: "뉴스룸 목록", thumbnail: true, type: "목록" },
-                { file: "newsroom01.webp", menu: "뉴스룸", pattern: "뉴스", title: "뉴스룸 상세", thumbnail: true, type: "상세" }
+            "Careers": [
+                {
+                    "file": "careers.webp",
+                    "menu": "Career",
+                    "pattern": "채용공고",
+                    "title": "Career",
+                    "thumbnail": true,
+                    "type": "목록",
+                    "bookmarkIndex": 6
+                },
+                {
+                    "file": "careers01.webp",
+                    "menu": "Career",
+                    "pattern": "채용공고",
+                    "title": "Career",
+                    "thumbnail": true,
+                    "type": "상세",
+                    "bookmarkIndex": 7
+                }
             ],
-            Careers: [
-                { file: "careers.webp", menu: "채용", pattern: "채용공고", title: "채용 목록", thumbnail: true, type: "목록" },
-                { file: "careers01.webp", menu: "채용", pattern: "채용공고", title: "채용 상세", thumbnail: true, type: "상세" }
+            "Newsroom": [
+                {
+                    "file": "newsroom.webp",
+                    "menu": "News",
+                    "pattern": "뉴스",
+                    "title": "News",
+                    "thumbnail": true,
+                    "type": "목록",
+                    "bookmarkIndex": 4
+                },
+                {
+                    "file": "newsroom01.webp",
+                    "menu": "News",
+                    "pattern": "뉴스",
+                    "title": "News",
+                    "thumbnail": true,
+                    "type": "상세",
+                    "bookmarkIndex": 5
+                }
             ],
-            About: [
-                { file: "about.webp", menu: "기업소개", pattern: "기업소개", title: "기업소개", thumbnail: true }
+            "Blog": [
+                {
+                    "file": "blog.webp",
+                    "menu": "Stories",
+                    "pattern": "스토리",
+                    "title": "Stories",
+                    "thumbnail": true,
+                    "type": "목록",
+                    "bookmarkIndex": 2
+                },
+                {
+                    "file": "blog01.webp",
+                    "menu": "Stories",
+                    "pattern": "스토리",
+                    "title": "Stories",
+                    "thumbnail": true,
+                    "type": "상세",
+                    "bookmarkIndex": 3
+                }
             ],
-            Privacy: [
-                { file: "privacy.webp", menu: "개인정보처리방침", pattern: "개인정보처리방침", title: "개인정보처리방침", thumbnail: true }
+            "Search": [
+                {
+                    "file": "search.webp",
+                    "menu": "검색",
+                    "pattern": "검색",
+                    "title": "검색",
+                    "thumbnail": true,
+                    "bookmarkIndex": 10
+                }
             ],
-            Search: [
-                { file: "search.webp", menu: "검색", pattern: "검색", title: "검색", thumbnail: true }
+            "Privacy": [
+                {
+                    "file": "privacy.webp",
+                    "menu": "개인정보처리방침",
+                    "pattern": "개인정보처리방침",
+                    "title": "개인정보처리방침",
+                    "thumbnail": true,
+                    "bookmarkIndex": 9
+                }
             ]
-        }
+        },
+        "nextBookmarkIndex": 11
     },
 
     /* ----------------------------------------
