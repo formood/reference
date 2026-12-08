@@ -89,65 +89,306 @@ const sites = [
        00. Next Art AI
     ---------------------------------------- */
     {
-        id: 0,
-        name: "Next Art AI",
-        category: "문화·예술",
-        url: "https://next-art-ai.com/ko",
-        folder: "호반문화재단",
-        fonts: { ko: "Pretendard", en: "Space Mono" },
-        colors: ["#FFFFFF", "#000000", "#E2FF51", "#E5B5FF", "#FEBED6", "#F78059", "#E6F2AC", "#CDEBF7", "#C7D5FF", "#F3CFFB", "#A7E3A1", "#FFE881"],
-        screens: {
-            Main: [
-                { file: "main.webp", menu: "메인", pattern: "메인", title: "메인" }
+        "id": 0,
+        "name": "Next Art AI",
+        "category": "문화·예술",
+        "url": "https://next-art-ai.com/ko",
+        "folder": "호반문화재단",
+        "fonts": {
+            "ko": "Pretendard",
+            "en": "Space Mono"
+        },
+        "colors": [
+            "#FFFFFF",
+            "#000000",
+            "#E2FF51",
+            "#E5B5FF",
+            "#FEBED6",
+            "#F78059",
+            "#E6F2AC",
+            "#CDEBF7",
+            "#C7D5FF",
+            "#F3CFFB",
+            "#A7E3A1",
+            "#FFE881"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "HOME",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "bookmarkIndex": 0
+                }
             ],
-            About: [
-                { file: "about01.webp", menu: "소개", pattern: "기업소개", title: "Next Art AI 소개" },
-                { file: "about02.webp", menu: "소개", pattern: "기업소개", title: "호반문화재단 소개" }
+            "About": [
+                {
+                    "file": "about02.webp",
+                    "menu": "ABOUT",
+                    "pattern": "기업소개",
+                    "title": "호반문화재단",
+                    "bookmarkIndex": 2
+                },
+                {
+                    "file": "about01.webp",
+                    "menu": "ABOUT",
+                    "pattern": "브랜드 소개",
+                    "title": "Next Art AI",
+                    "bookmarkIndex": 1
+                }
             ],
-            Apply: [
-                { file: "apply01.webp", menu: "출품", pattern: "신청", title: "출품 안내" },
-                { file: "apply02.webp", menu: "출품", pattern: "신청", title: "출품 신청", type: "입력" }
+            "Notice": [
+                {
+                    "file": "notice01.webp",
+                    "menu": "NOTICE",
+                    "pattern": "공지사항",
+                    "title": "Notice(소식)",
+                    "type": "목록",
+                    "bookmarkIndex": 5
+                },
+                {
+                    "file": "notice02.webp",
+                    "menu": "NOTICE",
+                    "pattern": "공지사항",
+                    "title": "Notice(소식)",
+                    "type": "상세",
+                    "bookmarkIndex": 6
+                },
+                {
+                    "file": "notice03.webp",
+                    "menu": "NOTICE",
+                    "pattern": "FAQ",
+                    "title": "FAQ(자주묻는질문)",
+                    "bookmarkIndex": 7
+                }
             ],
-            Notice: [
-                { file: "notice01.webp", menu: "공지사항", pattern: "공지사항", title: "공지사항 목록", type: "목록" },
-                { file: "notice02.webp", menu: "공지사항", pattern: "공지사항", title: "공지사항 상세", type: "상세" },
-                { file: "notice03.webp", menu: "공지사항", pattern: "공지사항", title: "공지사항" }
+            "Exhibition": [
+                {
+                    "file": "exhibition.webp",
+                    "menu": "EXHIBITION",
+                    "pattern": "전시",
+                    "title": "Exhibition",
+                    "bookmarkIndex": 10
+                },
+                {
+                    "file": "exhibition01.webp",
+                    "menu": "EXHIBITION",
+                    "pattern": "전시",
+                    "title": "Exhibition",
+                    "bookmarkIndex": 28,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "exhibition02.webp",
+                    "menu": "EXHIBITION",
+                    "pattern": "전시",
+                    "title": "Exhibition",
+                    "bookmarkIndex": 29,
+                    "type": "상세",
+                    "thumbnail": true
+                }
             ],
-            Vote: [
-                { file: "vote01.webp", menu: "투표", pattern: "투표", title: "투표 목록", type: "목록" },
-                { file: "vote02.webp", menu: "투표", pattern: "팝업·모달", title: "투표 작품 상세" }
+            "Archive": [
+                {
+                    "file": "archive01.webp",
+                    "menu": "ARCHIVE",
+                    "pattern": "아카이브",
+                    "title": "History(지난 어워드)",
+                    "bookmarkIndex": 11,
+                    "type": "목록"
+                },
+                {
+                    "file": "archive02.webp",
+                    "menu": "ARCHIVE",
+                    "pattern": "아카이브",
+                    "title": "History(지난 어워드)",
+                    "bookmarkIndex": 12,
+                    "type": "상세"
+                },
+                {
+                    "file": "archive03.webp",
+                    "menu": "ARCHIVE",
+                    "pattern": "아카이브",
+                    "title": "Winners",
+                    "bookmarkIndex": 13,
+                    "type": "목록"
+                },
+                {
+                    "file": "archive04.webp",
+                    "menu": "ARCHIVE",
+                    "pattern": "아카이브",
+                    "title": "Winners",
+                    "bookmarkIndex": 14,
+                    "type": "상세"
+                }
             ],
-            Exhibition: [
-                { file: "exhibition.webp", menu: "전시", pattern: "전시", title: "전시 안내" }
+            "Apply": [
+                {
+                    "file": "apply01.webp",
+                    "menu": "APPLY",
+                    "pattern": "신청",
+                    "title": "Overview",
+                    "bookmarkIndex": 3,
+                    "type": "상세"
+                },
+                {
+                    "file": "apply02.webp",
+                    "menu": "APPLY",
+                    "pattern": "신청",
+                    "title": "Apply(출품하기)",
+                    "type": "입력",
+                    "bookmarkIndex": 4
+                }
             ],
-            Archive: [
-                { file: "archive01.webp", menu: "아카이브", pattern: "아카이브", title: "아카이브" },
-                { file: "archive02.webp", menu: "아카이브", pattern: "아카이브", title: "아카이브" },
-                { file: "archive03.webp", menu: "아카이브", pattern: "아카이브", title: "아카이브" },
-                { file: "archive04.webp", menu: "아카이브", pattern: "아카이브", title: "아카이브" }
+            "Vote": [
+                {
+                    "file": "vote01.webp",
+                    "menu": "VOTE",
+                    "pattern": "투표",
+                    "title": "Vote(투표하기)",
+                    "type": "목록",
+                    "bookmarkIndex": 8
+                }
             ],
-            Privacy: [
-                { file: "privacy.webp", menu: "개인정보처리방침", pattern: "개인정보처리방침", title: "개인정보처리방침" }
+            "Login": [
+                {
+                    "file": "login.webp",
+                    "menu": "LOGIN",
+                    "pattern": "로그인",
+                    "title": "로그인",
+                    "type": "입력",
+                    "bookmarkIndex": 16
+                }
             ],
-            Login: [
-                { file: "login.webp", menu: "로그인", pattern: "로그인", title: "로그인", type: "입력" }
+            "Signup": [
+                {
+                    "file": "signup01.webp",
+                    "menu": "회원가입",
+                    "pattern": "회원가입",
+                    "title": "회원 유형 선택",
+                    "bookmarkIndex": 17
+                },
+                {
+                    "file": "signup02.webp",
+                    "menu": "회원가입",
+                    "pattern": "회원가입",
+                    "title": "회원 유형 선택",
+                    "bookmarkIndex": 18
+                },
+                {
+                    "file": "signup04.webp",
+                    "menu": "회원가입",
+                    "pattern": "회원가입",
+                    "title": "회원정보 입력",
+                    "type": "입력",
+                    "bookmarkIndex": 20
+                },
+                {
+                    "file": "signup05.webp",
+                    "menu": "회원가입",
+                    "pattern": "회원가입",
+                    "title": "회원정보 입력",
+                    "type": "입력",
+                    "bookmarkIndex": 21
+                },
+                {
+                    "file": "signup06.webp",
+                    "menu": "회원가입",
+                    "pattern": "회원가입",
+                    "title": "회원가입 완료",
+                    "type": "완료",
+                    "bookmarkIndex": 22
+                },
+                {
+                    "file": "signup03.webp",
+                    "menu": "회원가입",
+                    "pattern": "약관동의",
+                    "title": "약관동의",
+                    "bookmarkIndex": 19
+                }
             ],
-            Signup: [
-                { file: "signup01.webp", menu: "회원가입", pattern: "회원가입", title: "회원 유형 선택" },
-                { file: "signup02.webp", menu: "회원가입", pattern: "회원가입", title: "회원 유형 선택" },
-                { file: "signup03.webp", menu: "회원가입", pattern: "약관동의", title: "약관동의" },
-                { file: "signup04.webp", menu: "회원가입", pattern: "회원가입", title: "회원정보 입력", type: "입력" },
-                { file: "signup05.webp", menu: "회원가입", pattern: "회원가입", title: "회원정보 입력", type: "입력" },
-                { file: "signup06.webp", menu: "회원가입", pattern: "회원가입", title: "회원가입 완료", type: "완료" }
+            "Mypage": [
+                {
+                    "file": "mypage01.webp",
+                    "menu": "마이페이지",
+                    "pattern": "마이페이지",
+                    "title": "마이페이지",
+                    "bookmarkIndex": 23
+                },
+                {
+                    "file": "mypage05.webp",
+                    "menu": "마이페이지",
+                    "pattern": "마이페이지",
+                    "title": "마이페이지",
+                    "bookmarkIndex": 27
+                },
+                {
+                    "file": "mypage03.webp",
+                    "menu": "마이페이지",
+                    "pattern": "회원정보",
+                    "title": "회원정보 변경",
+                    "type": "입력",
+                    "bookmarkIndex": 25
+                },
+                {
+                    "file": "mypage04.webp",
+                    "menu": "마이페이지",
+                    "pattern": "회원정보",
+                    "title": "비밀번호 변경",
+                    "type": "입력",
+                    "bookmarkIndex": 26
+                },
+                {
+                    "file": "mypage02.webp",
+                    "menu": "마이페이지",
+                    "pattern": "활동내역",
+                    "title": "출품내역",
+                    "bookmarkIndex": 24
+                }
             ],
-            Mypage: [
-                { file: "mypage01.webp", menu: "마이페이지", pattern: "마이페이지", title: "마이페이지" },
-                { file: "mypage02.webp", menu: "마이페이지", pattern: "활동내역", title: "출품내역" },
-                { file: "mypage03.webp", menu: "마이페이지", pattern: "회원정보", title: "회원정보 변경", type: "입력" },
-                { file: "mypage04.webp", menu: "마이페이지", pattern: "회원정보", title: "비밀번호 변경", type: "입력" },
-                { file: "mypage05.webp", menu: "마이페이지", pattern: "마이페이지", title: "마이페이지" }
+            "Privacy": [
+                {
+                    "file": "privacy.webp",
+                    "menu": "개인정보처리방침",
+                    "pattern": "개인정보처리방침",
+                    "title": "개인정보처리방침",
+                    "bookmarkIndex": 15
+                }
+            ],
+            "Popup": [
+                {
+                    "file": "popup.webp",
+                    "menu": "APPLY",
+                    "pattern": "팝업·모달",
+                    "title": "출품 접수 마감",
+                    "bookmarkIndex": 30,
+                    "thumbnail": true
+                }
+            ],
+            "Vote_2": [
+                {
+                    "file": "vote02.webp",
+                    "menu": "VOTE",
+                    "pattern": "팝업·모달",
+                    "title": "Vote(투표하기)",
+                    "bookmarkIndex": 9,
+                    "type": "상세"
+                }
+            ],
+            "Popup_2": [
+                {
+                    "file": "popup01.webp",
+                    "menu": "EXHIBITION",
+                    "pattern": "팝업·모달",
+                    "title": "Exhibition",
+                    "bookmarkIndex": 31,
+                    "thumbnail": true
+                }
             ]
-        }
+        },
+        "nextBookmarkIndex": 32
     },
 
     /* ----------------------------------------
