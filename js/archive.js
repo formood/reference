@@ -408,7 +408,18 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
                 "Empty State"
             ]
         }
-    }
+    },
+    "screenTypes": [
+        "목록",
+        "상세",
+        "입력",
+        "완료"
+    ],
+    "screenForms": [
+        "팝업·모달",
+        "드로어",
+        "드롭다운"
+    ]
 } /* CLASSIFICATION_END */;
 const ARCHIVE_PATTERN_GROUPS = ARCHIVE_CLASSIFICATION.groups;
 const ARCHIVE_INDUSTRIES = ARCHIVE_CLASSIFICATION.industries;
