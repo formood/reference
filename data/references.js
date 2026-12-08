@@ -849,10 +849,10 @@ const sites = [
             "en": "Poppins"
         },
         "colors": [
-            "#FFE500\"",
-            "\"#FFC300\"",
-            "\"#FF9C00\"",
-            "\"#282828"
+            "#FFE500",
+            "#FFC300",
+            "#FF9C00",
+            "#282828"
         ],
         "screens": {
             "Main": [
