@@ -419,7 +419,8 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
             "빈 화면": [
                 "Empty State"
             ]
-        }
+        },
+        "예약내역": {}
     }
 } /* CLASSIFICATION_END */;
 const ARCHIVE_PATTERN_GROUPS = ARCHIVE_CLASSIFICATION.groups;
