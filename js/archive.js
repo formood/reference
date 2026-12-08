@@ -617,20 +617,11 @@ function cardInfo(s, j, context) {
     const key = screen ? `s${s.id}-${s.screens[j].bookmarkIndex ?? j}` : `s${s.id}`;
     const primary = context === 'detail' ? title : s.name;
     const secondary = context === 'detail' ? '' : screen ? title : formatScreenCount(s.screens.length);
-    const candidates = context === 'detail'
-        ? [getWebsiteGroup(screen), getPatternInfo(screen).major]
-        : screen ? [s.category, getPatternInfo(screen).major] : [s.category];
-    // Keep explicit labels and omit tags already visible in the card or group heading.
-    const groupTitle = screen && context === 'detail' ? getWebsiteGroup(screen)
-        : screen && context === 'patterns' ? getPatternInfo(screen).minor : '';
-    const labelKey = value => String(value || '').trim().toLowerCase();
-    const seen = new Set([primary, secondary, groupTitle].map(labelKey));
-    const tags = candidates.filter(label => {
-        const key = labelKey(label);
-        if (!key || seen.has(key)) return false;
-        seen.add(key);
-        return true;
-    });
+    const tags = screen
+        ? [getPatternInfo(screen).minor || '기타']
+        : [s.category].filter(Boolean);
+
+    // Keep the page classification even when it matches a visible title.
     if (screen && ARCHIVE_SCREEN_TYPES.includes(screen.type) && !tags.includes(screen.type)) {
         tags.push(screen.type);
     }
