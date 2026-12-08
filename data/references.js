@@ -312,6 +312,108 @@ const sites = [
             Newsroom: [
                 { file: "newsroom.webp", menu: "뉴스", pattern: "뉴스", title: "뉴스 목록", thumbnail: true, type: "목록" },
                 { file: "newsroom01.webp", menu: "뉴스", pattern: "뉴스", title: "뉴스 상세", thumbnail: true, type: "상세" }
+            ],
+            "Privacy": [
+                {
+                    "file": "privacy.webp",
+                    "menu": "영상정보처리기기 운영·관리 방침",
+                    "pattern": "개인정보처리방침",
+                    "title": "영상정보처리기기 운영·관리 방침",
+                    "thumbnail": true
+                }
+            ]
+        }
+    },
+    {
+        "id": 5,
+        "name": "구찌오스트리아",
+        "category": "식품·외식",
+        "url": "https://www.gucciosteria.com/ko/seoul",
+        "folder": "구찌오스트리아",
+        "fonts": {
+            "ko": "Gucci Sans Pro / Gucci Serif",
+            "en": "Gucci Sans Pro / Gucci Serif"
+        },
+        "colors": [
+            "#143f2b"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "메인",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "thumbnail": true
+                }
+            ],
+            "Greeting": [
+                {
+                    "file": "greeting.webp",
+                    "menu": "CHEF",
+                    "pattern": "인사말",
+                    "title": "셰프소개",
+                    "thumbnail": true
+                }
+            ],
+            "Contact": [
+                {
+                    "file": "contact.webp",
+                    "menu": "문의",
+                    "pattern": "문의",
+                    "title": "문의",
+                    "thumbnail": true
+                }
+            ],
+            "Product": [
+                {
+                    "file": "product.webp",
+                    "menu": "MENU",
+                    "pattern": "제품",
+                    "title": "메뉴 소개",
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "product01.webp",
+                    "menu": "MENU",
+                    "pattern": "제품",
+                    "title": "아라카르트",
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "product02.webp",
+                    "menu": "SHOP",
+                    "pattern": "상품",
+                    "title": "FOOD&SPIRITS",
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "product03.webp",
+                    "menu": "SHOP",
+                    "pattern": "상품",
+                    "title": "FOOD&SPIRITS 상세",
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "product04.webp",
+                    "menu": "SHOP",
+                    "pattern": "상품",
+                    "title": "EXPERIENCES",
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "product05.webp",
+                    "menu": "SHOP",
+                    "pattern": "상품",
+                    "title": "EXPERIENCES 상세",
+                    "type": "상세",
+                    "thumbnail": true
+                }
             ]
         }
     },
