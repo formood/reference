@@ -395,31 +395,76 @@ const sites = [
        01. 코오롱 워크웨어
     ---------------------------------------- */
     {
-        id: 1,
-        name: "코오롱 워크웨어",
-        category: "패션·뷰티",
-        url: "",
-        folder: "코오롱 워크웨어",
-        fonts: { ko: "Pretendard", en: "BDO Grotesk" },
-        colors: ["#000000"],
-        screens: {
-            Main: [
-                { file: "main.webp", menu: "메인", pattern: "메인", title: "메인" }
+        "id": 1,
+        "name": "코오롱 워크웨어",
+        "category": "패션·뷰티",
+        "url": "https://www.kolonworkwear.com/",
+        "folder": "코오롱 워크웨어",
+        "fonts": {
+            "ko": "Pretendard",
+            "en": "BDO Grotesk"
+        },
+        "colors": [
+            "#000000"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "메인",
+                    "pattern": "메인",
+                    "title": "메인",
+                    "bookmarkIndex": 0
+                }
             ],
-            About: [
-                { file: "about.webp", menu: "소개", pattern: "기업소개", title: "기업소개" }
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "About",
+                    "pattern": "브랜드 소개",
+                    "title": "About",
+                    "bookmarkIndex": 1
+                }
             ],
-            Clients: [
-                { file: "clients.webp", menu: "고객사", pattern: "고객사·파트너사", title: "고객사" }
+            "Clients": [
+                {
+                    "file": "clients.webp",
+                    "menu": "Clients",
+                    "pattern": "고객사·파트너사",
+                    "title": "Clients",
+                    "bookmarkIndex": 2
+                }
             ],
-            Portfolio: [
-                { file: "portfolio01.webp", menu: "포트폴리오", pattern: "포트폴리오", title: "포트폴리오 목록", type: "목록" },
-                { file: "portfolio02.webp", menu: "포트폴리오", pattern: "포트폴리오", title: "포트폴리오 상세", type: "상세" }
+            "Portfolio": [
+                {
+                    "file": "portfolio01.webp",
+                    "menu": "Portfolio",
+                    "pattern": "포트폴리오",
+                    "title": "Portfolio",
+                    "type": "목록",
+                    "bookmarkIndex": 3
+                },
+                {
+                    "file": "portfolio02.webp",
+                    "menu": "Portfolio",
+                    "pattern": "포트폴리오",
+                    "title": "Portfolio",
+                    "type": "상세",
+                    "bookmarkIndex": 4
+                }
             ],
-            Contact: [
-                { file: "contact.webp", menu: "문의하기", pattern: "문의", title: "문의하기", type: "입력" }
+            "Contact": [
+                {
+                    "file": "contact.webp",
+                    "menu": "Contact",
+                    "pattern": "문의",
+                    "title": "Contact",
+                    "type": "입력",
+                    "bookmarkIndex": 5
+                }
             ]
-        }
+        },
+        "nextBookmarkIndex": 6
     },
 
     /* ----------------------------------------
