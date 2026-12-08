@@ -139,7 +139,7 @@ dialog h2 { margin: 0; }
 .field-heading { display: flex; align-items: center; justify-content: space-between; }
 #quickIndustry, .quick-add { border: 0; background: transparent; padding: 0 5px; font-size: 18px; line-height: 1; }
 .quick-add { float: right; }
-dialog, #classificationDialog { width: min(440px, calc(100vw - 32px)); height: auto; max-height: min(90dvh, calc(100dvh - 32px)); margin: auto; padding: 28px; border-radius: 24px; overflow: hidden; }
+dialog, #classificationDialog { width: min(440px, calc(100vw - 32px)); height: auto; max-height: min(50dvh, calc(100dvh - 32px)); margin: auto; padding: 28px; border-radius: 24px; overflow: hidden; }
 dialog[open] { display: flex; flex-direction: column; gap: 24px; }
 #classificationDialog { width: min(800px, calc(100vw - 32px)); height: min(720px, 90dvh, calc(100dvh - 32px)); }
 dialog::backdrop { background: #000b; backdrop-filter: blur(3px); }
