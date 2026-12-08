@@ -265,21 +265,21 @@ const sites = [
             "Signup": [
                 {
                     "file": "signup01.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "회원가입",
                     "title": "회원 유형 선택",
                     "bookmarkIndex": 17
                 },
                 {
                     "file": "signup02.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "회원가입",
                     "title": "회원 유형 선택",
                     "bookmarkIndex": 18
                 },
                 {
                     "file": "signup04.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "회원가입",
                     "title": "회원정보 입력",
                     "type": "입력",
@@ -287,7 +287,7 @@ const sites = [
                 },
                 {
                     "file": "signup05.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "회원가입",
                     "title": "회원정보 입력",
                     "type": "입력",
@@ -295,7 +295,7 @@ const sites = [
                 },
                 {
                     "file": "signup06.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "회원가입",
                     "title": "회원가입 완료",
                     "type": "완료",
@@ -303,7 +303,7 @@ const sites = [
                 },
                 {
                     "file": "signup03.webp",
-                    "menu": "회원가입",
+                    "menu": "Sign Up",
                     "pattern": "약관동의",
                     "title": "약관동의",
                     "bookmarkIndex": 19
@@ -312,14 +312,14 @@ const sites = [
             "Mypage": [
                 {
                     "file": "mypage01.webp",
-                    "menu": "마이페이지",
+                    "menu": "My page",
                     "pattern": "마이페이지",
                     "title": "마이페이지",
                     "bookmarkIndex": 23
                 },
                 {
                     "file": "mypage03.webp",
-                    "menu": "마이페이지",
+                    "menu": "My page",
                     "pattern": "회원정보",
                     "title": "계정 정보 변경",
                     "type": "입력",
@@ -327,7 +327,7 @@ const sites = [
                 },
                 {
                     "file": "mypage04.webp",
-                    "menu": "마이페이지",
+                    "menu": "My page",
                     "pattern": "회원정보",
                     "title": "비밀번호 변경",
                     "type": "입력",
@@ -335,14 +335,14 @@ const sites = [
                 },
                 {
                     "file": "mypage02.webp",
-                    "menu": "마이페이지",
+                    "menu": "My page",
                     "pattern": "활동내역",
                     "title": "내 출품 내역",
                     "bookmarkIndex": 24
                 },
                 {
                     "file": "mypage05.webp",
-                    "menu": "마이페이지",
+                    "menu": "My page",
                     "pattern": "회원탈퇴",
                     "title": "회원탈퇴",
                     "bookmarkIndex": 27
@@ -351,10 +351,20 @@ const sites = [
             "Privacy": [
                 {
                     "file": "privacy.webp",
-                    "menu": "개인정보처리방침",
+                    "menu": "PRIVACY",
                     "pattern": "개인정보처리방침",
-                    "title": "개인정보처리방침",
+                    "title": "Privacy Policy",
                     "bookmarkIndex": 15
+                }
+            ],
+            "Terms": [
+                {
+                    "file": "terms.webp",
+                    "menu": "TERMS",
+                    "pattern": "이용약관",
+                    "title": "Terms of Use",
+                    "bookmarkIndex": 32,
+                    "thumbnail": true
                 }
             ],
             "Popup": [
@@ -388,7 +398,7 @@ const sites = [
                 }
             ]
         },
-        "nextBookmarkIndex": 32
+        "nextBookmarkIndex": 33
     },
 
     /* ----------------------------------------
