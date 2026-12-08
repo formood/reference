@@ -161,7 +161,7 @@ function readClassification(text) {
     if (!match) throw Error('최신 archive.js를 먼저 배포하세요.');
     const config = JSON.parse(match[1]);
     config.screenTypes ??= ["목록", "상세", "입력", "완료"];
-    config.screenForms ??= ["팝업·모달", "드로어"];
+    config.screenForms ??= ["팝업·모달", "드로어", "드롭다운"];
     return config;
 }
 function applyClassification(config) {

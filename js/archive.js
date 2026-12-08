@@ -19,6 +19,8 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
         "공공·기관",
         "기타"
     ],
+    "screenTypes": ["목록", "상세", "입력", "완료"],
+    "screenForms": ["팝업·모달", "드로어", "드롭다운"],
     "groups": {
         "메인": {
             "메인": [
@@ -414,8 +416,9 @@ const ARCHIVE_PATTERN_GROUPS = ARCHIVE_CLASSIFICATION.groups;
 const ARCHIVE_INDUSTRIES = ARCHIVE_CLASSIFICATION.industries;
 // Legacy popup classifications remain visible until manually reclassified.
 const isLegacyPopup = screen => ['팝업·모달', 'Popup', 'Modal'].includes(screen.pattern || screen.name);
-const isPopup = screen => screen.form === '팝업·모달' || isLegacyPopup(screen);
-const ARCHIVE_SCREEN_TYPES = ["목록", "상세", "입력", "완료"];
+const getScreenForm = screen => screen.form || (isLegacyPopup(screen) ? '팝업·모달' : '');
+const ARCHIVE_SCREEN_FORMS = ARCHIVE_CLASSIFICATION.screenForms ?? ['팝업·모달', '드로어', '드롭다운'];
+const ARCHIVE_SCREEN_TYPES = ARCHIVE_CLASSIFICATION.screenTypes ?? ["목록", "상세", "입력", "완료"];
 
 const patternLookup = new Map();
 for (const [major, minors] of Object.entries(ARCHIVE_PATTERN_GROUPS)) {
@@ -535,13 +538,13 @@ catch { }
 if (!Array.isArray(saved)) saved = [];
 let savedKeys = new Set(saved);
 const allScreens = sites.flatMap(s => s.screens);
-const searchIndex = new Map(sites.map(s => [s, [s.name, s.category, ...s.screens.flatMap(x => [x.name, getScreenTitle(x), getWebsiteGroup(x), getPatternCategory(x), getPatternInfo(x).minor, x.type])].join(' ').toLowerCase()]));
+const searchIndex = new Map(sites.map(s => [s, [s.name, s.category, ...s.screens.flatMap(x => [x.name, getScreenTitle(x), getWebsiteGroup(x), getPatternCategory(x), getPatternInfo(x).minor, x.type, getScreenForm(x)])].join(' ').toLowerCase()]));
 const registeredIndustries = new Set(sites.map(s => s.category));
 const industryOptions = ['전체', ...ARCHIVE_INDUSTRIES.filter(x => registeredIndustries.has(x)), ...[...registeredIndustries].filter(x => !ARCHIVE_INDUSTRIES.includes(x))];
 let searchTimer;
 let mode = 'home', category = '전체', query = '', screenFilter = 'All', site = null, viewIndex = 0, viewList = [];
 let patternSubcategory = 'All';
-let popupOnly = false;
+let formFilter = '';
 let visibleRows = [];
 let rowGroups = new Map();
 const PAGE_SIZE = 12;
@@ -625,7 +628,7 @@ function cardInfo(s, j, context) {
     if (screen && ARCHIVE_SCREEN_TYPES.includes(screen.type) && !tags.includes(screen.type)) {
         tags.push(screen.type);
     }
-    if (screen && isPopup(screen) && !tags.includes('팝업·모달')) tags.push('팝업·모달');
+    if (screen && getScreenForm(screen) && !tags.includes(getScreenForm(screen))) tags.push(getScreenForm(screen));
     const shortcut = screen && context !== 'detail'
         ? `<a class="pattern-site-action" href="#site-${s.id}" aria-label="${escapeHtml(s.name)} 상세보기">${icon('arrow-up-right')}</a>` : '';
 
@@ -689,7 +692,7 @@ function renderPatternFilters() {
     const filters = document.querySelector('#filters');
     const majors = ['전체', ...Object.keys(ARCHIVE_PATTERN_GROUPS).filter(major => allScreens.some(screen => getPatternCategory(screen) === major))];
     const minors = Object.keys(ARCHIVE_PATTERN_GROUPS[category] || {}).filter(minor => allScreens.some(screen => getPatternCategory(screen) === category && getPatternInfo(screen).minor === minor));
-    const signature = JSON.stringify([majors, minors, category, patternSubcategory, popupOnly]);
+    const signature = JSON.stringify([majors, minors, category, patternSubcategory, formFilter]);
     if (filters.dataset.signature === signature) return;
 
     const tree = document.createElement('div');
@@ -697,14 +700,16 @@ function renderPatternFilters() {
     const heading = document.createElement('small');
     heading.textContent = 'Categories';
     tree.append(heading);
-    const popupFilter = document.createElement('label');
-    popupFilter.className = 'popup-filter';
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.checked = popupOnly;
-    checkbox.onchange = () => { popupOnly = checkbox.checked; renderGrid(); scrollAfterFilter(); };
-    popupFilter.append(checkbox, document.createTextNode('팝업·모달만 보기'));
-    tree.append(popupFilter);
+    const formControl = document.createElement('label');
+    formControl.className = 'popup-filter';
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', '화면 형태');
+    select.append(new Option('모든 화면 형태', ''), new Option('일반', '__normal__'));
+    for (const value of ARCHIVE_SCREEN_FORMS) select.append(new Option(value, value));
+    select.value = formFilter;
+    select.onchange = () => { formFilter = select.value; renderGrid(); scrollAfterFilter(); };
+    formControl.append(select);
+    tree.append(formControl);
 
     for (const value of majors) {
         const group = document.createElement('div');
@@ -807,7 +812,7 @@ else {
         if (!searchIndex.get(s).includes(query.toLowerCase()))
             continue;
         if (patterns) {
-            s.screens.forEach((x, j) => { if ((!popupOnly || isPopup(x)) && (category === '전체' || getPatternCategory(x) === category) && (patternSubcategory === 'All' || getPatternInfo(x).minor === patternSubcategory))
+            s.screens.forEach((x, j) => { if ((!formFilter || (formFilter === '__normal__' ? !getScreenForm(x) : getScreenForm(x) === formFilter)) && (category === '전체' || getPatternCategory(x) === category) && (patternSubcategory === 'All' || getPatternInfo(x).minor === patternSubcategory))
                 rows.push({ s, j }); });
         }
         else if (mode === 'bookmarks') {
@@ -841,7 +846,7 @@ else {
     } else {
         visibleRows = rows;
     }
-    const nextKey = JSON.stringify([mode, site?.id, category, query, screenFilter, patternSubcategory, popupOnly]);
+    const nextKey = JSON.stringify([mode, site?.id, category, query, screenFilter, patternSubcategory, formFilter]);
     const changed = renderKey !== nextKey;
     const hadContent = Boolean(renderKey);
     renderKey = nextKey;
@@ -1003,7 +1008,7 @@ function route() {
     resetHeaderSearch();
     screenFilter = 'All';
     patternSubcategory = 'All';
-    popupOnly = false;
+    formFilter = '';
     if (mode === 'detail') {
         site = sites.find(s => String(s.id) === h.slice(5));
         if (!site) {

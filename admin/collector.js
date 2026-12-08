@@ -1,3 +1,5 @@
+let screenTypes = ["목록", "상세", "입력", "완료"];
+let screenForms = ["팝업·모달", "드로어", "드롭다운"];
 let GROUPS = {
     "메인": [
         "메인",
@@ -190,7 +192,7 @@ function renderItem(item) {
     const pattern = field(fields, '페이지 유형', 'pattern', true);
     item.patternSelect = pattern;
     const type = document.createElement('select');
-    for (const v of ['', '목록', '상세', '입력', '완료']) option(type, v, v || '선택 안 함');
+    for (const v of ['', ...screenTypes]) option(type, v, v || '선택 안 함');
     type.onchange = () => { item.type = type.value; };
     const typeLabel = document.createElement('label');
     typeLabel.textContent = '화면 유형 (선택)';

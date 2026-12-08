@@ -116,10 +116,10 @@ function renderWorkspaceItem(item, grid) {
     select.setAttribute('aria-label','페이지 유형'); select.onchange = () => { setPattern(item, select.value); updateButtons(); };
     pattern.append(select);
     const type = make('select'); type.setAttribute('aria-label','화면 유형');
-    for (const t of ['', '목록','상세','입력','완료']) type.append(new Option(t || '없음', t));
+    for (const t of ['', ...new Set([...screenTypes, ...item.type ? [item.type] : []])]) type.append(new Option(t || '없음', t));
     type.value = item.type; type.onchange = () => { item.type = type.value; };
     const form = make('select'); form.setAttribute('aria-label','화면 형태');
-    for (const value of ['', '팝업·모달']) form.append(new Option(value || '일반', value));
+    for (const value of ['', ...new Set([...screenForms, ...item.form ? [item.form] : []])]) form.append(new Option(value || '일반', value));
     form.value = item.form || ''; form.onchange = () => { item.form = form.value; };
     const manage = make('div', '', 'row-controls');
     manage.append(iconButton('image-square','이미지 교체', () => picker(item.group,item)), iconButton('trash','이미지 삭제', () => { if (confirm('이 화면을 삭제할까요?')) { removeItem(item); drawWorkspace(); } },'danger'));
@@ -143,11 +143,20 @@ function drawWorkspace() {
         grid.append(drop); section.append(grid); $('rows').append(section);
     }
     $('drop').hidden=menus.length>0; $('count').textContent=menus.length+' Menus · '+items.length+' Screens';
-    patternOptions($('bulkPattern'),$('bulkPattern').value); refreshSelection(); updateButtons();
+    patternOptions($('bulkPattern'),$('bulkPattern').value);
+    for (const [id, values, label] of [['bulkType', screenTypes, '화면 유형 유지'], ['bulkForm', screenForms, '화면 형태 유지']]) {
+        const select = $(id), previous = select.value;
+        select.replaceChildren(new Option(label, '__keep__'), new Option(id === 'bulkForm' ? '일반' : '없음', ''), ...values.map(value => new Option(value, value)));
+        select.value = [...select.options].some(option => option.value === previous) ? previous : '__keep__';
+    } refreshSelection(); updateButtons();
 }
 $('selectAll').onclick=()=>{selectedItems=new Set(selectedItems.size===items.length?[]:items);drawWorkspace();};
 $('clearSelection').onclick=()=>{selectedItems.clear();drawWorkspace();};
-$('bulkApply').onclick=()=>{if(!$('bulkPattern').value)return;for(const i of selectedItems)setPattern(i,$('bulkPattern').value);drawWorkspace();};
+$('bulkApply').onclick=()=>{for (const i of selectedItems) {
+        if ($('bulkPattern').value) setPattern(i, $('bulkPattern').value);
+        if ($('bulkType').value !== '__keep__') i.type = $('bulkType').value;
+        if ($('bulkForm').value !== '__keep__') i.form = $('bulkForm').value;
+    }drawWorkspace();};
 $('bulkDelete').onclick=()=>{if(!selectedItems.size||!confirm('선택한 화면을 삭제할까요?'))return;[...selectedItems].forEach(removeItem);drawWorkspace();};
 const originalUpdateButtons=updateButtons;
 updateButtons=function(){originalUpdateButtons();const ready=!busy&&!!snapshot&&items.every(validItem)&&(items.length>0||!!originalSite);$('save').disabled=$('preview').disabled=!ready;};
