@@ -55,7 +55,7 @@ chooseSite = function () {
     let index=0;
     for (const [key, rows] of Object.entries(s?.screens||{})) for (const raw of rows) {
         const entry=typeof raw==='string'?{file:raw}:raw; const menu=entry.menu||key;
-        const group=addMenu(menu); items.push({group,key,menu,pattern:entry.pattern||'',title:entry.title||menu,type:entry.type||'',filename:entry.file,original:entry,bookmarkIndex:entry.bookmarkIndex??index,objectURL:'../assets/images/websites/'+encodeURIComponent(s.folder)+'/'+encodeURIComponent(entry.file)}); index++;
+        const group=addMenu(menu); items.push({group,key,menu,pattern:entry.pattern||'',title:entry.title||menu,type:entry.type||'',form:entry.form||(['팝업·모달','Popup','Modal'].includes(entry.pattern||key)?'팝업·모달':''),filename:entry.file,original:entry,bookmarkIndex:entry.bookmarkIndex??index,objectURL:'../assets/images/websites/'+encodeURIComponent(s.folder)+'/'+encodeURIComponent(entry.file)}); index++;
     }
     $('commitMessage').value=s?'feat: 레퍼런스 수정':'feat: 레퍼런스 추가'; drawWorkspace();
 };
@@ -63,12 +63,12 @@ $('site').onchange=()=>{ if(items.length&&!confirm('현재 작업을 버리고 �
 function addToMenu(files, group) {
     for (const file of files) {
         if (!/\.(png|jpe?g|webp)$/i.test(file.name)) continue;
-        items.push({group,file,objectURL:URL.createObjectURL(file),key:'Screen',menu:group.name,pattern:'',title:group.name,type:'',filename:''});
+        items.push({group,file,objectURL:URL.createObjectURL(file),key:'Screen',menu:group.name,pattern:'',title:group.name,type:'',form:'',filename:''});
     } drawWorkspace();
 }
 addFiles = files => addToMenu(files, menus[0]||addMenu('메인'));
 function picker(group, item) { const input=make('input'); input.type='file'; input.accept='image/png,image/jpeg,image/webp'; input.multiple=!item; input.onchange=()=>{ if(item&&input.files[0]) { if(item.file) URL.revokeObjectURL(item.objectURL); item.file=input.files[0]; item.objectURL=URL.createObjectURL(item.file); drawWorkspace(); } else addToMenu([...input.files],group); }; input.click(); }
-function patternOptions(select, value) { select.replaceChildren(new Option('페이지 유형 선택','')); for(const [major, minors] of Object.entries(GROUPS)){const g=make('optgroup');g.label=major;for(const minor of minors)option(g,minor);select.append(g);} select.value=value||''; }
+function patternOptions(select, value) { select.replaceChildren(new Option('페이지 유형 선택','')); for(const [major, minors] of Object.entries(GROUPS)){const g=make('optgroup');g.label=major;for(const minor of minors)option(g,minor);select.append(g);} if (['팝업·모달','Popup','Modal'].includes(value)) select.append(new Option('기존 팝업·모달 (재분류 필요)',value)); select.value=value||''; }
 function setPattern(item, value) { item.pattern=value; if(!item.original&&!item.filename){item.key=newKeys[value]||keys[value]||extraKeys[value]||'Screen';} }
 function removeItem(item) {
     items = items.filter(x => x !== item);
@@ -118,9 +118,12 @@ function renderWorkspaceItem(item, grid) {
     const type = make('select'); type.setAttribute('aria-label','화면 유형');
     for (const t of ['', '목록','상세','입력','완료']) type.append(new Option(t || '없음', t));
     type.value = item.type; type.onchange = () => { item.type = type.value; };
+    const form = make('select'); form.setAttribute('aria-label','화면 형태');
+    for (const value of ['', '팝업·모달']) form.append(new Option(value || '일반', value));
+    form.value = item.form || ''; form.onchange = () => { item.form = form.value; };
     const manage = make('div', '', 'row-controls');
     manage.append(iconButton('image-square','이미지 교체', () => picker(item.group,item)), iconButton('trash','이미지 삭제', () => { if (confirm('이 화면을 삭제할까요?')) { removeItem(item); drawWorkspace(); } },'danger'));
-    el.append(controls, info, pattern, type, manage); grid.append(el);
+    el.append(controls, info, pattern, type, form, manage); grid.append(el);
 }
 function drawWorkspace() {
     $('rows').replaceChildren();
@@ -132,7 +135,7 @@ function drawWorkspace() {
         section.append(head);
         const grid = make('div','','screen-table');
         const labels = make('div','','screen-row table-labels');
-        for (const text of ['', '화면 정보','페이지 유형','화면 유형','관리']) labels.append(make('small',text));
+        for (const text of ['', '화면 정보','페이지 유형','화면 유형','화면 형태','관리']) labels.append(make('small',text));
         if (rows.length) grid.append(labels);
         rows.forEach(item => renderWorkspaceItem(item,grid));
         const drop = action('+ 이미지 추가',()=>picker(group),'menu-drop');

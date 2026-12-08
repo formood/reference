@@ -97,7 +97,6 @@ let GROUPS = {
         "사이트맵",
         "오류",
         "점검",
-        "팝업·모달",
         "로딩",
         "빈 화면"
     ]
@@ -299,7 +298,7 @@ async function locate(root) {
     throw Error('references.js를 찾지 못했습니다. reference 프로젝트 최상위 폴더를 선택하세요.');
 }
 function validItem(item) {
-    return Object.values(GROUPS).flat().includes(item.pattern) && /^[A-Za-z][A-Za-z0-9_]*$/.test(item.key) && !!item.menu.trim() && !!item.title.trim();
+    return (Object.values(GROUPS).flat().includes(item.pattern) || (item.original && item.pattern === item.original.pattern && ['팝업·모달','Popup','Modal'].includes(item.pattern))) && /^[A-Za-z][A-Za-z0-9_]*$/.test(item.key) && !!item.menu.trim() && !!item.title.trim();
 }
 function updateButtons() {
     const pending = items.filter(item => !validItem(item));

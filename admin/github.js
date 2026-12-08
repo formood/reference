@@ -83,7 +83,7 @@ async function registerGit(save) {
             if(!item.original){safe(file);if(!/\.webp$/i.test(file))throw Error('파일명은 .webp로 끝나야 합니다.');while ([prefix+file,prefix+'thumbnails/'+file].some(x=>used.has(x.toLowerCase()))) file=base+String(i++).padStart(2,'0')+'.webp';}
             used.add((prefix+file).toLowerCase());
             const entry={...item.original,file,menu:item.menu.trim(),pattern:item.pattern,title:item.title.trim(),bookmarkIndex:item.bookmarkIndex??nextIndex++};
-            if(item.type)entry.type=item.type;else delete entry.type;if(item.file)entry.thumbnail=true;
+            if(item.type)entry.type=item.type;else delete entry.type;if(item.form)entry.form=item.form;else delete entry.form;if(item.file)entry.thumbnail=true;
             if (item.key !== lastKey) {
                 storageKey = item.key;
                 let suffix = 2;
@@ -165,6 +165,7 @@ function applyClassification(config) {
             for (const minor of minors) option(group,minor);
             select.append(group);
         }
+        if (['팝업·모달','Popup','Modal'].includes(item.pattern)) select.append(new Option('기존 팝업·모달 (재분류 필요)',item.pattern));
         select.value=item.pattern;
         item.pattern=select.value;
     }

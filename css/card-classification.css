@@ -1,0 +1,32 @@
+/* Card information — shared across archive views */
+.screen-card .card-info {
+    margin-top: 20px;
+}
+.screen-card .card-title {
+    font-size: 20px;
+    font-weight: 500;
+}
+.screen-card .card-subtitle {
+    font-size: 16px;
+}
+.screen-card .card-tags {
+    margin-top: 12px;
+}
+.screen-card .card-tag {
+    background: #f0f0f0;
+    color: #555;
+    font-size: 14px;
+    font-weight: 500;
+}
+:root[data-theme="dark"] .screen-card .card-tag {
+    background: #303030;
+    color: #ccc;
+}
+.popup-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    margin: 8px 0 16px;
+    cursor: pointer;
+}

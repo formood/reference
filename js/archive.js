@@ -401,10 +401,6 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
                 "Maintenance",
                 "Coming Soon"
             ],
-            "팝업·모달": [
-                "Popup",
-                "Modal"
-            ],
             "로딩": [
                 "Loading"
             ],
@@ -416,6 +412,9 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
 } /* CLASSIFICATION_END */;
 const ARCHIVE_PATTERN_GROUPS = ARCHIVE_CLASSIFICATION.groups;
 const ARCHIVE_INDUSTRIES = ARCHIVE_CLASSIFICATION.industries;
+// Legacy popup classifications remain visible until manually reclassified.
+const isLegacyPopup = screen => ['팝업·모달', 'Popup', 'Modal'].includes(screen.pattern || screen.name);
+const isPopup = screen => screen.form === '팝업·모달' || isLegacyPopup(screen);
 const ARCHIVE_SCREEN_TYPES = ["목록", "상세", "입력", "완료"];
 
 const patternLookup = new Map();
@@ -542,6 +541,7 @@ const industryOptions = ['전체', ...ARCHIVE_INDUSTRIES.filter(x => registeredI
 let searchTimer;
 let mode = 'home', category = '전체', query = '', screenFilter = 'All', site = null, viewIndex = 0, viewList = [];
 let patternSubcategory = 'All';
+let popupOnly = false;
 let visibleRows = [];
 let rowGroups = new Map();
 const PAGE_SIZE = 12;
@@ -625,6 +625,7 @@ function cardInfo(s, j, context) {
     if (screen && ARCHIVE_SCREEN_TYPES.includes(screen.type) && !tags.includes(screen.type)) {
         tags.push(screen.type);
     }
+    if (screen && isPopup(screen) && !tags.includes('팝업·모달')) tags.push('팝업·모달');
     const shortcut = screen && context !== 'detail'
         ? `<a class="pattern-site-action" href="#site-${s.id}" aria-label="${escapeHtml(s.name)} 상세보기">${icon('arrow-up-right')}</a>` : '';
 
@@ -688,7 +689,7 @@ function renderPatternFilters() {
     const filters = document.querySelector('#filters');
     const majors = ['전체', ...Object.keys(ARCHIVE_PATTERN_GROUPS).filter(major => allScreens.some(screen => getPatternCategory(screen) === major))];
     const minors = Object.keys(ARCHIVE_PATTERN_GROUPS[category] || {}).filter(minor => allScreens.some(screen => getPatternCategory(screen) === category && getPatternInfo(screen).minor === minor));
-    const signature = JSON.stringify([majors, minors, category, patternSubcategory]);
+    const signature = JSON.stringify([majors, minors, category, patternSubcategory, popupOnly]);
     if (filters.dataset.signature === signature) return;
 
     const tree = document.createElement('div');
@@ -696,6 +697,14 @@ function renderPatternFilters() {
     const heading = document.createElement('small');
     heading.textContent = 'Categories';
     tree.append(heading);
+    const popupFilter = document.createElement('label');
+    popupFilter.className = 'popup-filter';
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = popupOnly;
+    checkbox.onchange = () => { popupOnly = checkbox.checked; renderGrid(); scrollAfterFilter(); };
+    popupFilter.append(checkbox, document.createTextNode('팝업·모달만 보기'));
+    tree.append(popupFilter);
 
     for (const value of majors) {
         const group = document.createElement('div');
@@ -798,7 +807,7 @@ else {
         if (!searchIndex.get(s).includes(query.toLowerCase()))
             continue;
         if (patterns) {
-            s.screens.forEach((x, j) => { if ((category === '전체' || getPatternCategory(x) === category) && (patternSubcategory === 'All' || getPatternInfo(x).minor === patternSubcategory))
+            s.screens.forEach((x, j) => { if ((!popupOnly || isPopup(x)) && (category === '전체' || getPatternCategory(x) === category) && (patternSubcategory === 'All' || getPatternInfo(x).minor === patternSubcategory))
                 rows.push({ s, j }); });
         }
         else if (mode === 'bookmarks') {
@@ -832,7 +841,7 @@ else {
     } else {
         visibleRows = rows;
     }
-    const nextKey = JSON.stringify([mode, site?.id, category, query, screenFilter, patternSubcategory]);
+    const nextKey = JSON.stringify([mode, site?.id, category, query, screenFilter, patternSubcategory, popupOnly]);
     const changed = renderKey !== nextKey;
     const hadContent = Boolean(renderKey);
     renderKey = nextKey;
@@ -994,6 +1003,7 @@ function route() {
     resetHeaderSearch();
     screenFilter = 'All';
     patternSubcategory = 'All';
+    popupOnly = false;
     if (mode === 'detail') {
         site = sites.find(s => String(s.id) === h.slice(5));
         if (!site) {
@@ -1217,6 +1227,10 @@ function resetHeaderSearch() {
 }
 
 function initStaticUI() {
+    const cardStyles = document.createElement('link');
+    cardStyles.rel = 'stylesheet';
+    cardStyles.href = 'css/card-classification.css';
+    document.head.append(cardStyles);
     const adminNav = document.querySelector("header nav");
     if (adminNav) {
         const link = document.createElement("a");
