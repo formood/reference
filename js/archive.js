@@ -1227,10 +1227,6 @@ function resetHeaderSearch() {
 }
 
 function initStaticUI() {
-    const cardStyles = document.createElement('link');
-    cardStyles.rel = 'stylesheet';
-    cardStyles.href = 'css/card-classification.css';
-    document.head.append(cardStyles);
     const adminNav = document.querySelector("header nav");
     if (adminNav) {
         const link = document.createElement("a");
