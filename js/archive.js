@@ -484,7 +484,7 @@ for (const reference of sites) {
 
 function getWebsiteGroup(screen) {
     const menu = screen.menu?.trim();
-    return menu ? (WEBSITE_LABELS[menu] || menu) : WEBSITE_LABELS[screen.name] || getPatternInfo(screen).minor;
+    return menu || WEBSITE_LABELS[screen.name] || getPatternInfo(screen).minor;
 }
 
 // Sort display groups by classification without changing stored screen indices.
@@ -617,9 +617,23 @@ function cardInfo(s, j, context) {
     const key = screen ? `s${s.id}-${s.screens[j].bookmarkIndex ?? j}` : `s${s.id}`;
     const primary = context === 'detail' ? title : s.name;
     const secondary = context === 'detail' ? '' : screen ? title : formatScreenCount(s.screens.length);
-    const tags = context === 'detail'
+    const candidates = context === 'detail'
         ? [getWebsiteGroup(screen), getPatternInfo(screen).major]
         : screen ? [s.category, getPatternInfo(screen).major] : [s.category];
+    // Keep explicit labels and omit tags already visible in the card or group heading.
+    const groupTitle = screen && context === 'detail' ? getWebsiteGroup(screen)
+        : screen && context === 'patterns' ? getPatternInfo(screen).minor : '';
+    const labelKey = value => String(value || '').trim().toLowerCase();
+    const seen = new Set([primary, secondary, groupTitle].map(labelKey));
+    const tags = candidates.filter(label => {
+        const key = labelKey(label);
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+    if (screen && ARCHIVE_SCREEN_TYPES.includes(screen.type) && !tags.includes(screen.type)) {
+        tags.push(screen.type);
+    }
     const shortcut = screen && context !== 'detail'
         ? `<a class="pattern-site-action" href="#site-${s.id}" aria-label="${escapeHtml(s.name)} 상세보기">${icon('arrow-up-right')}</a>` : '';
 
@@ -631,7 +645,7 @@ function cardInfo(s, j, context) {
             </div>
             <div class="card-actions">${mark(key)}${shortcut}</div>
         </div>
-        <div class="card-tags">${[...new Set(tags)].filter(Boolean).map(cardTag).join('')}</div>
+        ${tags.length ? `<div class="card-tags">${tags.map(cardTag).join('')}</div>` : ''}
     </div>`;
 }
 
