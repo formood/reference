@@ -464,7 +464,8 @@ const sites = [
                     "pattern": "포트폴리오",
                     "title": "Portfolio",
                     "type": "상세",
-                    "bookmarkIndex": 4
+                    "bookmarkIndex": 4,
+                    "form": "팝업·모달"
                 }
             ],
             "Contact": [
