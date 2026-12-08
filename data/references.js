@@ -983,9 +983,20 @@ const sites = [
             "Main": [
                 {
                     "file": "main.webp",
-                    "menu": "메인",
+                    "menu": "Home",
                     "pattern": "메인",
                     "title": "메인",
+                    "thumbnail": true,
+                    "bookmarkIndex": 0
+                }
+            ],
+            "About": [
+                {
+                    "file": "about.webp",
+                    "menu": "ABOUT",
+                    "pattern": "기업소개",
+                    "title": "ABOUT",
+                    "bookmarkIndex": 9,
                     "thumbnail": true
                 }
             ],
@@ -995,16 +1006,8 @@ const sites = [
                     "menu": "CHEF",
                     "pattern": "인사말",
                     "title": "셰프소개",
-                    "thumbnail": true
-                }
-            ],
-            "Contact": [
-                {
-                    "file": "contact.webp",
-                    "menu": "문의",
-                    "pattern": "문의",
-                    "title": "문의",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 1
                 }
             ],
             "Product": [
@@ -1012,9 +1015,10 @@ const sites = [
                     "file": "product.webp",
                     "menu": "MENU",
                     "pattern": "제품",
-                    "title": "메뉴 소개",
+                    "title": "MENU",
                     "type": "목록",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 3
                 },
                 {
                     "file": "product01.webp",
@@ -1022,23 +1026,38 @@ const sites = [
                     "pattern": "제품",
                     "title": "아라카르트",
                     "type": "상세",
-                    "thumbnail": true
-                },
+                    "thumbnail": true,
+                    "bookmarkIndex": 4
+                }
+            ],
+            "Contact": [
+                {
+                    "file": "contact.webp",
+                    "menu": "CONTACT",
+                    "pattern": "문의",
+                    "title": "CONTACT",
+                    "thumbnail": true,
+                    "bookmarkIndex": 2
+                }
+            ],
+            "Product_2": [
                 {
                     "file": "product02.webp",
                     "menu": "SHOP",
                     "pattern": "상품",
                     "title": "FOOD&SPIRITS",
                     "type": "목록",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 5
                 },
                 {
                     "file": "product03.webp",
                     "menu": "SHOP",
                     "pattern": "상품",
-                    "title": "FOOD&SPIRITS 상세",
+                    "title": "FOOD&SPIRITS",
                     "type": "상세",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 6
                 },
                 {
                     "file": "product04.webp",
@@ -1046,18 +1065,21 @@ const sites = [
                     "pattern": "상품",
                     "title": "EXPERIENCES",
                     "type": "목록",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 7
                 },
                 {
                     "file": "product05.webp",
                     "menu": "SHOP",
                     "pattern": "상품",
-                    "title": "EXPERIENCES 상세",
+                    "title": "EXPERIENCES",
                     "type": "상세",
-                    "thumbnail": true
+                    "thumbnail": true,
+                    "bookmarkIndex": 8
                 }
             ]
-        }
+        },
+        "nextBookmarkIndex": 10
     }
 
 ];
