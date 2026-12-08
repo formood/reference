@@ -318,17 +318,10 @@ const sites = [
                     "bookmarkIndex": 23
                 },
                 {
-                    "file": "mypage05.webp",
-                    "menu": "마이페이지",
-                    "pattern": "마이페이지",
-                    "title": "마이페이지",
-                    "bookmarkIndex": 27
-                },
-                {
                     "file": "mypage03.webp",
                     "menu": "마이페이지",
                     "pattern": "회원정보",
-                    "title": "회원정보 변경",
+                    "title": "계정 정보 변경",
                     "type": "입력",
                     "bookmarkIndex": 25
                 },
@@ -344,8 +337,15 @@ const sites = [
                     "file": "mypage02.webp",
                     "menu": "마이페이지",
                     "pattern": "활동내역",
-                    "title": "출품내역",
+                    "title": "내 출품 내역",
                     "bookmarkIndex": 24
+                },
+                {
+                    "file": "mypage05.webp",
+                    "menu": "마이페이지",
+                    "pattern": "회원탈퇴",
+                    "title": "회원탈퇴",
+                    "bookmarkIndex": 27
                 }
             ],
             "Privacy": [
