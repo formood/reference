@@ -113,6 +113,17 @@ const sites = [
             "#FFE881"
         ],
         "screens": {
+            "Popup": [
+                {
+                    "file": "popup.webp",
+                    "menu": "APPLY",
+                    "pattern": "팝업·모달",
+                    "title": "출품 접수 마감",
+                    "bookmarkIndex": 30,
+                    "thumbnail": true,
+                    "form": "팝업·모달"
+                }
+            ],
             "Main": [
                 {
                     "file": "main.webp",
@@ -190,6 +201,18 @@ const sites = [
                     "thumbnail": true
                 }
             ],
+            "Popup_2": [
+                {
+                    "file": "popup01.webp",
+                    "menu": "EXHIBITION",
+                    "pattern": "전시",
+                    "title": "Exhibition",
+                    "bookmarkIndex": 31,
+                    "thumbnail": true,
+                    "type": "상세",
+                    "form": "드롭다운"
+                }
+            ],
             "Archive": [
                 {
                     "file": "archive01.webp",
@@ -250,6 +273,17 @@ const sites = [
                     "title": "Vote(투표하기)",
                     "type": "목록",
                     "bookmarkIndex": 8
+                }
+            ],
+            "Vote_2": [
+                {
+                    "file": "vote02.webp",
+                    "menu": "VOTE",
+                    "pattern": "투표",
+                    "title": "Vote(투표하기)",
+                    "bookmarkIndex": 9,
+                    "type": "목록",
+                    "form": "드로어"
                 }
             ],
             "Login": [
@@ -364,36 +398,6 @@ const sites = [
                     "pattern": "이용약관",
                     "title": "Terms of Use",
                     "bookmarkIndex": 32,
-                    "thumbnail": true
-                }
-            ],
-            "Popup": [
-                {
-                    "file": "popup.webp",
-                    "menu": "APPLY",
-                    "pattern": "팝업·모달",
-                    "title": "출품 접수 마감",
-                    "bookmarkIndex": 30,
-                    "thumbnail": true
-                }
-            ],
-            "Vote_2": [
-                {
-                    "file": "vote02.webp",
-                    "menu": "VOTE",
-                    "pattern": "팝업·모달",
-                    "title": "Vote(투표하기)",
-                    "bookmarkIndex": 9,
-                    "type": "상세"
-                }
-            ],
-            "Popup_2": [
-                {
-                    "file": "popup01.webp",
-                    "menu": "EXHIBITION",
-                    "pattern": "팝업·모달",
-                    "title": "Exhibition",
-                    "bookmarkIndex": 31,
                     "thumbnail": true
                 }
             ]
