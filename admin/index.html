@@ -4,10 +4,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reference Collector</title>
+    <script>
+        // Apply the archive theme before loading styles.
+        (() => {
+            const syncTheme = () => {
+                let preference;
+                try { preference = localStorage.getItem('archive-theme'); } catch {}
+                document.documentElement.dataset.theme = preference === 'dark' ? 'dark' : 'light';
+            };
+            syncTheme();
+            window.addEventListener('pageshow', syncTheme);
+            window.addEventListener('storage', (event) => {
+                if (event.key === 'archive-theme' || event.key === null) syncTheme();
+            });
+        })();
+    </script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
     <link rel="stylesheet" href="style.css">
     <script defer src="collector.js"></script>
     <script defer src="github.js"></script>
+    <script defer src="workspace.js"></script>
 </head>
 <body>
     <header>
@@ -20,24 +36,26 @@
             <h2>사이트 정보</h2>
             <label>등록 대상<select id="site"><option value="">신규 사이트</option></select></label>
             <label>사이트명<input id="name" placeholder="사이트명"></label>
-            <label><span class="field-heading">산업 분류<button type="button" id="quickIndustry" aria-label="산업군 추가">+</button></span><select id="category"></select></label>
+            <label>산업 분류<select id="category"></select></label>
             <label id="customLabel" hidden>직접 입력<input id="custom"></label>
             <label>사이트 URL<input id="url" type="url" placeholder="https://"></label>
-            <details>
-                <summary>추가 정보 (선택)</summary>
+            <div class="extra-info">
+                <h3>추가 정보 (선택)</h3>
                 <label>폴더명<input id="folder" placeholder="사이트명으로 자동 생성"></label>
                 <label>국문 서체<input id="ko"></label>
                 <label>영문 서체<input id="en"></label>
                 <label>색상<input id="colors" placeholder="#FFFFFF, #000000"></label>
-            </details>
+            </div>
         </aside>
         <section>
             <div class="heading"><div><h1>화면 수집</h1><p>이미지를 추가하고 페이지 유형을 선택하세요.</p></div><span id="count">0개</span></div>
             <div id="drop">이미지를 여기에 드래그 앤 드롭<br><small>PNG · JPG · WebP</small><br><button id="pick">이미지 선택</button><input type="file" id="files" multiple accept="image/png,image/jpeg,image/webp" hidden></div>
+            <div class="menu-tools"><button id="manualMenus" class="primary">+ 메뉴 추가</button></div>
+            <div id="bulkTools" hidden><span id="selectedCount"></span><button id="selectAll">전체 선택</button><select id="bulkPattern" aria-label="일괄 분류"></select><button id="bulkApply">적용</button><button id="bulkDelete" class="danger">삭제</button><button id="clearSelection" aria-label="선택 해제">×</button></div>
             <div id="rows"></div>
             <p id="classification" role="status"></p>
-            <label>커밋 메시지<input id="commitMessage" value="feat: 레퍼런스 추가"></label><div class="actions"><button id="preview">등록 미리보기</button><button id="export">ZIP 내보내기</button><button class="primary" id="save">등록 및 커밋</button></div>
-            <pre id="status" role="status">설정에서 GitHub 토큰을 입력해 주세요.</pre>
+            <div class="save-bar"><label>커밋 메시지<input id="commitMessage" value="feat: 레퍼런스 추가"></label><div class="actions"><button id="preview">등록 미리보기</button><button id="export">ZIP 내보내기</button><button class="primary" id="save">등록 및 커밋</button></div>
+            <pre id="status" role="status">설정에서 GitHub 토큰을 입력해 주세요.</pre></div>
         </section>
     </main>
     <dialog id="settingsDialog" class="small-dialog">
@@ -58,10 +76,8 @@
         <div class="modal-body" id="classificationRows"></div>
         <div class="modal-foot"><pre id="classificationStatus" role="status"></pre><div class="actions"><button id="cancelClassification">취소</button><button id="saveClassification" class="primary">저장 및 커밋</button></div></div>
     </dialog>
-    <dialog id="quickDialog" class="small-dialog">
-        <div class="modal-head"><h2>분류 추가</h2><button class="close" id="closeQuick" aria-label="닫기">×</button></div>
-        <div class="modal-body"><label>분류 종류<select id="quickKind"><option value="industry">산업군</option><option value="page">페이지 유형</option></select></label><div id="quickPage"><label>대분류<select id="quickMajor"></select></label><label id="newMajorLabel" hidden>신규 대분류명<input id="newMajor"></label></div><label>분류명<input id="quickName"></label><p id="quickError" role="alert"></p></div>
-        <div class="modal-foot"><button class="primary" id="confirmQuick">추가하기</button><small>레퍼런스 등록 시 함께 커밋됩니다.</small></div>
-    </dialog>
+
     <dialog id="previewDialog" class="small-dialog"><div class="modal-head"><h2>등록 미리보기</h2><button class="close" id="closePreview" aria-label="닫기">×</button></div><pre class="modal-body" id="previewText"></pre><div class="modal-foot"><button id="previewDone" class="primary">확인</button></div></dialog>
+    <dialog id="menuDialog" class="small-dialog"><div class="modal-head"><h2 id="menuDialogTitle">메뉴 추가</h2><button class="close" id="menuClose" aria-label="닫기">×</button></div><div class="modal-body"><p>메뉴명을 입력해 주세요.</p><div id="menuInputs"></div><button id="menuMore">+ 메뉴 추가</button></div><div class="modal-foot"><button id="menuConfirm" class="primary">확인</button></div></dialog>
+    <dialog id="imageDialog"><button class="close" id="imageClose" aria-label="닫기">×</button><div class="image-stage"><img id="imageOriginal" alt="원본 이미지"></div></dialog>
 </body></html>

@@ -587,7 +587,7 @@ function cardTag(label) {
 function cardInfo(s, j, context) {
     const screen = j === null ? null : s.screens[j];
     const title = screen ? getScreenTitle(screen) : '';
-    const key = screen ? `s${s.id}-${j}` : `s${s.id}`;
+    const key = screen ? `s${s.id}-${s.screens[j].bookmarkIndex ?? j}` : `s${s.id}`;
     const primary = context === 'detail' ? title : s.name;
     const secondary = context === 'detail' ? '' : screen ? title : formatScreenCount(s.screens.length);
     const tags = context === 'detail'
@@ -772,7 +772,7 @@ else {
         else if (mode === 'bookmarks') {
             if (savedKeys.has('s' + s.id))
                 rows.push({ s, j: null });
-            s.screens.forEach((x, j) => { if (savedKeys.has(`s${s.id}-${j}`))
+            s.screens.forEach((x, j) => { if (savedKeys.has(`s${s.id}-${s.screens[j].bookmarkIndex ?? j}`))
                 rows.push({ s, j }); });
         }
         else
@@ -858,6 +858,11 @@ function updateVirtualCards() {
     const grid = document.querySelector('#grid');
     if (!grid || !virtualBlocks.length) return;
     const width = grid.clientWidth;
+    for (const block of virtualBlocks) {
+        const three = mode === 'patterns' && innerWidth >= 1200;
+        block.element.style.gridTemplateColumns = three ? 'repeat(3, minmax(0, 1fr))' : '';
+        block.element.style.columnGap = three ? '24px' : '';
+    }
     if (width !== virtualWidth) {
         virtualWidth = width;
         for (const block of virtualBlocks) {
@@ -878,8 +883,8 @@ function updateVirtualCards() {
 }
 
 function estimateBlock(count, width) {
-    const columns = innerWidth <= 700 ? 1 : 2;
-    const cardWidth = (width - (columns - 1) * 30) / columns;
+    const columns = innerWidth <= 700 ? 1 : mode === 'patterns' && innerWidth >= 1200 ? 3 : 2;
+    const cardWidth = (width - (columns - 1) * (columns === 3 ? 24 : 30)) / columns;
     const rows = Math.ceil(count / columns);
     return rows * (cardWidth * 9 / 16 + 155) + (rows - 1) * 48;
 }
@@ -910,6 +915,10 @@ function appendCards() {
             const chunk = rows.slice(i, i + PAGE_SIZE);
             const element = document.createElement('div');
             element.className = 'grid virtual-block';
+            if (mode === 'patterns' && innerWidth >= 1200) {
+                element.style.gridTemplateColumns = 'repeat(3, minmax(0, 1fr))';
+                element.style.columnGap = '24px';
+            }
             element.style.minHeight = `${estimateBlock(chunk.length, virtualWidth)}px`;
             parent.append(element);
             virtualBlocks.push({ element, rows: chunk, mounted: false });
@@ -1114,7 +1123,7 @@ function initHeaderControls() {
         themeButton.innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
         themeButton.setAttribute('aria-label', theme === 'dark' ? '라이트 모드' : '다크 모드');
     }
-    applyTheme(preference === 'light' ? 'light' : 'dark');
+    applyTheme(preference === 'dark' ? 'dark' : 'light');
     themeButton.onclick = () => {
         preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem('archive-theme', preference); } catch {}
@@ -1249,9 +1258,9 @@ function clearMarks() { if (confirm('북마크를 모두 삭제할까요?')) {
     persistMarks();
 } }
 function updateViewerMark() {
-    const { s, j } = viewList[viewIndex]; const button = document.querySelector('#viewerBookmark'); const active = savedKeys.has(`s${s.id}-${j}`); button.setAttribute('aria-pressed', String(active)); button.innerHTML = `<i class="${active ? 'ph-fill' : 'ph'} ph-bookmark-simple"></i>`; }
+    const { s, j } = viewList[viewIndex]; const button = document.querySelector('#viewerBookmark'); const active = savedKeys.has(`s${s.id}-${s.screens[j].bookmarkIndex ?? j}`); button.setAttribute('aria-pressed', String(active)); button.innerHTML = `<i class="${active ? 'ph-fill' : 'ph'} ph-bookmark-simple"></i>`; }
 function toggleViewerMark() {
-    const { s, j } = viewList[viewIndex]; toggle(`s${s.id}-${j}`); updateViewerMark(); }
+    const { s, j } = viewList[viewIndex]; toggle(`s${s.id}-${s.screens[j].bookmarkIndex ?? j}`); updateViewerMark(); }
 /* ========================================
    Viewer Backdrop Close
 ======================================== */

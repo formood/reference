@@ -190,11 +190,6 @@ function renderItem(item) {
     }
     const pattern = field(fields, '페이지 유형', 'pattern', true);
     item.patternSelect = pattern;
-    const quick = document.createElement('button');
-    quick.type = 'button'; quick.textContent = '+'; quick.className = 'quick-add';
-    quick.setAttribute('aria-label', '페이지 유형 추가');
-    quick.onclick = () => openQuick('page', item);
-    pattern.parentElement.insertBefore(quick, pattern);
     const type = document.createElement('select');
     for (const v of ['', '목록', '상세', '입력', '완료']) option(type, v, v || '선택 안 함');
     type.onchange = () => { item.type = type.value; };

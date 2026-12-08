@@ -36,7 +36,6 @@ function updateButtons() {
     const ready = !busy && !!snapshot && items.length && !pending.length;
     for (const id of ['save','preview','export']) $(id).disabled = !ready;
     $('manage').disabled = busy || !snapshot;
-    $('quickIndustry').disabled = busy || !snapshot || $('site').value !== '';
     $('disconnectGit').hidden = !snapshot;
     $('connectGit').disabled = busy;
     $('classification').textContent = pending.length ? `분류 필요: ${pending.length}개` : '';
@@ -66,23 +65,39 @@ async function registerGit(save) {
         const current = await latest();
         if (current.text !== source || current.archiveText !== snapshot.archiveText) throw Error('원격 데이터가 변경되었습니다. 다시 연결한 후 확인하세요.');
         const existing = $('site').value !== '';
-        const site = existing ? sites.find(s=>String(s.id)===$('site').value) : {id:Math.max(-1,...sites.map(s=>s.id))+1,name:$('name').value.trim(),category:$('category').value,url:$('url').value.trim(),folder:$('folder').value.trim()||$('name').value.trim(),fonts:{ko:$('ko').value.trim(),en:$('en').value.trim()},colors:$('colors').value.split(',').map(x=>x.trim()).filter(Boolean)};
-        if (!site?.name || !site.category || (!existing && !/^https?:\/\/[^\s]+$/i.test(site.url))) throw Error('사이트 정보를 확인하세요.');
+        const previous = existing ? sites.find(s=>String(s.id)===$('site').value) : null;
+        const site = {...previous,id:previous?.id??Math.max(-1,...sites.map(s=>s.id))+1,name:$('name').value.trim(),category:$('category').value,url:$('url').value.trim(),folder:previous?.folder||$('folder').value.trim()||$('name').value.trim(),fonts:{ko:$('ko').value.trim(),en:$('en').value.trim()},colors:$('colors').value.split(',').map(x=>x.trim()).filter(Boolean)};
+        if (!site.name || !site.category || (site.url && !/^https?:\/\/[^\s]+$/i.test(site.url)) || (!existing&&!site.url)) throw Error('사이트 정보를 확인하세요.');
         safe(site.folder); if (['.','..'].includes(site.folder)) throw Error('폴더명 오류');
         if (!existing && sites.some(s=>s.folder.toLowerCase()===site.folder.toLowerCase())) throw Error('기존 폴더와 중복됩니다.');
         const additions=Object.create(null), plan=[], used=new Set(current.paths);
         const prefix='assets/images/websites/'+site.folder+'/';
-        for (const item of items) {
+        const oldRows=Object.values(previous?.screens||{}).flat();
+        let nextIndex=Math.max(previous?.nextBookmarkIndex||0,...oldRows.map((r,i)=>(r.bookmarkIndex??i)+1),0);
+        const order = Object.values(GROUPS).flat();
+        const sortedItems = [...items].sort((a,b) => order.indexOf(a.pattern) - order.indexOf(b.pattern));
+        let lastKey = '', storageKey = '';
+        for (const item of sortedItems) {
             if (!validItem(item)) throw Error('화면 분류를 확인하세요.');
-            const base=item.key.toLowerCase(); let file=base+'.webp', i=1;
-            while ([prefix+file,prefix+'thumbnails/'+file].some(x=>used.has(x.toLowerCase()))) file=base+String(i++).padStart(2,'0')+'.webp';
+            const base=item.key.toLowerCase(); let file=item.original?.file||item.filename||base+'.webp', i=1;
+            if(!item.original){safe(file);if(!/\.webp$/i.test(file))throw Error('파일명은 .webp로 끝나야 합니다.');while ([prefix+file,prefix+'thumbnails/'+file].some(x=>used.has(x.toLowerCase()))) file=base+String(i++).padStart(2,'0')+'.webp';}
             used.add((prefix+file).toLowerCase());
-            (additions[item.key]??=[]).push({file,menu:item.menu.trim(),pattern:item.pattern,title:item.title.trim(),...(item.type?{type:item.type}:{}),thumbnail:true});
-            plan.push({item,file});
+            const entry={...item.original,file,menu:item.menu.trim(),pattern:item.pattern,title:item.title.trim(),bookmarkIndex:item.bookmarkIndex??nextIndex++};
+            if(item.type)entry.type=item.type;else delete entry.type;if(item.file)entry.thumbnail=true;
+            if (item.key !== lastKey) {
+                storageKey = item.key;
+                let suffix = 2;
+                while (Object.hasOwn(additions, storageKey)) storageKey = item.key + '_' + suffix++;
+                lastKey = item.key;
+            }
+            (additions[storageKey]??=[]).push(entry);
+            if(item.file)plan.push({item,file});
         }
-        const next=update(source,site,additions,existing); parseSource(next);
+        site.screens=additions;site.nextBookmarkIndex=nextIndex;
+        const root=parseSource(source);const node=root.children.find(x=>x.v.id===site.id);
+        const next=existing?source.slice(0,node.start)+dump(site,4)+source.slice(node.end):update(source,site,additions,false);parseSource(next);
         const message=$('commitMessage').value.trim();
-        const summary=site.name+'\n'+plan.map(x=>x.item.title+' → '+x.file).join('\n');
+        const summary=site.name+' · '+items.length+'개 화면\n'+Object.values(additions).flat().map(x=>x.pattern+' / '+x.title+' → '+x.file).join('\n');
         status(summary); if (!save) { $('previewText').textContent = summary; $('previewDialog').showModal(); return; }
         if (!message || !confirm(summary+'\n\n'+message+'\n커밋하시겠습니까?')) return;
         const entries=[], notes=[];
@@ -96,6 +111,8 @@ async function registerGit(save) {
             await upload(prefix+x.file,new Uint8Array(await result[0].arrayBuffer()));
             await upload(prefix+'thumbnails/'+x.file,new Uint8Array(await result[1].arrayBuffer()));
         }
+        const retained=new Set(Object.values(additions).flat().map(x=>x.file));
+        for(const raw of oldRows){const old=typeof raw==='string'?{file:raw}:raw;if(retained.has(old.file))continue;for(const path of [prefix+old.file,prefix+'thumbnails/'+(typeof old.thumbnail==='string'?old.thumbnail:old.file)])if(current.paths.has(path.toLowerCase()))entries.push({path,mode:'100644',type:'blob',sha:null});}
         await upload(dataPath,new TextEncoder().encode(next));
         const archiveText = pendingConfig ? current.archiveText.replace(classificationMarker, () => '/* CLASSIFICATION_START */ '+JSON.stringify(pendingConfig,null,4)+' /* CLASSIFICATION_END */') : current.archiveText;
         if (pendingConfig) await upload('js/archive.js',new TextEncoder().encode(archiveText));
@@ -104,7 +121,7 @@ async function registerGit(save) {
         const commit=await api('/git/commits','POST',{message,tree:tree.sha,parents:[current.head]});
         await api('/git/refs/heads/'+encodeURIComponent(branch),'PATCH',{sha:commit.sha,force:false});
         source=next; sites=parseSource(next).v; snapshot={...current,head:commit.sha,archiveText,text:next}; pendingConfig=null;
-        for (const item of items) { URL.revokeObjectURL(item.objectURL); item.el.remove(); }
+        for (const item of items) { if(item.file) URL.revokeObjectURL(item.objectURL); item.el.remove(); }
         items=[]; $('count').textContent='0개'; refreshSites(); $('site').value=String(site.id); chooseSite();
         status('커밋 완료: '+commit.sha+'\nGitHub Pages 배포 후 반영됩니다.'+resizeReport(notes));
     } catch(e) { status('오류: '+e.message); }
@@ -293,26 +310,4 @@ $('showToken').onclick=()=>{const input=$('token');input.type=input.type==='pass
 $('industryTab').onclick=()=>{activeTab='industry';drawClassification();};
 $('pageTab').onclick=()=>{activeTab='page';drawClassification();};
 $('closePreview').onclick=$('previewDone').onclick=()=>$('previewDialog').close();
-let quickItem=null;
-function openQuick(kind,item=null){
-    if(!snapshot||busy){status('GitHub 연결이 필요합니다.');return;}
-    quickItem=item; $('quickKind').value=kind; $('quickName').value=''; $('newMajor').value=''; $('quickError').textContent='';
-    const config=pendingConfig||readClassification(snapshot.archiveText);
-    $('quickMajor').replaceChildren(...Object.keys(config.groups).map(x=>new Option(x,x)),new Option('신규 대분류','__new__'));
-    if(item){const major=Object.keys(config.groups).find(x=>Object.hasOwn(config.groups[x],item.pattern));if(major)$('quickMajor').value=major;}
-    refreshQuick(); $('quickDialog').showModal();
-}
-function refreshQuick(){ $('quickPage').hidden=$('quickKind').value!=='page'; $('newMajorLabel').hidden=$('quickMajor').value!=='__new__'; }
-$('quickKind').onchange=$('quickMajor').onchange=refreshQuick;
-$('quickIndustry').onclick=e=>{e.preventDefault();openQuick('industry');};
-$('closeQuick').onclick=()=>$('quickDialog').close();
 function validateName(value){const n=value.trim();if(!n||['전체','All','__proto__','constructor','prototype'].includes(n)||/[\x00-\x1f]/.test(n))throw Error('분류명을 확인하세요.');return n;}
-$('confirmQuick').onclick=()=>{try{
-    const config=structuredClone(pendingConfig||readClassification(snapshot.archiveText));const name=validateName($('quickName').value);const kind=$('quickKind').value;
-    if(kind==='industry'){if(config.industries.includes(name))throw Error('중복 분류');config.industries.push(name);}
-    else {let major=$('quickMajor').value;if(major==='__new__'){major=validateName($('newMajor').value);if(Object.hasOwn(config.groups,major))throw Error('중복 대분류');config.groups[major]={};}if(Object.values(config.groups).some(x=>Object.hasOwn(x,name)||Object.values(x).flat().some(a=>a.toLowerCase()===name.toLowerCase())))throw Error('중복 분류');config.groups[major][name]=[];}
-    pendingConfig=config;applyClassification(config);
-    if(kind==='industry'&&!$('category').disabled)$('category').value=name;
-    if(kind==='page'&&quickItem){quickItem.patternSelect.value=name;quickItem.patternSelect.dispatchEvent(new Event('change'));}
-    $('quickDialog').close();updateButtons();status('분류 추가 완료 · 등록 시 함께 커밋됩니다.');
-}catch(e){$('quickError').textContent=e.message;}};
