@@ -55,7 +55,7 @@ chooseSite = function () {
     let index=0;
     for (const [key, rows] of Object.entries(s?.screens||{})) for (const raw of rows) {
         const entry=typeof raw==='string'?{file:raw}:raw; const menu=entry.menu||key;
-        const group=addMenu(menu); items.push({group,key,menu,pattern:entry.pattern||'',title:entry.title||menu,type:entry.type||'',form:entry.form||(['팝업·모달','Popup','Modal'].includes(entry.pattern||key)?'팝업·모달':''),filename:entry.file,original:entry,bookmarkIndex:entry.bookmarkIndex??index,objectURL:'../assets/images/websites/'+encodeURIComponent(s.folder)+'/'+encodeURIComponent(entry.file)}); index++;
+        const group=addMenu(menu); items.push({group,key,menu,pattern:entry.pattern||'',title:entry.title||menu,type:entry.type||'',form:entry.form||(['팝업·모달','Popup','Modal'].includes(entry.pattern||key)?'팝업·모달':''),filename:entry.file,original:entry,partGroup:entry.partGroup||"",bookmarkIndex:entry.bookmarkIndex??index,objectURL:'../assets/images/websites/'+encodeURIComponent(s.folder)+'/'+encodeURIComponent(entry.file)}); index++;
     }
     $('commitMessage').value=s?'feat: 레퍼런스 수정':'feat: 레퍼런스 추가'; drawWorkspace();
 };
@@ -75,7 +75,12 @@ function removeItem(item) {
     selectedItems.delete(item);
     if (item.file) URL.revokeObjectURL(item.objectURL);
 }
+function logicalCount(rows) {
+    return new Set(rows.map(item => item.partGroup || item)).size;
+}
 function refreshSelection() {
+    $("bulkMerge").disabled = selectedItems.size < 2;
+    $("bulkUnmerge").disabled = ![...selectedItems].some(item => item.partGroup);
     $('bulkTools').hidden = !selectedItems.size;
     $('selectedCount').textContent = selectedItems.size + '개 선택';
 }
@@ -110,6 +115,10 @@ function renderWorkspaceItem(item, grid) {
         input.oninput = () => { item[key] = input.value; input.title = input.value; updateButtons(); };
         names.append(input);
     }
+    if (item.partGroup) {
+        const parts = items.filter(x => x.partGroup === item.partGroup);
+        names.append(make("small", `묶음 · Part ${parts.indexOf(item)+1}/${parts.length}`, "screen-part"));
+    }
     info.append(names);
     const pattern = make('div', '', 'pattern-cell');
     const select = make('select'); patternOptions(select, item.pattern); item.patternSelect = select;
@@ -131,7 +140,7 @@ function drawWorkspace() {
         const section = make('section','','menu-section');
         const rows = items.filter(x => x.group === group);
         const head = make('div','','heading menu-heading');
-        head.append(make('h2',group.name),make('small',rows.length + (rows.length === 1 ? ' Screen' : ' Screens')),iconButton('pencil-simple','메뉴 수정',()=>menuInput(group)),iconButton('trash','메뉴 삭제',()=>{if(confirm('메뉴와 포함된 화면을 삭제할까요?')){rows.forEach(removeItem);menus=menus.filter(x=>x!==group);drawWorkspace();}},'danger'));
+        head.append(make('h2',group.name),make('small',logicalCount(rows) + (logicalCount(rows) === 1 ? ' Screen' : ' Screens')),iconButton('pencil-simple','메뉴 수정',()=>menuInput(group)),iconButton('trash','메뉴 삭제',()=>{if(confirm('메뉴와 포함된 화면을 삭제할까요?')){rows.forEach(removeItem);menus=menus.filter(x=>x!==group);drawWorkspace();}},'danger'));
         section.append(head);
         const grid = make('div','','screen-table');
         const labels = make('div','','screen-row table-labels');
@@ -142,7 +151,7 @@ function drawWorkspace() {
         drop.ondragover=e=>e.preventDefault(); drop.ondrop=e=>{e.preventDefault();addToMenu([...e.dataTransfer.files],group);};
         grid.append(drop); section.append(grid); $('rows').append(section);
     }
-    $('drop').hidden=menus.length>0; $('count').textContent=menus.length+' Menus · '+items.length+' Screens';
+    $('drop').hidden=menus.length>0; $('count').textContent=menus.length+' Menus · '+logicalCount(items)+' Screens';
     patternOptions($('bulkPattern'),$('bulkPattern').value);
     for (const [id, values, label] of [['bulkType', screenTypes, '화면 유형 유지'], ['bulkForm', screenForms, '화면 형태 유지']]) {
         const select = $(id), previous = select.value;
@@ -157,6 +166,27 @@ $('bulkApply').onclick=()=>{for (const i of selectedItems) {
         if ($('bulkType').value !== '__keep__') i.type = $('bulkType').value;
         if ($('bulkForm').value !== '__keep__') i.form = $('bulkForm').value;
     }drawWorkspace();};
+$('bulkMerge').onclick = () => {
+    const chosen = items.filter(x => selectedItems.has(x));
+    if (chosen.length < 2 || chosen.some(x => x.group !== chosen[0].group)) return alert('같은 메뉴의 이미지를 선택하세요.');
+    const groups = new Set(chosen.map(x => x.partGroup).filter(Boolean));
+    const parts = items.filter(x => selectedItems.has(x) || groups.has(x.partGroup));
+    const first = parts[0];
+    const title = prompt('묶음 화면명', first.title.replace(/\s*\(\d+\)$/, ''));
+    if (!title?.trim()) return;
+    const id = first.partGroup || crypto.randomUUID();
+    for (const part of parts) {
+        part.partGroup = id;
+        for (const key of ['pattern', 'type', 'form']) part[key] = first[key];
+        part.title = title.trim();
+    }
+    selectedItems.clear(); drawWorkspace();
+};
+$('bulkUnmerge').onclick = () => {
+    const groups = new Set([...selectedItems].map(x => x.partGroup).filter(Boolean));
+    for (const item of items) if (groups.has(item.partGroup)) item.partGroup = '';
+    selectedItems.clear(); drawWorkspace();
+};
 $('bulkDelete').onclick=()=>{if(!selectedItems.size||!confirm('선택한 화면을 삭제할까요?'))return;[...selectedItems].forEach(removeItem);drawWorkspace();};
 const originalUpdateButtons=updateButtons;
 updateButtons=function(){originalUpdateButtons();const ready=!busy&&!!snapshot&&items.every(validItem)&&(items.length>0||!!originalSite);$('save').disabled=$('preview').disabled=!ready;};

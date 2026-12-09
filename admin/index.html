@@ -51,7 +51,7 @@
             <div class="heading"><div><h1>화면 수집</h1><p>이미지를 추가하고 페이지 유형을 선택하세요.</p></div><span id="count">0개</span></div>
             <div id="drop">이미지를 여기에 드래그 앤 드롭<br><small>PNG · JPG · WebP</small><br><button id="pick">이미지 선택</button><input type="file" id="files" multiple accept="image/png,image/jpeg,image/webp" hidden></div>
             <div class="menu-tools"><button id="manualMenus" class="primary">+ 메뉴 추가</button></div>
-            <div id="bulkTools" hidden><span id="selectedCount"></span><button id="selectAll">전체 선택</button><select id="bulkPattern" aria-label="일괄 분류"></select><select id="bulkType" aria-label="일괄 화면 유형"></select><select id="bulkForm" aria-label="일괄 화면 형태"></select><button id="bulkApply">적용</button><button id="bulkDelete" class="danger">삭제</button><button id="clearSelection" aria-label="선택 해제">×</button></div>
+            <div id="bulkTools" hidden><span id="selectedCount"></span><button id="selectAll">전체 선택</button><select id="bulkPattern" aria-label="일괄 분류"></select><select id="bulkType" aria-label="일괄 화면 유형"></select><select id="bulkForm" aria-label="일괄 화면 형태"></select><button id="bulkApply">적용</button><button id="bulkMerge" type="button">화면 묶기</button><button id="bulkUnmerge" type="button">묶음 해제</button><button id="bulkDelete" class="danger">삭제</button><button id="clearSelection" aria-label="선택 해제">×</button></div>
             <div id="rows"></div>
             <p id="classification" role="status"></p>
             <div class="save-bar"><label>커밋 메시지<input id="commitMessage" value="feat: 레퍼런스 추가"></label><div class="actions"><button id="preview">등록 미리보기</button><button id="export">ZIP 내보내기</button><button class="primary" id="save">등록 및 커밋</button></div>
@@ -69,7 +69,7 @@
         </div>
         <div class="modal-foot"><button class="primary" id="connectGit">GitHub 연결하기</button><button id="disconnectGit" hidden>연결 해제</button><small>토큰은 현재 페이지 메모리에만 유지됩니다.</small></div>
     </dialog>
-    <dialog id="classificationDialog">
+    <dialog id="classificationDialog" class="modal-classification">
         <div class="modal-head"><h2>분류 관리</h2><button class="close" id="closeClassification" aria-label="닫기">×</button></div>
         <div class="modal-tabs"><button id="industryTab">산업군</button><button id="pageTab">페이지 유형</button></div>
         <div class="classification-toolbar"><small id="classificationHint">드래그 또는 Alt + 방향키로 순서를 변경하세요.</small><button id="addIndustry">+ 산업군 추가</button><button id="addMajor">+ 대분류 추가</button><button id="addScreenClassification" type="button" hidden>+ 분류 추가</button></div>

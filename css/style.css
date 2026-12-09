@@ -549,7 +549,9 @@ nav {
 /* ========================================
    Image Detail Viewer
 ======================================== */
+html { scrollbar-gutter: stable; }
 html:has(body.viewer-open) {
+    overflow: hidden;
     scroll-behavior: auto;
 }
 

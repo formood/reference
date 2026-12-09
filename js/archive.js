@@ -19,18 +19,8 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
         "공공·기관",
         "기타"
     ],
-    "screenTypes": [
-        "목록",
-        "상세",
-        "입력",
-        "완료"
-    ],
-    "screenForms": [
-        "팝업·모달",
-        "드로어",
-        "드롭다운",
-        "바텀시트"
-    ],
+    "screenTypes": ["목록", "상세", "입력", "완료"],
+    "screenForms": ["팝업·모달", "드로어", "드롭다운"],
     "groups": {
         "메인": {
             "메인": [
@@ -373,7 +363,6 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
             "결제내역": [
                 "Payment History"
             ],
-            "예약내역": [],
             "북마크": [
                 "북마크·찜",
                 "Bookmarks",
@@ -459,7 +448,7 @@ function normalizeScreens(screens) {
         return screens;
     }
 
-    return Object.entries(screens || {}).flatMap(([name, images]) => {
+    const rows = Object.entries(screens || {}).flatMap(([name, images]) => {
         if (!Array.isArray(images)) {
             return [];
         }
@@ -468,6 +457,18 @@ function normalizeScreens(screens) {
             ? { name, image: entry }
             : { ...entry, name, image: entry.file || entry.image });
     });
+    const groups = new Map();
+    const result = [];
+    rows.forEach((screen, index) => {
+        screen.bookmarkIndex ??= index;
+        if (!screen.partGroup) { result.push(screen); return; }
+        if (!groups.has(screen.partGroup)) {
+            screen.parts = [screen.image];
+            groups.set(screen.partGroup, screen);
+            result.push(screen);
+        } else groups.get(screen.partGroup).parts.push(screen.image);
+    });
+    return result;
 }
 
 // Normalize display labels only; preserve original file names and bookmark indices.
@@ -613,6 +614,9 @@ function renderImage(site, index, eager = false) {
     const screen = site.screens[index];
     if (!screen || !screen.image) {
         return '<span class="image-placeholder">이미지 미등록</span>';
+    }
+    if (eager && screen.parts?.length > 1) {
+        return screen.parts.map((file, part) => `<img src="${getImagePath(site, file)}" alt="${escapeHtml(getScreenTitle(screen))} ${part + 1}" decoding="async" loading="eager">`).join('');
     }
     const original = getImagePath(site, screen.image);
     const thumbnail = !eager && screen.thumbnail;

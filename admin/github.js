@@ -86,6 +86,12 @@ async function registerGit(save) {
         const oldRows=Object.values(previous?.screens||{}).flat();
         let nextIndex=Math.max(previous?.nextBookmarkIndex||0,...oldRows.map((r,i)=>(r.bookmarkIndex??i)+1),0);
         const order = Object.values(GROUPS).flat();
+        const leaders = new Map();
+        for (const item of items) if (item.partGroup && !leaders.has(item.partGroup)) leaders.set(item.partGroup, item);
+        for (const item of items) if (item.partGroup) {
+            const leader = leaders.get(item.partGroup);
+            for (const key of ['title', 'pattern', 'type', 'form']) item[key] = leader[key];
+        }
         const sortedItems = [...items].sort((a,b) => order.indexOf(a.pattern) - order.indexOf(b.pattern));
         let lastKey = '', storageKey = '';
         for (const item of sortedItems) {
@@ -94,6 +100,7 @@ async function registerGit(save) {
             if(!item.original){safe(file);if(!/\.webp$/i.test(file))throw Error('파일명은 .webp로 끝나야 합니다.');while ([prefix+file,prefix+'thumbnails/'+file].some(x=>used.has(x.toLowerCase()))) file=base+String(i++).padStart(2,'0')+'.webp';}
             used.add((prefix+file).toLowerCase());
             const entry={...item.original,file,menu:item.menu.trim(),pattern:item.pattern,title:item.title.trim(),bookmarkIndex:item.bookmarkIndex??nextIndex++};
+            if (item.partGroup) entry.partGroup = item.partGroup; else delete entry.partGroup;
             if(item.type)entry.type=item.type;else delete entry.type;if(item.form)entry.form=item.form;else delete entry.form;if(item.file)entry.thumbnail=true;
             if (item.key !== lastKey) {
                 storageKey = item.key;
@@ -108,7 +115,7 @@ async function registerGit(save) {
         const root=parseSource(source);const node=root.children.find(x=>x.v.id===site.id);
         const next=existing?source.slice(0,node.start)+dump(site,4)+source.slice(node.end):update(source,site,additions,false);parseSource(next);
         const message=$('commitMessage').value.trim();
-        const summary=site.name+' · '+items.length+'개 화면\n'+Object.values(additions).flat().map(x=>x.pattern+' / '+x.title+' → '+x.file).join('\n');
+        const summary=site.name+' · '+logicalCount(items)+'개 화면\n'+Object.values(additions).flat().map(x=>x.pattern+' / '+x.title+' → '+x.file).join('\n');
         status(summary); if (!save) { $('previewText').textContent = summary; $('previewDialog').showModal(); return; }
         if (!message || !confirm(summary+'\n\n'+message+'\n커밋하시겠습니까?')) return;
         const entries=[], notes=[];
@@ -199,7 +206,11 @@ function used(kind,name) {
     return kind === 'industry' ? sites.some(s => s.category === name) : items.some(x => x[kind] === name) || sites.some(s => Object.values(s.screens).flat().some(x => typeof x === 'object' && (x[kind] === name || (kind === 'form' && name === '팝업·모달' && ['팝업·모달','Popup','Modal'].includes(x.pattern)))));
 }
 function drawClassification() {
-    const root=$('classificationRows'); root.replaceChildren();
+    const root=$('classificationRows');
+    const oldMajor = root.dataset.major;
+    const railTop = root.querySelector('.major-rail')?.scrollTop || 0;
+    const panelTop = root.querySelector('.classification-panel')?.scrollTop || 0;
+    root.replaceChildren();
     const addScreen = $('addScreenClassification');
     addScreen.hidden = !['type', 'form'].includes(activeTab);
     addScreen.onclick = null;
@@ -297,7 +308,7 @@ function drawClassification() {
     if(activeTab==='industry') {
     draft.industries.forEach((name,i)=>row(root,name,draft.industries,i,()=>{const n=nameInput('산업군 수정',name);if(!n||n===name)return;if(draft.industries.includes(n))throw Error('중복 분류');draft.industries[i]=n;renames.push(['industry',name,n]);},()=>{if(used('industry',name)||renames.some(x=>x[2]===name))throw Error('사용 중인 분류는 삭제할 수 없습니다.');draft.industries.splice(i,1);}));
     return; }
-    const layout=document.createElement('div');layout.className='classification-layout';root.append(layout);const rail=document.createElement('div');rail.className='major-rail';layout.append(rail);const panel=document.createElement('div');layout.append(panel);
+    const layout=document.createElement('div');layout.className='classification-layout';root.append(layout);const rail=document.createElement('div');rail.className='major-rail';layout.append(rail);const panel=document.createElement('div');panel.className='classification-panel';layout.append(panel);
     const majors=Object.keys(draft.groups);
     function reorder(obj,order){return Object.fromEntries(order.map(k=>[k,obj[k]]));}
     function unique(n){return !Object.values(draft.groups).some(g=>Object.hasOwn(g,n)||Object.values(g).flat().some(a=>a.toLowerCase()===n.toLowerCase()));}
@@ -325,6 +336,9 @@ function drawClassification() {
         addMinor.className = 'add-minor';
         inner.append(addMinor);
     });
+    rail.scrollTop = railTop;
+    panel.scrollTop = oldMajor === activeMajor ? panelTop : 0;
+    root.dataset.major = activeMajor || "";
 }
 $('manage').onclick=()=>{if(busy||!snapshot)return;hideMenu();draft=structuredClone(pendingConfig||readClassification(snapshot.archiveText));renames=[];$('classificationStatus').textContent='';drawClassification();$('classificationDialog').showModal();};
 $('closeClassification').onclick=()=>{if(!busy)$('classificationDialog').close();};
