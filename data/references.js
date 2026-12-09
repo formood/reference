@@ -1465,14 +1465,6 @@ const sites = [
                     "thumbnail": true
                 },
                 {
-                    "file": "product01.webp",
-                    "menu": "스마트 안전장비 THINGS",
-                    "pattern": "제품",
-                    "title": "이미지 자세히 보기",
-                    "bookmarkIndex": 9,
-                    "thumbnail": true
-                },
-                {
                     "file": "product02.webp",
                     "menu": "스마트 안전장비 THINGS",
                     "pattern": "제품",
@@ -1486,7 +1478,7 @@ const sites = [
                 {
                     "file": "resources.webp",
                     "menu": "AI 안전관리 솔루션 WORKS",
-                    "pattern": "자료실",
+                    "pattern": "인사이트",
                     "title": "안전 인사이트",
                     "bookmarkIndex": 11,
                     "type": "목록",
@@ -1495,11 +1487,23 @@ const sites = [
                 {
                     "file": "resources01.webp",
                     "menu": "AI 안전관리 솔루션 WORKS",
-                    "pattern": "자료실",
+                    "pattern": "인사이트",
                     "title": "안전 인사이트",
                     "bookmarkIndex": 12,
                     "type": "상세",
                     "thumbnail": true
+                }
+            ],
+            "Product_2": [
+                {
+                    "file": "product01.webp",
+                    "menu": "스마트 안전장비 THINGS",
+                    "pattern": "뷰어",
+                    "title": "이미지 상세보기",
+                    "bookmarkIndex": 9,
+                    "thumbnail": true,
+                    "type": "상세",
+                    "form": "팝업·모달"
                 }
             ],
             "Apply": [
