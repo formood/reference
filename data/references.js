@@ -1283,7 +1283,7 @@ const sites = [
                 {
                     "file": "popup01.webp",
                     "menu": "병원 찾기",
-                    "pattern": "검색",
+                    "pattern": "뷰어",
                     "title": "지역 선택",
                     "bookmarkIndex": 23,
                     "thumbnail": true,
@@ -1293,7 +1293,7 @@ const sites = [
                 {
                     "file": "popup02.webp",
                     "menu": "병원 찾기",
-                    "pattern": "검색",
+                    "pattern": "뷰어",
                     "title": "진료과 선택",
                     "bookmarkIndex": 24,
                     "thumbnail": true,
