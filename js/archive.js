@@ -33,7 +33,11 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
         "팝업·모달",
         "드로어",
         "드롭다운",
-        "바텀시트"
+        "바텀시트",
+        "팝오버",
+        "플로팅 패널",
+        "토스트",
+        "배너"
     ],
     "groups": {
         "메인": {
