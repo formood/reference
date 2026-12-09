@@ -113,17 +113,6 @@ const sites = [
             "#FFE881"
         ],
         "screens": {
-            "Popup": [
-                {
-                    "file": "popup.webp",
-                    "menu": "APPLY",
-                    "pattern": "팝업·모달",
-                    "title": "출품 접수 마감",
-                    "bookmarkIndex": 30,
-                    "thumbnail": true,
-                    "form": "팝업·모달"
-                }
-            ],
             "Main": [
                 {
                     "file": "main.webp",
@@ -245,6 +234,17 @@ const sites = [
                     "title": "Winners",
                     "bookmarkIndex": 14,
                     "type": "상세"
+                }
+            ],
+            "Popup": [
+                {
+                    "file": "popup.webp",
+                    "menu": "APPLY",
+                    "pattern": "신청",
+                    "title": "출품 접수 마감",
+                    "bookmarkIndex": 30,
+                    "thumbnail": true,
+                    "form": "팝업·모달"
                 }
             ],
             "Apply": [
