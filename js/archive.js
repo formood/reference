@@ -19,8 +19,26 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
         "공공·기관",
         "기타"
     ],
-    "screenTypes": ["목록", "상세", "입력", "완료"],
-    "screenForms": ["팝업·모달", "드로어", "드롭다운"],
+    "screenTypes": [
+        "목록",
+        "상세",
+        "입력",
+        "완료",
+        "선택",
+        "확인",
+        "결과",
+        "대화"
+    ],
+    "screenForms": [
+        "팝업·모달",
+        "드로어",
+        "드롭다운",
+        "바텀시트",
+        "팝오버",
+        "플로팅 패널",
+        "토스트",
+        "배너"
+    ],
     "groups": {
         "메인": {
             "메인": [
@@ -118,7 +136,8 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
             "요금 안내": [
                 "Pricing",
                 "Plans"
-            ]
+            ],
+            "활용 사례": []
         },
         "경영": {
             "ESG": [
@@ -218,7 +237,9 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
                 "Archive",
                 "아카이브 목록",
                 "아카이브 상세"
-            ]
+            ],
+            "정보 안내": [],
+            "인사이트": []
         },
         "탐색": {
             "전체 메뉴": [
@@ -239,7 +260,8 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
             ],
             "뷰어": [
                 "Viewer"
-            ]
+            ],
+            "필터": []
         },
         "참여": {
             "신청": [
@@ -283,7 +305,11 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
                 "구독하기",
                 "Subscription",
                 "Newsletter"
-            ]
+            ],
+            "챗봇": [],
+            "채팅": [],
+            "동의": [],
+            "피드백": []
         },
         "커머스": {
             "상품": [
@@ -408,7 +434,9 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
             ],
             "빈 화면": [
                 "Empty State"
-            ]
+            ],
+            "프로모션": [],
+            "안내": []
         }
     }
 } /* CLASSIFICATION_END */;

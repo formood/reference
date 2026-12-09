@@ -1124,17 +1124,6 @@ const sites = [
                     "thumbnail": true
                 }
             ],
-            "Popup": [
-                {
-                    "file": "popup.webp",
-                    "menu": "홈",
-                    "pattern": "메인",
-                    "title": "홍보 팝업",
-                    "bookmarkIndex": 22,
-                    "thumbnail": true,
-                    "form": "팝업·모달"
-                }
-            ],
             "Service": [
                 {
                     "file": "service.webp",
@@ -1192,24 +1181,6 @@ const sites = [
                     "bookmarkIndex": 6,
                     "type": "상세",
                     "thumbnail": true
-                },
-                {
-                    "file": "blog02.webp",
-                    "menu": "굿케어",
-                    "pattern": "스토리",
-                    "title": "우리동네 백신정보",
-                    "bookmarkIndex": 7,
-                    "type": "목록",
-                    "thumbnail": true
-                },
-                {
-                    "file": "blog03.webp",
-                    "menu": "굿케어",
-                    "pattern": "스토리",
-                    "title": "우리동네 백신정보",
-                    "bookmarkIndex": 8,
-                    "type": "상세",
-                    "thumbnail": true
                 }
             ],
             "FAQ": [
@@ -1232,7 +1203,45 @@ const sites = [
                     "thumbnail": true
                 }
             ],
+            "Blog_2": [
+                {
+                    "file": "blog02.webp",
+                    "menu": "굿케어",
+                    "pattern": "정보 안내",
+                    "title": "우리동네 백신정보",
+                    "bookmarkIndex": 7,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "blog03.webp",
+                    "menu": "굿케어",
+                    "pattern": "정보 안내",
+                    "title": "우리동네 백신정보",
+                    "bookmarkIndex": 8,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
             "Search": [
+                {
+                    "file": "search06.webp",
+                    "menu": "굿케어",
+                    "pattern": "정보 안내",
+                    "title": "질병 사전",
+                    "bookmarkIndex": 17,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search07.webp",
+                    "menu": "굿케어",
+                    "pattern": "정보 안내",
+                    "title": "굿케어",
+                    "bookmarkIndex": 18,
+                    "type": "상세",
+                    "thumbnail": true
+                },
                 {
                     "file": "search.webp",
                     "menu": "병원 찾기",
@@ -1284,24 +1293,6 @@ const sites = [
                     "pattern": "검색",
                     "title": "의약품 찾기",
                     "bookmarkIndex": 16,
-                    "type": "상세",
-                    "thumbnail": true
-                },
-                {
-                    "file": "search06.webp",
-                    "menu": "굿케어",
-                    "pattern": "검색",
-                    "title": "질병 사전",
-                    "bookmarkIndex": 17,
-                    "type": "목록",
-                    "thumbnail": true
-                },
-                {
-                    "file": "search07.webp",
-                    "menu": "굿케어",
-                    "pattern": "검색",
-                    "title": "굿케어",
-                    "bookmarkIndex": 18,
                     "type": "상세",
                     "thumbnail": true
                 }
@@ -1356,9 +1347,273 @@ const sites = [
                     "thumbnail": true,
                     "form": "팝업·모달"
                 }
+            ],
+            "Popup": [
+                {
+                    "file": "popup.webp",
+                    "menu": "홈",
+                    "pattern": "안내",
+                    "title": "홍보 팝업",
+                    "bookmarkIndex": 22,
+                    "thumbnail": true,
+                    "form": "팝업·모달"
+                }
             ]
         },
         "nextBookmarkIndex": 25
+    },
+    {
+        "id": 7,
+        "name": "세이프유",
+        "category": "제조·산업",
+        "url": "https://upleat-safeu.com/",
+        "folder": "세이프",
+        "fonts": {
+            "ko": "Pretendard",
+            "en": "Pretendard"
+        },
+        "colors": [
+            "#FF5000",
+            "#FF9D14",
+            "#EDFF00",
+            "#74C40B",
+            "#AFC804",
+            "#B7CF12",
+            "#BBD600"
+        ],
+        "screens": {
+            "Main": [
+                {
+                    "file": "main.webp",
+                    "menu": "Home",
+                    "pattern": "메인",
+                    "title": "Home",
+                    "bookmarkIndex": 0,
+                    "thumbnail": true
+                }
+            ],
+            "Landing": [
+                {
+                    "file": "landing.webp",
+                    "menu": "스마트 안전장비 THINGS",
+                    "pattern": "랜딩페이지",
+                    "title": "스마트 안전장비 THINGS",
+                    "bookmarkIndex": 1,
+                    "thumbnail": true
+                },
+                {
+                    "file": "landing01.webp",
+                    "menu": "AI 안전관리 솔루션 WORKS",
+                    "pattern": "랜딩페이지",
+                    "title": "AI 안전관리 솔루션 WORKS (1)",
+                    "bookmarkIndex": 2,
+                    "thumbnail": true
+                },
+                {
+                    "file": "landing02.webp",
+                    "menu": "AI 안전관리 솔루션 WORKS",
+                    "pattern": "랜딩페이지",
+                    "title": "AI 안전관리 솔루션 WORKS (2)",
+                    "bookmarkIndex": 3,
+                    "thumbnail": true
+                }
+            ],
+            "Solution": [
+                {
+                    "file": "solution.webp",
+                    "menu": "AI 안전관리 솔루션 WORKS",
+                    "pattern": "솔루션",
+                    "title": "프로모션 팝업",
+                    "bookmarkIndex": 4,
+                    "form": "팝업·모달",
+                    "thumbnail": true
+                },
+                {
+                    "file": "solution01.webp",
+                    "menu": "AI 안전관리 솔루션 WORKS",
+                    "pattern": "솔루션",
+                    "title": "건설",
+                    "bookmarkIndex": 5,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "solution02.webp",
+                    "menu": "AI 안전관리 솔루션 WORKS",
+                    "pattern": "솔루션",
+                    "title": "AI 위험성평가",
+                    "bookmarkIndex": 6,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "solution03.webp",
+                    "menu": "AI 안전관리 솔루션 WORKS",
+                    "pattern": "솔루션",
+                    "title": "한랭 질환 관리",
+                    "bookmarkIndex": 7,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
+            "Product": [
+                {
+                    "file": "product.webp",
+                    "menu": "스마트 안전장비 THINGS",
+                    "pattern": "제품",
+                    "title": "스마트 턱끈센서",
+                    "bookmarkIndex": 8,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "product02.webp",
+                    "menu": "스마트 안전장비 THINGS",
+                    "pattern": "제품",
+                    "title": "제품 전체 보기",
+                    "bookmarkIndex": 10,
+                    "type": "목록",
+                    "thumbnail": true
+                }
+            ],
+            "Resources": [
+                {
+                    "file": "resources.webp",
+                    "menu": "AI 안전관리 솔루션 WORKS",
+                    "pattern": "인사이트",
+                    "title": "안전 인사이트",
+                    "bookmarkIndex": 11,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "resources01.webp",
+                    "menu": "AI 안전관리 솔루션 WORKS",
+                    "pattern": "인사이트",
+                    "title": "안전 인사이트",
+                    "bookmarkIndex": 12,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
+            "Product_2": [
+                {
+                    "file": "product01.webp",
+                    "menu": "스마트 안전장비 THINGS",
+                    "pattern": "뷰어",
+                    "title": "이미지 상세보기",
+                    "bookmarkIndex": 9,
+                    "thumbnail": true,
+                    "type": "상세",
+                    "form": "팝업·모달"
+                }
+            ],
+            "Apply": [
+                {
+                    "file": "apply.webp",
+                    "menu": "무료 체험하기",
+                    "pattern": "신청",
+                    "title": "무료 체험하기",
+                    "bookmarkIndex": 13,
+                    "type": "입력",
+                    "thumbnail": true
+                }
+            ],
+            "Contact": [
+                {
+                    "file": "contact.webp",
+                    "menu": "문의하기",
+                    "pattern": "문의",
+                    "title": "문의하기",
+                    "bookmarkIndex": 14,
+                    "form": "팝업·모달",
+                    "thumbnail": true
+                }
+            ],
+            "Empty": [
+                {
+                    "file": "empty.webp",
+                    "menu": "채팅",
+                    "pattern": "채팅",
+                    "title": "챗봇",
+                    "bookmarkIndex": 22,
+                    "thumbnail": true,
+                    "type": "대화",
+                    "form": "플로팅 패널"
+                }
+            ],
+            "Login": [
+                {
+                    "file": "login.webp",
+                    "menu": "Login",
+                    "pattern": "로그인",
+                    "title": "아이디 로그인",
+                    "bookmarkIndex": 15,
+                    "type": "입력",
+                    "thumbnail": true
+                },
+                {
+                    "file": "login01.webp",
+                    "menu": "Login",
+                    "pattern": "로그인",
+                    "title": "준회원 로그인",
+                    "bookmarkIndex": 16,
+                    "type": "입력",
+                    "thumbnail": true
+                }
+            ],
+            "Signup": [
+                {
+                    "file": "signup.webp",
+                    "menu": "회원가입",
+                    "pattern": "회원가입",
+                    "title": "본인인증",
+                    "bookmarkIndex": 17,
+                    "type": "입력",
+                    "thumbnail": true
+                },
+                {
+                    "file": "signup01.webp",
+                    "menu": "회원가입",
+                    "pattern": "회원가입",
+                    "title": "정보입력",
+                    "bookmarkIndex": 18,
+                    "type": "입력",
+                    "thumbnail": true
+                }
+            ],
+            "FindPassword": [
+                {
+                    "file": "findpassword.webp",
+                    "menu": "계정 찾기",
+                    "pattern": "계정 찾기",
+                    "title": "아이디 찾기",
+                    "bookmarkIndex": 19,
+                    "type": "입력",
+                    "thumbnail": true
+                },
+                {
+                    "file": "findpassword01.webp",
+                    "menu": "계정 찾기",
+                    "pattern": "계정 찾기",
+                    "title": "비밀번호 재설정",
+                    "bookmarkIndex": 20,
+                    "type": "입력",
+                    "thumbnail": true
+                }
+            ],
+            "Terms": [
+                {
+                    "file": "terms.webp",
+                    "menu": "서비스 이용약관",
+                    "pattern": "이용약관",
+                    "title": "서비스 이용약관",
+                    "bookmarkIndex": 21,
+                    "thumbnail": true
+                }
+            ]
+        },
+        "nextBookmarkIndex": 23
     }
 
 ];
