@@ -597,7 +597,8 @@ const sites = [
                     "pattern": "검색",
                     "title": "검색",
                     "thumbnail": true,
-                    "bookmarkIndex": 10
+                    "bookmarkIndex": 10,
+                    "type": "입력"
                 }
             ],
             "Privacy": [
