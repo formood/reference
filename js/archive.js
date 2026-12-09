@@ -23,7 +23,11 @@ const ARCHIVE_CLASSIFICATION = /* CLASSIFICATION_START */ {
         "목록",
         "상세",
         "입력",
-        "완료"
+        "완료",
+        "선택",
+        "확인",
+        "결과",
+        "대화"
     ],
     "screenForms": [
         "팝업·모달",
