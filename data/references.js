@@ -1190,7 +1190,7 @@ const sites = [
                 {
                     "file": "blog02.webp",
                     "menu": "굿케어",
-                    "pattern": "검색",
+                    "pattern": "정보 안내",
                     "title": "우리동네 백신정보",
                     "bookmarkIndex": 7,
                     "type": "목록",
@@ -1199,7 +1199,7 @@ const sites = [
                 {
                     "file": "blog03.webp",
                     "menu": "굿케어",
-                    "pattern": "검색",
+                    "pattern": "정보 안내",
                     "title": "우리동네 백신정보",
                     "bookmarkIndex": 8,
                     "type": "상세",
@@ -1210,7 +1210,7 @@ const sites = [
                 {
                     "file": "search06.webp",
                     "menu": "굿케어",
-                    "pattern": "검색",
+                    "pattern": "정보 안내",
                     "title": "질병 사전",
                     "bookmarkIndex": 17,
                     "type": "목록",
@@ -1219,9 +1219,27 @@ const sites = [
                 {
                     "file": "search07.webp",
                     "menu": "굿케어",
-                    "pattern": "검색",
+                    "pattern": "정보 안내",
                     "title": "굿케어",
                     "bookmarkIndex": 18,
+                    "type": "상세",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search04.webp",
+                    "menu": "굿케어",
+                    "pattern": "정보 안내",
+                    "title": "의약품 찾기",
+                    "bookmarkIndex": 15,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search05.webp",
+                    "menu": "굿케어",
+                    "pattern": "정보 안내",
+                    "title": "의약품 찾기",
+                    "bookmarkIndex": 16,
                     "type": "상세",
                     "thumbnail": true
                 },
@@ -1258,24 +1276,6 @@ const sites = [
                     "pattern": "검색",
                     "title": "심야 어린이병원",
                     "bookmarkIndex": 14,
-                    "type": "상세",
-                    "thumbnail": true
-                },
-                {
-                    "file": "search04.webp",
-                    "menu": "굿케어",
-                    "pattern": "검색",
-                    "title": "의약품 찾기",
-                    "bookmarkIndex": 15,
-                    "type": "목록",
-                    "thumbnail": true
-                },
-                {
-                    "file": "search05.webp",
-                    "menu": "굿케어",
-                    "pattern": "검색",
-                    "title": "의약품 찾기",
-                    "bookmarkIndex": 16,
                     "type": "상세",
                     "thumbnail": true
                 }
