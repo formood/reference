@@ -1124,22 +1124,24 @@ const sites = [
                     "thumbnail": true
                 }
             ],
+            "Popup": [
+                {
+                    "file": "popup.webp",
+                    "menu": "홈",
+                    "pattern": "메인",
+                    "title": "비대면진료 안내",
+                    "bookmarkIndex": 22,
+                    "thumbnail": true,
+                    "form": "팝업·모달"
+                }
+            ],
             "Service": [
                 {
                     "file": "service.webp",
                     "menu": "비대면 진료",
                     "pattern": "서비스",
-                    "title": "비대면 진료",
+                    "title": "비대면 진료 안내",
                     "bookmarkIndex": 1,
-                    "thumbnail": true
-                },
-                {
-                    "file": "service01.webp",
-                    "menu": "비대면 진료",
-                    "pattern": "서비스",
-                    "title": "비대면 진료",
-                    "bookmarkIndex": 2,
-                    "type": "상세",
                     "thumbnail": true
                 }
             ],
@@ -1183,31 +1185,11 @@ const sites = [
                     "thumbnail": true
                 }
             ],
-            "FAQ": [
-                {
-                    "file": "faq.webp",
-                    "menu": "24시간 건강톡",
-                    "pattern": "FAQ",
-                    "title": "24시간 건강톡",
-                    "bookmarkIndex": 9,
-                    "type": "목록",
-                    "thumbnail": true
-                },
-                {
-                    "file": "faq01.webp",
-                    "menu": "24시간 건강톡",
-                    "pattern": "FAQ",
-                    "title": "24시간 건강톡",
-                    "bookmarkIndex": 10,
-                    "type": "상세",
-                    "thumbnail": true
-                }
-            ],
             "Blog_2": [
                 {
                     "file": "blog02.webp",
                     "menu": "굿케어",
-                    "pattern": "정보 안내",
+                    "pattern": "검색",
                     "title": "우리동네 백신정보",
                     "bookmarkIndex": 7,
                     "type": "목록",
@@ -1216,7 +1198,7 @@ const sites = [
                 {
                     "file": "blog03.webp",
                     "menu": "굿케어",
-                    "pattern": "정보 안내",
+                    "pattern": "검색",
                     "title": "우리동네 백신정보",
                     "bookmarkIndex": 8,
                     "type": "상세",
@@ -1227,7 +1209,7 @@ const sites = [
                 {
                     "file": "search06.webp",
                     "menu": "굿케어",
-                    "pattern": "정보 안내",
+                    "pattern": "검색",
                     "title": "질병 사전",
                     "bookmarkIndex": 17,
                     "type": "목록",
@@ -1236,7 +1218,7 @@ const sites = [
                 {
                     "file": "search07.webp",
                     "menu": "굿케어",
-                    "pattern": "정보 안내",
+                    "pattern": "검색",
                     "title": "굿케어",
                     "bookmarkIndex": 18,
                     "type": "상세",
@@ -1319,6 +1301,37 @@ const sites = [
                     "type": "상세"
                 }
             ],
+            "Service_2": [
+                {
+                    "file": "service01.webp",
+                    "menu": "비대면 진료",
+                    "pattern": "신청",
+                    "title": "비대면 진료 신청",
+                    "bookmarkIndex": 2,
+                    "type": "입력",
+                    "thumbnail": true
+                }
+            ],
+            "FAQ": [
+                {
+                    "file": "faq.webp",
+                    "menu": "24시간 건강톡",
+                    "pattern": "상담",
+                    "title": "24시간 건강톡",
+                    "bookmarkIndex": 9,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "faq01.webp",
+                    "menu": "24시간 건강톡",
+                    "pattern": "상담",
+                    "title": "24시간 건강톡",
+                    "bookmarkIndex": 10,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
             "Consultation": [
                 {
                     "file": "consultation.webp",
@@ -1344,17 +1357,6 @@ const sites = [
                     "pattern": "로그인",
                     "title": "로그인/가입",
                     "bookmarkIndex": 21,
-                    "thumbnail": true,
-                    "form": "팝업·모달"
-                }
-            ],
-            "Popup": [
-                {
-                    "file": "popup.webp",
-                    "menu": "홈",
-                    "pattern": "안내",
-                    "title": "홍보 팝업",
-                    "bookmarkIndex": 22,
                     "thumbnail": true,
                     "form": "팝업·모달"
                 }
