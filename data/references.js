@@ -1362,7 +1362,7 @@ const sites = [
     },
     {
         "id": 7,
-        "name": "세이프",
+        "name": "세이프유",
         "category": "제조·산업",
         "url": "https://upleat-safeu.com/",
         "folder": "세이프",
@@ -1524,6 +1524,18 @@ const sites = [
                     "thumbnail": true
                 }
             ],
+            "Empty": [
+                {
+                    "file": "empty.webp",
+                    "menu": "채팅",
+                    "pattern": "채팅",
+                    "title": "챗봇",
+                    "bookmarkIndex": 22,
+                    "thumbnail": true,
+                    "type": "대화",
+                    "form": "플로팅 패널"
+                }
+            ],
             "Login": [
                 {
                     "file": "login.webp",
@@ -1591,16 +1603,6 @@ const sites = [
                     "pattern": "이용약관",
                     "title": "서비스 이용약관",
                     "bookmarkIndex": 21,
-                    "thumbnail": true
-                }
-            ],
-            "Empty": [
-                {
-                    "file": "empty.webp",
-                    "menu": "챗봇",
-                    "pattern": "빈 화면",
-                    "title": "챗봇",
-                    "bookmarkIndex": 22,
                     "thumbnail": true
                 }
             ]
