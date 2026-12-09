@@ -1124,17 +1124,6 @@ const sites = [
                     "thumbnail": true
                 }
             ],
-            "Popup": [
-                {
-                    "file": "popup.webp",
-                    "menu": "홈",
-                    "pattern": "메인",
-                    "title": "홍보 팝업",
-                    "bookmarkIndex": 22,
-                    "thumbnail": true,
-                    "form": "팝업·모달"
-                }
-            ],
             "Service": [
                 {
                     "file": "service.webp",
@@ -1192,24 +1181,6 @@ const sites = [
                     "bookmarkIndex": 6,
                     "type": "상세",
                     "thumbnail": true
-                },
-                {
-                    "file": "blog02.webp",
-                    "menu": "굿케어",
-                    "pattern": "스토리",
-                    "title": "우리동네 백신정보",
-                    "bookmarkIndex": 7,
-                    "type": "목록",
-                    "thumbnail": true
-                },
-                {
-                    "file": "blog03.webp",
-                    "menu": "굿케어",
-                    "pattern": "스토리",
-                    "title": "우리동네 백신정보",
-                    "bookmarkIndex": 8,
-                    "type": "상세",
-                    "thumbnail": true
                 }
             ],
             "FAQ": [
@@ -1232,7 +1203,45 @@ const sites = [
                     "thumbnail": true
                 }
             ],
+            "Blog_2": [
+                {
+                    "file": "blog02.webp",
+                    "menu": "굿케어",
+                    "pattern": "정보 안내",
+                    "title": "우리동네 백신정보",
+                    "bookmarkIndex": 7,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "blog03.webp",
+                    "menu": "굿케어",
+                    "pattern": "정보 안내",
+                    "title": "우리동네 백신정보",
+                    "bookmarkIndex": 8,
+                    "type": "상세",
+                    "thumbnail": true
+                }
+            ],
             "Search": [
+                {
+                    "file": "search06.webp",
+                    "menu": "굿케어",
+                    "pattern": "정보 안내",
+                    "title": "질병 사전",
+                    "bookmarkIndex": 17,
+                    "type": "목록",
+                    "thumbnail": true
+                },
+                {
+                    "file": "search07.webp",
+                    "menu": "굿케어",
+                    "pattern": "정보 안내",
+                    "title": "굿케어",
+                    "bookmarkIndex": 18,
+                    "type": "상세",
+                    "thumbnail": true
+                },
                 {
                     "file": "search.webp",
                     "menu": "병원 찾기",
@@ -1286,24 +1295,6 @@ const sites = [
                     "bookmarkIndex": 16,
                     "type": "상세",
                     "thumbnail": true
-                },
-                {
-                    "file": "search06.webp",
-                    "menu": "굿케어",
-                    "pattern": "검색",
-                    "title": "질병 사전",
-                    "bookmarkIndex": 17,
-                    "type": "목록",
-                    "thumbnail": true
-                },
-                {
-                    "file": "search07.webp",
-                    "menu": "굿케어",
-                    "pattern": "검색",
-                    "title": "굿케어",
-                    "bookmarkIndex": 18,
-                    "type": "상세",
-                    "thumbnail": true
                 }
             ],
             "Popup_2": [
@@ -1353,6 +1344,17 @@ const sites = [
                     "pattern": "로그인",
                     "title": "로그인/가입",
                     "bookmarkIndex": 21,
+                    "thumbnail": true,
+                    "form": "팝업·모달"
+                }
+            ],
+            "Popup": [
+                {
+                    "file": "popup.webp",
+                    "menu": "홈",
+                    "pattern": "안내",
+                    "title": "홍보 팝업",
+                    "bookmarkIndex": 22,
                     "thumbnail": true,
                     "form": "팝업·모달"
                 }
